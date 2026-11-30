@@ -2,9 +2,9 @@
 
 # ANTERA
 
-**Konzept für ein agentisches KI-System, das Entscheidungen in Marketing und Vertrieb absichert: vor dem Start, nach dem Lauf und mitten im Deal.**
+**Agentisches KI-System, das Entscheidungen in Marketing und Vertrieb absichert: vor dem Start, nach dem Lauf und mitten im Deal.**
 
-> **Status:** Konzept in Entwicklung. Diese Seite erklärt Idee und Architektur. Die interaktiven Demos zeigen den geplanten Ablauf mit fiktiven Daten. Es gibt keine Verbindung zu echten Systemen, kein Sprachmodell und keine Datenerfassung.
+> **Status:** ANTERA ist als Open-Source-Werkzeug installierbar: [Repository](https://github.com/darealone/antera), Version 0.3, ein früher Stand. Alle drei Ebenen sind gebaut; die KI-Teile sind bisher nur mit simulierten Antworten getestet, und ein Praxistest mit echten Daten steht aus. Diese Seite erklärt Idee und Architektur. Ihre interaktiven Demos sind Illustrationen mit fiktiven Daten: ohne Verbindung zu echten Systemen, ohne Sprachmodell und ohne Datenerfassung.
 
 **Live-Seite:** https://darealone.github.io/aether-hive/antera/
 
@@ -12,7 +12,7 @@
 
 ## In short (English)
 
-ANTERA is a concept for an agentic AI system that protects marketing and sales decisions at three points: before launch, after each campaign run, and inside live enterprise deals. It checks whether a campaign can work and prove its goal, explains where and why prospects were lost, and detects silent veto roles (works council, finance, IT) that can kill a deal in meetings the seller never attends. The agent works autonomously within strict limits: it may stop, never start. The page is in German.
+ANTERA is an open-source agentic AI system (v0.3, early: https://github.com/darealone/antera) that protects marketing and sales decisions at three points: before launch, after each campaign run, and inside live enterprise deals. It checks whether a campaign can work and prove its goal, explains where and why prospects were lost, and detects silent veto roles (works council, finance, IT) that can kill a deal in meetings the seller never attends. The agent works autonomously within strict limits: it may stop, never start. The page is in German.
 
 ---
 
@@ -114,7 +114,7 @@ Aufzeichnung nur mit Einwilligung, E-Mails standardmäßig nur als Metadaten, EU
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Die komplette Konzeptseite inklusive Demos. Eine Datei, keine Abhängigkeiten, kein Build. |
+| `index.html` | Die komplette Produktseite inklusive Demos. Eine Datei, keine Abhängigkeiten, kein Build. |
 | `social-preview.png` | Vorschaubild für geteilte Links (1280 × 640) |
 | `favicon.svg`, `favicon-*.png`, `apple-touch-icon.png` | Icons |
 
@@ -124,4 +124,4 @@ Aufzeichnung nur mit Einwilligung, E-Mails standardmäßig nur als Metadaten, EU
 
 ---
 
-Alle Szenarien, Personen und Zahlen sind fiktiv. Ein Konzept von **Aether Hive**, *Intelligence, by Design.* Siehe auch [PARALLAX](../parallax/).
+Alle Szenarien, Personen und Zahlen auf der Seite sind fiktiv. Ein System von **Aether Hive**, *Intelligence, by Design.* Siehe auch [PARALLAX](../parallax/).
