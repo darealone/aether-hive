@@ -314,6 +314,12 @@ h3{font-weight:700}
 .kicker,.head .kicker{white-space:normal;height:auto;min-height:34px;padding:9px 14px;line-height:1.35;max-width:100%}
 .kicker:before,.head .kicker:before{align-self:flex-start;margin-top:3px}
 .hero>*{min-width:0}
+/* language toggle, same pattern as KAIROS */
+.langs{display:flex;flex:none;overflow:hidden;border:1px solid var(--line);border-radius:10px}
+.langs button{border:0;background:transparent;color:var(--muted);padding:8px 10px;font:700 11px/1.25 var(--mono);letter-spacing:.08em;cursor:pointer}
+.langs button:hover{color:var(--cream,#F5EEDE)}
+.langs button[aria-pressed="true"]{background:var(--teal);color:#001E27}
+.langs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 </style></head><body><a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="top"><div class="shell topin"><a class="brand" href="#top" aria-label="ANTERA – zum Seitenanfang"><svg viewBox="70 50 1060 200" role="img" aria-hidden="true"><path fill="#70c8bc" d="M474.212 198.254 L474.212 97.083 L512.057 133.861 L502.156 140.156 L487.346 126.148 L487.346 198.254 Z M322.859 198.73 L381.942 97.728 L441.757 198.73 L427.949 198.73 L381.965 120.947 L337.097 198.73 Z M965.029 198.73 L1024.112 97.728 L1083.927 198.73 L1070.119 198.73 L1024.135 120.947 L979.267 198.73 Z M553.644 173.79 L553.644 101.609 L566.778 101.609 L566.778 202.917 L529.638 166.962 L539.792 160.486 Z M730.488 198.095 L730.488 103.147 L808.003 103.147 L808.003 112.995 L743.484 112.995 L743.484 187.295 L808.003 187.295 L808.003 198.095 Z M598.151 114.105 L598.151 103.623 L696.739 103.623 L696.739 114.105 Z M842.06 139.497 L842.06 101.609 L887.048 101.609 C893.863 101.609 899.871 102.12 905.07 103.141 C909.562 103.865 913.748 105.369 917.609 107.646 C921.467 109.896 924.302 112.551 926.061 115.567 L926.092 115.62 C927.849 118.762 928.735 122.578 928.735 127.008 C928.735 133 926.067 138.563 920.825 143.477 L920.794 143.506 L920.761 143.535 C917.354 146.562 912.834 149.059 907.219 151.019 L935.717 198.412 L920.694 198.412 L888.092 144.039 L893.568 143.825 C896.053 143.727 898.541 143.24 901.042 142.36 L901.042 142.36 C901.417 142.216 903.678 141.297 907.825 139.603 C910.15 137.737 911.917 135.865 913.135 133.977 C915.311 130.203 915.559 124.657 913.171 120.921 L913.13 120.855 L913.091 120.788 C912.078 119.027 910.474 117.6 908.222 116.452 L908.08 116.379 L907.945 116.292 C906.089 115.094 903.093 114.149 898.934 113.449 L898.857 113.436 L898.781 113.42 C895.015 112.588 890.662 112.173 885.72 112.173 L855.056 112.173 L855.056 139.497 Z M641.654 198.412 L641.654 128.841 L654.65 128.841 L654.65 198.412 Z M757.046 152.981 L757.046 142.975 L801.701 142.975 L801.701 152.981 Z M842.06 198.412 L842.06 156.523 L855.056 156.523 L855.056 198.412 Z"/><path fill="#f96c58" d="M1077.172 118.583 C1077.172 106.709 1086.798 97.083 1098.672 97.083 C1110.547 97.083 1120.173 106.709 1120.173 118.583 C1120.173 130.458 1110.547 140.084 1098.672 140.084 C1086.798 140.084 1077.172 130.458 1077.172 118.583 Z"/><path fill="#f96c58" d="M79.827 101.993 C79.827 78.686 98.72 59.793 122.027 59.793 L218.041 59.793 C241.348 59.793 260.241 78.686 260.241 101.993 L260.241 198.007 C260.241 221.314 241.348 240.207 218.041 240.207 L122.027 240.207 C98.72 240.207 79.827 221.314 79.827 198.007 Z M220.398 83.405 L202.423 91.304 C202.373 110.35 199.379 143.545 190.234 160.469 C188.568 163.553 186.726 166.68 184.39 169.316 C180.715 173.464 176.342 177.52 171.007 179.395 C158.675 183.729 145.546 177.893 140.718 165.669 C134.948 151.062 143.99 133.595 160.266 132.431 C171.893 131.6 182.581 138.137 188.766 147.708 C192.13 138.311 194.281 128.7 195.176 118.747 C195.323 117.111 196.055 109.655 195.474 108.572 C194.268 106.323 191.002 104.576 188.891 103.298 C181.747 98.973 171.122 96.726 162.83 96.622 C130.065 96.213 104.596 121.932 103.338 154.294 C102.257 182.086 121.337 208.599 148.724 214.963 C155.713 216.587 162.946 217.036 170.074 216.141 C172.063 215.892 174.002 215.399 175.965 215.019 C182.401 213.775 188.75 210.618 194.147 206.973 C220.818 188.957 232.369 152.065 235.608 121.684 C236.312 115.084 236.574 97.948 236.774 91.321 Z M235.412 151.662 C234.921 155.418 233.53 159.182 232.345 162.769 C226.427 180.684 216.499 197.513 200.764 208.427 L200.741 213.518 L235.901 213.529 L235.834 151.662 Z"/></svg></a><nav class="nav" aria-label="Seitennavigation"><a href="#why">Problem</a><a href="#stack">System</a><a href="#autonomy">Autonomie</a><a href="#l1">Ebenen</a><a href="#system">Architektur</a><a href="#build">Umsetzung</a></nav><span class="pill">KONZEPT · IN ENTWICKLUNG</span></div></header>
 <main id="main">
@@ -533,9 +539,742 @@ h3{font-weight:700}
 <section class="footer"><div class="shell"><svg class="mark" viewBox="70 50 200 200" aria-hidden="true"><path fill="#f96c58" d="M79.827 101.993 C79.827 78.686 98.72 59.793 122.027 59.793 L218.041 59.793 C241.348 59.793 260.241 78.686 260.241 101.993 L260.241 198.007 C260.241 221.314 241.348 240.207 218.041 240.207 L122.027 240.207 C98.72 240.207 79.827 221.314 79.827 198.007 Z M220.398 83.405 L202.423 91.304 C202.373 110.35 199.379 143.545 190.234 160.469 C188.568 163.553 186.726 166.68 184.39 169.316 C180.715 173.464 176.342 177.52 171.007 179.395 C158.675 183.729 145.546 177.893 140.718 165.669 C134.948 151.062 143.99 133.595 160.266 132.431 C171.893 131.6 182.581 138.137 188.766 147.708 C192.13 138.311 194.281 128.7 195.176 118.747 C195.323 117.111 196.055 109.655 195.474 108.572 C194.268 106.323 191.002 104.576 188.891 103.298 C181.747 98.973 171.122 96.726 162.83 96.622 C130.065 96.213 104.596 121.932 103.338 154.294 C102.257 182.086 121.337 208.599 148.724 214.963 C155.713 216.587 162.946 217.036 170.074 216.141 C172.063 215.892 174.002 215.399 175.965 215.019 C182.401 213.775 188.75 210.618 194.147 206.973 C220.818 188.957 232.369 152.065 235.608 121.684 C236.312 115.084 236.574 97.948 236.774 91.321 Z M235.412 151.662 C234.921 155.418 233.53 159.182 232.345 162.769 C226.427 180.684 216.499 197.513 200.764 208.427 L200.741 213.518 L235.901 213.529 L235.834 151.662 Z"/></svg><div class="kicker">ANTERA / Konzept für ein agentisches KI-System</div><h2>Entscheidungen, die halten.<br><span>Auch ohne dich im Raum.</span></h2><p>Ein Aether-Hive-Konzept für abgesicherte Entscheidungen in Marketing und Vertrieb.</p><p class="fine">Alle Szenarien, Personen und Zahlen auf dieser Seite sind fiktiv. Stand November 2026.</p></div></section></main>
 
 <script>
+/* ---------- language: German is the source text, English the translation ----------
+   Same pattern as KAIROS and PARALLAX: EN/DE toggle in the header, choice kept in localStorage.
+   Order: ?lang=en|de in the link, then the saved choice, then the browser language. */
+const LANG_KEY='antera.lang';
+const isLang=l=>l==='en'||l==='de';
+let lang=(()=>{
+ const q=new URLSearchParams(location.search).get('lang');if(isLang(q))return q;
+ try{const saved=localStorage.getItem(LANG_KEY);if(isLang(saved))return saved}catch{}
+ return (navigator.language||'').toLowerCase().startsWith('de')?'de':'en'
+})();
+const EN=new Map([
+ ["Zum Inhalt springen", "Skip to content"],
+ ["Autonomie", "Autonomy"],
+ ["Ebenen", "Levels"],
+ ["Architektur", "Architecture"],
+ ["Umsetzung", "Build"],
+ ["KONZEPT · IN ENTWICKLUNG", "CONCEPT · IN DEVELOPMENT"],
+ ["Konzept · Agentisches KI-System in Entwicklung", "Concept · Agentic AI system in development"],
+ ["Entscheidungen, die halten", "Decisions that hold"],
+ ["Auch dort, wo du nicht bist.", "Even where you are not in the room."],
+ ["Marketing und Vertrieb entscheiden täglich über Budget, Kampagnen und Deals, meist auf Basis von Aktivitätszahlen und Annahmen. ANTERA ist ein agentisches System, das diese Entscheidungen absichert, vor dem Start, nach dem Lauf und mitten im Deal.", "Marketing and sales make daily decisions about budget, campaigns and deals, mostly based on activity numbers and assumptions. ANTERA is an agentic system that safeguards those decisions: before launch, after the run and in the middle of the deal."],
+ ["Der Agent arbeitet selbstständig: Er beobachtet, untersucht, findet Ursachen und bereitet Antworten vor. Entscheiden, starten und versenden bleiben beim Menschen. Die Regel dahinter: Darf stoppen, nie starten.", "The agent works on its own: it observes, investigates, finds causes and prepares answers. Deciding, starting and sending stay with humans. The rule behind it: may stop, never start."],
+ ["Das System verstehen ↓", "Understand the system ↓"],
+ ["Live-Demos testen", "Try the live demos"],
+ ["Diese Seite erklärt Idee und Architektur. Die Demos zeigen den geplanten Ablauf mit fiktiven Daten.", "This page explains the idea and the architecture. The demos show the planned flow with fictional data."],
+ ["Entscheidungskarte · KW 45", "Decision card · week 45"],
+ ["3 FÜR DICH", "3 FOR YOU"],
+ ["Was diese Woche einen Menschen braucht. Alles andere beobachtet ANTERA selbst.", "What needs a human this week. ANTERA watches everything else itself."],
+ ["Kampagne Q4b · Pflichtfeld fehlt", "Campaign Q4b · required field missing"],
+ ["AUTOMATISCH PAUSIERT", "PAUSED AUTOMATICALLY"],
+ ["Kampagne Q3 · Verlust-Diagnose", "Campaign Q3 · loss diagnosis"],
+ ["NACH DEM ANGEBOT", "AFTER THE PROPOSAL"],
+ ["Deal Maschinenbauer · Betriebsrat", "Machine builder deal · works council"],
+ ["HINWEIS", "HINT"],
+ ["Kampagne Q4 · Launch-Check", "Campaign Q4 · launch check"],
+ ["Ebene 1", "Level 1"],
+ ["hat gestoppt,", "has stopped something,"],
+ ["Ebene 2", "Level 2"],
+ ["hat eine Ursache gefunden,", "has found a cause,"],
+ ["Ebene 3", "Level 3"],
+ ["sieht eine stille Vetorolle.", "sees a silent veto role."],
+ ["Wieder starten", "Restarting"],
+ ["darf nur ein Mensch.", "is for humans only."],
+ ["01 / Das Problem", "01 / The problem"],
+ ["Drei Arten, wie gute Entscheidungen scheitern.", "Three ways good decisions fail."],
+ ["Sie sehen von außen gleich aus: Budget weg, keine Kunden, viele Meetings danach. Aber sie haben drei verschiedene Ursachen, und jede braucht eine andere Antwort.", "From the outside they look the same: budget gone, no customers, lots of meetings afterwards. But they have three different causes, and each needs a different answer."],
+ ["01 · KAPUTT", "01 · BROKEN"],
+ ["Der Mechanismus funktioniert nicht.", "The mechanism doesn’t work."],
+ ["Die Kampagne geht am Freitag live. Ein Pflichtfeld erreicht das CRM nicht. Bemerkt wird es am Montag, als das Budget schon verbraucht ist.", "The campaign goes live on Friday. A required field never reaches the CRM. It is noticed on Monday, when the budget is already spent."],
+ ["→ EBENE 1 · VERHINDERN", "→ LEVEL 1 · PREVENT"],
+ ["Alles im Plan, null Deals.", "Everything on plan, zero deals."],
+ ["Traffic wie geplant, einige MQLs, wenige SQLs. Kein einziger Kunde. Im Performance-Meeting fragt niemand, warum.", "Traffic as planned, some MQLs, a few SQLs. Not a single customer. In the performance meeting, nobody asks why."],
+ ["→ EBENE 2 · VERSTEHEN", "→ LEVEL 2 · UNDERSTAND"],
+ ["03 · UNSICHTBAR", "03 · INVISIBLE"],
+ ["Der Deal stirbt ohne dich.", "The deal dies without you."],
+ ["Neun Monate läuft alles gut. Dann stellt der Betriebsrat im Lenkungskreis eine Frage, auf die der Champion keine Antwort hat. Im CRM steht später „Kein Budget“.", "For nine months everything goes well. Then the works council asks a question in the steering committee that the champion can’t answer. Later the CRM says “No budget”."],
+ ["→ EBENE 3 · TRAGBAR MACHEN", "→ LEVEL 3 · MAKE PORTABLE"],
+ ["Drei Fehler, eine Ursache:", "Three failures, one cause:"],
+ ["Entscheidungen beruhen auf Annahmen, die niemand prüft.", "decisions rest on assumptions nobody checks."],
+ ["02 / Das System", "02 / The system"],
+ ["Ein Fundament. Drei Ebenen. Ein Agent.", "One foundation. Three levels. One agent."],
+ ["Alle Ebenen teilen dieselbe Evidenzbasis und dieselben Regeln. Jede beantwortet eine eigene Frage zu einem anderen Zeitpunkt. Die dritte Ebene ist neu: Sie erkennt, wenn Entscheidungen außerhalb deiner Sichtweite fallen.", "All levels share the same evidence base and the same rules. Each answers its own question at a different point in time. The third level is new: it detects when decisions are made out of your sight."],
+ ["EBENE 3 · TRAGBAR MACHEN", "LEVEL 3 · MAKE PORTABLE"],
+ ["Übersteht die Entscheidung den Raum, in dem du nicht bist?", "Will the decision survive the room you are not in?"],
+ ["NEUE EBENE", "NEW LEVEL"],
+ ["WAS DER AGENT TUT", "WHAT THE AGENT DOES"],
+ ["Erkennt stille Vetorollen wie Betriebsrat, Finanzen oder IT. Entwirft tragbare Antworten aus freigegebenen Aussagen.", "Detects silent veto roles such as the works council, finance or IT. Drafts portable answers from approved claims."],
+ ["ERGEBNIS", "RESULT"],
+ ["Entscheidungs-Landkarte, Argument-Pakete für den Champion", "Decision map, argument packs for the champion"],
+ ["WANN", "WHEN"],
+ ["Im laufenden Deal, vor dem Angebot", "During the deal, before the proposal"],
+ ["EBENE 2 · VERSTEHEN & LERNEN", "LEVEL 2 · UNDERSTAND & LEARN"],
+ ["Wo und warum haben wir sie verloren, und was ändern wir?", "Where and why did we lose them, and what do we change?"],
+ ["Untersucht jeden Lauf bis zum Deal, liest Verlustgründe und Gespräche, vergleicht mit gewonnenen Deals.", "Investigates every run through to the deal, reads loss reasons and conversations, compares with won deals."],
+ ["Verlust-Diagnose mit Beleg, Empfehlung für den nächsten Lauf", "Loss diagnosis with evidence, recommendation for the next run"],
+ ["Während und nach jedem Lauf", "During and after every run"],
+ ["EBENE 1 · VERHINDERN", "LEVEL 1 · PREVENT"],
+ ["Kann es funktionieren und sein Ziel beweisen?", "Can it work and prove its goal?"],
+ ["Prüft die Kette vom Klick bis zum Deal, vor dem Start und danach täglich. Bricht sie, stoppt er die Ausgaben.", "Checks the chain from click to deal, before launch and daily afterwards. If it breaks, the agent stops the spend."],
+ ["Launch-Check: GO oder BLOCKED, mit Grund und Owner", "Launch check: GO or BLOCKED, with reason and owner"],
+ ["Vor dem Start, dann laufend", "Before launch, then continuously"],
+ ["FUNDAMENT", "FOUNDATION"],
+ ["Was zählt als qualifiziert, als Opportunity, als Erfolg?", "What counts as qualified, as an opportunity, as success?"],
+ ["WAS DAS SYSTEM HÄLT", "WHAT THE SYSTEM HOLDS"],
+ ["Versionierte Begriffe, ein Evidenz-Graph über Kampagnen, Leads, Deals und Personen, ein Controller mit festen Regeln.", "Versioned definitions, an evidence graph across campaigns, leads, deals and people, a controller with fixed rules."],
+ ["Eine gemeinsame Wahrheit für Marketing und Vertrieb", "One shared truth for marketing and sales"],
+ ["Einmal festlegen, bewusst ändern", "Define once, change deliberately"],
+ ["KI", "AI"],
+ ["findet die Ursachen.", "finds the causes."],
+ ["Menschen", "Humans"],
+ ["entscheiden. Code setzt Grenzen.", "decide. Code sets the limits."],
+ ["03 / Autonomie", "03 / Autonomy"],
+ ["Mehr Autonomie. Klare Grenzen.", "More autonomy. Clear limits."],
+ ["ANTERA wartet nicht, bis jemand ein Dashboard öffnet. Der Agent arbeitet selbstständig, aber nur in eine Richtung: Er darf schützen, nie riskieren. Alles, was Geld ausgibt, Kunden erreicht oder Regeln ändert, bleibt beim Menschen.", "ANTERA doesn’t wait for someone to open a dashboard. The agent works on its own, but in one direction only: it may protect, never take risks. Anything that spends money, reaches customers or changes rules stays with humans."],
+ ["STUFE 1", "STAGE 1"],
+ ["Beobachten", "Observe"],
+ ["Rund um die Uhr, über alle Kampagnen und Deals.", "Around the clock, across all campaigns and deals."],
+ ["STUFE 2", "STAGE 2"],
+ ["Untersuchen", "Investigate"],
+ ["Startet Analysen selbst, sobald ein Signal auftaucht.", "Starts analyses itself as soon as a signal appears."],
+ ["STUFE 3", "STAGE 3"],
+ ["Vorbereiten", "Prepare"],
+ ["Diagnosen, Entwürfe und Aufgaben mit benanntem Owner.", "Diagnoses, drafts and tasks with a named owner."],
+ ["STUFE 4", "STAGE 4"],
+ ["Stoppen", "Stop"],
+ ["Pausiert Ausgaben, wenn ein Pflichtcheck bricht. Per Regel, nicht per Modell.", "Pauses spend when a mandatory check breaks. By rule, not by model."],
+ ["ANTERA darf selbst", "ANTERA may, on its own,"],
+ ["die Prüfkette täglich neu ausführen", "re-run the check chain every day"],
+ ["Untersuchungen starten, wenn Zahlen kippen", "start investigations when numbers turn"],
+ ["Verlustgründe mit Gesprächen abgleichen", "compare loss reasons with conversations"],
+ ["Antworten aus der Claim-Bibliothek entwerfen", "draft answers from the claim library"],
+ ["Aufgaben anlegen und Owner benachrichtigen", "create tasks and notify owners"],
+ ["Ausgaben pausieren, wenn die Kette bricht", "pause spend when the chain breaks"],
+ ["ANTERA darf nie", "ANTERA may never"],
+ ["eine Kampagne starten oder neu starten", "start or restart a campaign"],
+ ["Budget erhöhen oder umverteilen", "increase or reallocate budget"],
+ ["etwas an Kunden senden", "send anything to customers"],
+ ["Begriffe, Regeln oder Profile ändern", "change definitions, rules or profiles"],
+ ["Menschen bewerten oder ranken", "score or rank people"],
+ ["Unbelegtes als Fakt darstellen", "present unproven claims as fact"],
+ ["Darf", "May"],
+ ["stoppen", "stop"],
+ [". Nie", ". Never"],
+ ["starten", "start"],
+ ["04 / Ebene 1 · Verhindern", "04 / Level 1 · Prevent"],
+ ["Ohne verbundene Kette gibt es keine Antwort.", "Without a connected chain there is no answer."],
+ ["Bevor Geld fließt, prüft ANTERA jede Verbindung vom Klick bis zum Deal. Nicht nur, ob die Kampagne funktioniert, sondern ob sich ihr Ergebnis überhaupt nachweisen lässt. Nach dem Start läuft die Prüfung täglich weiter.", "Before money flows, ANTERA checks every connection from click to deal. Not just whether the campaign works, but whether its result can be proven at all. After launch, the check keeps running daily."],
+ ["KLICK → FORMULAR", "CLICK → FORM"],
+ ["Kommt der Klick am richtigen Ziel an?", "Does the click land in the right place?"],
+ ["VERBUNDEN", "CONNECTED"],
+ ["FORMULAR → CRM", "FORM → CRM"],
+ ["Erreichen alle Pflichtfelder das CRM?", "Do all required fields reach the CRM?"],
+ ["CRM → VERTRIEB", "CRM → SALES"],
+ ["Ist jeder Lead seiner Kampagne zugeordnet und beim Vertrieb?", "Is every lead assigned to its campaign and with sales?"],
+ ["VERTRIEB → DEAL", "SALES → DEAL"],
+ ["Wird erfasst, warum ein Deal gewonnen oder verloren wurde?", "Is it recorded why a deal was won or lost?"],
+ ["BRUCH", "BREAK"],
+ ["BLOCKED heißt nicht nur: Das funktioniert nicht.", "BLOCKED doesn’t just mean: this doesn’t work."],
+ ["Es heißt: Ihr würdet Geld ausgeben und nichts daraus lernen.", "It means: you would spend money and learn nothing from it."],
+ ["Bricht eine Verbindung während der Laufzeit, pausiert ANTERA die Ausgaben automatisch und benachrichtigt den Owner. Wieder starten darf nur ein Mensch. Ein bestandener Check ist kein Erfolgsversprechen, nur die Voraussetzung, aus dem Ergebnis zu lernen.", "If a connection breaks while the campaign is running, ANTERA pauses the spend automatically and notifies the owner. Only a human may restart. A passed check is not a promise of success, only the precondition for learning from the result."],
+ ["Launch-Check · Kampagne Q4b", "Launch check · Campaign Q4b"],
+ ["Diese Kampagne kann ihr Ziel nicht nachweisen.", "This campaign cannot prove its goal."],
+ ["CTA und Formular erreichbar", "CTA and form reachable"],
+ ["Pflichtfeld „Unternehmensgröße“ fehlt im CRM", "Required field “company size” missing in the CRM"],
+ ["Leads der Kampagne zugeordnet", "Leads assigned to the campaign"],
+ ["Attributionslücke bekannt und akzeptiert", "Attribution gap known and accepted"],
+ ["Automatisch:", "Automatic:"],
+ ["Ausgaben pausiert, Owner benachrichtigt.", "spend paused, owner notified."],
+ ["Nächster Schritt:", "Next step:"],
+ ["Feldmapping korrigieren, Prüfkette neu ausführen. Owner: Marketing Ops.", "fix the field mapping, re-run the check chain. Owner: Marketing Ops."],
+ ["05 / Ebene 2 · Verstehen", "05 / Level 2 · Understand"],
+ ["Warum hat niemand gekauft?", "Why did nobody buy?"],
+ ["Performance-Meetings enden oft bei Aktivität: Traffic wie geplant, einige MQLs, wenige SQLs. Die Zahl, für die eine Kampagne gestartet wird, steht nicht auf der Folie. ANTERA misst jeden Lauf bis zum Deal und sagt ehrlich, wie sicher die Antwort ist. Wähle einen Fall.", "Performance meetings often stop at activity: traffic as planned, some MQLs, a few SQLs. The number a campaign is launched for isn’t on the slide. ANTERA measures every run through to the deal and says honestly how certain the answer is. Pick a case."],
+ ["Falsche Zielgruppe", "Wrong audience"],
+ ["Viele Leads, kaum passende", "Many leads, hardly any that fit"],
+ ["Verloren nach dem Angebot", "Lost after the proposal"],
+ ["Gute Leads, Absagen ohne echten Grund", "Good leads, rejections with no real reason"],
+ ["Kette unterbrochen", "Broken chain"],
+ ["Daten fehlen auf dem Weg", "Data goes missing on the way"],
+ ["Zu früh für ein Urteil", "Too early to judge"],
+ ["Läuft erst seit drei Wochen", "Only running for three weeks"],
+ ["Rot markiert: die Stufe mit dem größten Verlust.", "Marked in red: the stage with the biggest loss."],
+ ["Auswertung", "Analysis"],
+ ["VORSCHLAG", "SUGGESTION"],
+ ["Warum", "Why"],
+ ["Sicherheit", "Confidence"],
+ ["Nächster Lauf", "Next run"],
+ ["An Ebene 3 übergeben ↓", "Hand over to level 3 ↓"],
+ ["Der Übergang zu Ebene 3:", "The transition to level 3:"],
+ ["Wenn Absagen nicht zu dem passen, was in den Gesprächen stand, lag das Problem selten am Preis. Dann ist der Deal vermutlich in einem Raum gestorben, in dem niemand von euch war. Genau dort setzt die neue Ebene an.", "when rejections don’t match what was said in the conversations, price was rarely the problem. The deal probably died in a room none of you were in. That is exactly where the new level comes in."],
+ ["06 / Ebene 3 · Tragbar machen", "06 / Level 3 · Make portable"],
+ ["Wer deinen Deal beendet, sitzt nie in deiner Demo.", "Whoever ends your deal never sits in your demo."],
+ ["Enterprise-Marketing überzeugt nicht, es macht Entscheidungen tragbar.", "Enterprise marketing doesn’t persuade, it makes decisions portable."],
+ ["heißt: Ein Argument muss so einfach und belastbar sein, dass es den Weg über den Flur übersteht, den Champion vor Schuld schützt und im Raum antwortet, wenn du nicht dabei bist.", "means: an argument must be so simple and robust that it survives the walk down the corridor, protects the champion from blame and answers in the room when you are not there."],
+ ["Was im Raum passiert ist", "What happened in the room"],
+ ["Lenkungskreis, Dienstag, 8:30 Uhr. Dein Vertrieb: nicht eingeladen.", "Steering committee, Tuesday, 8:30 am. Your sales team: not invited."],
+ ["Betriebsrat", "Works council"],
+ ["„Kann das System auswerten, wer wie lange woran arbeitet?“", "“Can the system analyse who works on what, and for how long?”"],
+ ["„Das müsste ich noch klären.“", "“I’d have to check that.”"],
+ ["Geschäftsführung", "Management"],
+ ["„Dann schieben wir das ins nächste Jahr.“", "“Then let’s push it to next year.”"],
+ ["Dauer: vier Minuten. Im CRM steht später als Verlustgrund:", "Duration: four minutes. Later the CRM lists the loss reason as:"],
+ ["„Kein Budget“", "“No budget”"],
+ ["Drei Tests für jedes Argument", "Three tests for every argument"],
+ ["Korridor:", "Corridor:"],
+ ["Kann der Champion den Fall in 30 Sekunden weitererzählen?", "Can the champion retell the case in 30 seconds?"],
+ ["Schutz:", "Protection:"],
+ ["Ist der Champion geschützt, falls es schiefgeht?", "Is the champion protected if it goes wrong?"],
+ ["Raum:", "Room:"],
+ ["Beantwortet das Argument die Fragen der Menschen, die nie mit dir sprechen?", "Does the argument answer the questions of people who never talk to you?"],
+ ["Live-Demo · Die Entscheidungs-Landkarte", "Live demo · The decision map"],
+ ["Derselbe Deal, kurz vor dem Angebot. Jede Lücke beginnt als grauer Hinweis. Erst wenn der Account Owner sie einordnet, wird daraus ein Risiko, mit dem passenden nächsten Schritt: Wer noch nicht eingebunden ist, braucht einen Weg in den Prozess. Wer still im Hintergrund prüft, braucht eine Unterlage, keinen Termin.", "The same deal, shortly before the proposal. Every gap starts as a grey hint. Only when the account owner classifies it does it become a risk, with the right next step: anyone not yet involved needs a way into the process. Anyone quietly reviewing in the background needs a document, not a meeting."],
+ ["Deal · Monat 7 · vor dem Angebot", "Deal · month 7 · before the proposal"],
+ ["Maschinenbauer, 1.200 Mitarbeitende · Analytics-Plattform für die Fertigung", "Machine builder, 1,200 employees · analytics platform for manufacturing"],
+ ["offene Risiken", "open risks"],
+ ["Hinweise, noch nicht eingeordnet", "hints, not yet classified"],
+ ["UNGEPRÜFT", "UNCHECKED"],
+ ["Zurücksetzen", "Reset"],
+ ["Ehrlich bleiben:", "Stay honest:"],
+ ["„Nicht sichtbar“ heißt nur, dass die verbundenen Daten keine Beteiligung zeigen. Im deutschen Mittelstand holt sich die Fachabteilung oft kurz und informell Rat bei Finanzen oder Legal, ganz ohne Kalendereintrag. Wer daraus sofort einen Alarm macht, nervt den Champion und kostet Vertrauen.", "“Not visible” only means that the connected data shows no involvement. In German mid-sized companies, departments often get quick, informal advice from finance or legal without any calendar entry. Turning that straight into an alarm annoys the champion and costs trust."],
+ ["Sechs Signale, auf die Ebene 3 achtet", "Six signals level 3 watches for"],
+ ["REGEL", "RULE"],
+ ["Fehlende Rollen", "Missing roles"],
+ ["Gewonnene Deals dieser Größe hatten Finanzen und IT vor dem Angebot beteiligt. Dieser zeigt nur den Champion.", "Won deals of this size had finance and IT involved before the proposal. This one shows only the champion."],
+ ["KI + ZITAT", "AI + QUOTE"],
+ ["Erwähnt, nicht sichtbar beteiligt", "Mentioned, not visibly involved"],
+ ["Eine Rolle wird in Gesprächen genannt, taucht danach aber nirgends auf. Startet immer als Hinweis.", "A role is mentioned in conversations but never appears again. Always starts as a hint."],
+ ["Stille nach dem Lenkungskreis", "Silence after the steering committee"],
+ ["Die Aktivität bricht ab, kurz nachdem der Champion das Thema „nach oben“ trägt.", "Activity stops shortly after the champion takes the topic “upstairs”."],
+ ["Neue Leser oder gar keine", "New readers, or none at all"],
+ ["Das Angebot wird von neuen Abteilungen geöffnet, oder nie weitergeleitet, obwohl es das müsste.", "The proposal is opened by new departments, or never forwarded although it should be."],
+ ["Späte Risikothemen", "Late risk topics"],
+ ["Sicherheit, Datenschutz oder Mitbestimmung tauchen in Monat sieben auf statt in Monat zwei.", "Security, data protection or co-determination come up in month seven instead of month two."],
+ ["Champion ohne Antwort", "Champion without an answer"],
+ ["Der Champion sagt „Das muss ich klären“ zu einer Frage, die für eine Vetorolle zentral ist.", "The champion says “I need to check that” to a question that is central to a veto role."],
+ ["07 / Spielregeln", "07 / Ground rules"],
+ ["Vier Regeln für alle Ebenen. Der Code setzt sie durch, nicht das Modell.", "Four rules for all levels. The code enforces them, not the model."],
+ ["REGEL 01", "RULE 01"],
+ ["Beobachtet, abgeleitet, zu prüfen.", "Observed, inferred, to be verified."],
+ ["Jeder Befund trennt, was in den Daten steht, was ANTERA daraus schließt und was ein Mensch prüfen muss. Eine Abwesenheit in den Daten ist ein Hinweis, kein Befund.", "Every finding separates what is in the data, what ANTERA concludes from it and what a human must verify. An absence in the data is a hint, not a finding."],
+ ["REGEL 02", "RULE 02"],
+ ["Darf stoppen, nie starten.", "May stop, never start."],
+ ["Schützende Eingriffe laufen automatisch und sind umkehrbar. Alles, was Geld ausgibt oder Kunden erreicht, braucht einen Menschen.", "Protective interventions run automatically and are reversible. Anything that spends money or reaches customers needs a human."],
+ ["REGEL 03", "RULE 03"],
+ ["Keine erfundenen Versprechen.", "No invented promises."],
+ ["Entwürfe nutzen nur freigegebene Aussagen. Unbelegtes sperrt die Freigabe. Und freigegeben heißt nicht beantwortet: Der Status zeigt jeden fehlenden Schritt.", "Drafts only use approved claims. Anything unproven blocks approval. And approved does not mean answered: the status shows every missing step."],
+ ["REGEL 04", "RULE 04"],
+ ["Entscheidungen bewerten, nicht Menschen.", "Assess decisions, not people."],
+ ["ANTERA analysiert Kampagnen, Deals und Entscheidungen. Kein Scoring, kein Ranking von Mitarbeitenden.", "ANTERA analyses campaigns, deals and decisions. No scoring, no ranking of employees."],
+ ["08 / Architektur", "08 / Architecture"],
+ ["Ein Investigator. Ein Controller. Bausteine, die es heute gibt.", "One investigator. One controller. Building blocks that exist today."],
+ ["Alle drei Ebenen laufen über dieselbe Architektur. Nichts davon braucht Forschung: vorhandene Systeme, eine Datenbank in der EU, ein Sprachmodell mit strukturierter Ausgabe und versionierte Regeln. Verfolge unten zwei echte Wege durch das System, abwechselnd: einen Launch, der gestoppt wird, und einen Hinweis aus einem Kundengespräch.", "All three levels run on the same architecture. None of it needs research: existing systems, a database in the EU, a language model with structured output and versioned rules. Below, follow two real paths through the system, taking turns: a launch that gets stopped, and a hint from a customer conversation."],
+ ["ANTERA Systemarchitektur", "ANTERA system architecture"],
+ ["Daten aus Ads, Website, CRM, Gesprächen und Produktnutzung werden über eine Aufnahme mit Einwilligungsprüfung in einen Evidenz-Graph geschrieben. Die KI-Extraktion liefert Fakten mit Zitat an den Controller. Der Controller prüft Begriffe, die Prüfkette, Veto-Profile und Stopp-Regeln und übergibt Fälle an den Investigator. Der Investigator erstellt Diagnosen und Entwürfe, die der Owner prüft. Ergebnisse sind Launch-Check, Verlust-Diagnose, Empfehlung für den nächsten Lauf, Entscheidungs-Landkarte und Wochen-Digest. Ergebnisse fließen quartalsweise in die Regeln zurück.", "Data from ads, website, CRM, conversations and product usage is written to an evidence graph through an intake with a consent check. AI extraction delivers facts with quotes to the controller. The controller checks definitions, the check chain, veto profiles and stop rules and passes cases to the investigator. The investigator creates diagnoses and drafts, which the owner reviews. Outputs are the launch check, loss diagnosis, recommendation for the next run, decision map and weekly digest. Results flow back into the rules every quarter."],
+ ["KI · DARF LESEN, UNTERSUCHEN, ENTWERFEN", "AI · MAY READ, INVESTIGATE, DRAFT"],
+ ["CODE + MENSCH · DARF STOPPEN UND ENTSCHEIDEN", "CODE + HUMAN · MAY STOP AND DECIDE"],
+ ["DATENQUELLEN", "DATA SOURCES"],
+ ["Ads & Kampagnen", "Ads & campaigns"],
+ ["Spend · Klicks", "Spend · clicks"],
+ ["Web & Formulare", "Web & forms"],
+ ["CRM & Deals", "CRM & deals"],
+ ["Leads · Opportunities", "Leads · opportunities"],
+ ["Gespräche", "Conversations"],
+ ["Transkripte", "Transcripts"],
+ ["Produkt & Historie", "Product & history"],
+ ["Nutzung · Ausgänge", "Usage · outcomes"],
+ ["AUFNAHME & SCHUTZ", "INTAKE & PRIVACY"],
+ ["Connectoren, nur lesend", "Connectors, read-only"],
+ ["EU-Hosting, Löschfristen", "EU hosting, retention"],
+ ["Einwilligung", "Consent"],
+ ["Pseudonym", "Pseudonym"],
+ ["NORMALISIERT", "NORMALISED"],
+ ["EVIDENZ-GRAPH", "EVIDENCE GRAPH"],
+ ["Kampagnen, Leads, Deals,", "Campaigns, leads, deals,"],
+ ["Personen, Entscheidungen", "people, decisions"],
+ ["Vektorsuche", "Vector search"],
+ ["KI-EXTRAKTION", "AI EXTRACTION"],
+ ["Zitate, Einwände,", "Quotes, objections,"],
+ ["Verlustgründe, Rollen", "loss reasons, roles"],
+ ["JSON-Schema", "JSON schema"],
+ ["Zitat", "Quote"],
+ ["FAKTEN + ZITAT", "FACTS + QUOTE"],
+ ["Begriffe, Prüfkette,", "Definitions, check chain,"],
+ ["Veto-Profile, Stopp-Regeln", "veto profiles, stop rules"],
+ ["Versioniert", "Versioned"],
+ ["STOPP", "STOP"],
+ ["FÄLLE", "CASES"],
+ ["Ursachen, Muster,", "Causes, patterns,"],
+ ["Vorschläge, Entwürfe", "suggestions, drafts"],
+ ["Zitatpflicht", "Must quote"],
+ ["NUR ENTWÜRFE", "DRAFTS ONLY"],
+ ["Entscheidet, gibt frei,", "Decides, approves,"],
+ ["brieft, startet neu", "briefs, restarts"],
+ ["FREIGABE", "APPROVAL"],
+ ["NEUSTART", "RESTART"],
+ ["ERGEBNISSE", "OUTPUTS"],
+ ["Launch-Check", "Launch check"],
+ ["Ebene 1 · GO oder BLOCKED", "Level 1 · GO or BLOCKED"],
+ ["Verlust-Diagnose", "Loss diagnosis"],
+ ["Ebene 2 · Wo und warum", "Level 2 · Where and why"],
+ ["Ebene 2 · Empfehlung mit Beleg", "Level 2 · Backed advice"],
+ ["Entscheidungs-Landkarte", "Decision map"],
+ ["Ebene 3 · Stille Vetorollen", "Level 3 · Silent veto roles"],
+ ["Wochen-Digest", "Weekly digest"],
+ ["Nur, was Handeln braucht", "Only what needs action"],
+ ["ERGEBNISSE → REGELN KALIBRIEREN · QUARTALSWEISE, DURCH MENSCHEN", "RESULTS → CALIBRATE RULES · QUARTERLY, BY HUMANS"],
+ ["Website & Formulare", "Website & forms"],
+ ["Gesprächstranskripte", "Conversation transcripts"],
+ ["AUFNAHME & SCHUTZ → EVIDENZ-GRAPH", "INTAKE & PRIVACY → EVIDENCE GRAPH"],
+ ["Nur lesend. Einwilligung geprüft, pseudonymisiert, in der EU gespeichert.", "Read-only. Consent checked, pseudonymised, stored in the EU."],
+ ["Zitate, Einwände, Verlustgründe und Rollen als strukturierte Fakten, jede mit Fundstelle.", "Quotes, objections, loss reasons and roles as structured facts, each with its source."],
+ ["↓ Fakten + Zitat", "↓ Facts + quote"],
+ ["Begriffe, Prüfkette, Veto-Profile und Stopp-Regeln. Darf Ausgaben pausieren, nie starten.", "Definitions, check chain, veto profiles and stop rules. May pause spend, never start it."],
+ ["↓ Fälle", "↓ Cases"],
+ ["Findet Ursachen und Muster, entwirft Vorschläge aus freigegebenen Aussagen.", "Finds causes and patterns, drafts suggestions from approved claims."],
+ ["↓ nur Entwürfe", "↓ drafts only"],
+ ["Entscheidet, gibt frei, brieft und startet neu.", "Decides, approves, briefs and restarts."],
+ ["↺ Ergebnisse kalibrieren die Regeln, quartalsweise, durch Menschen", "↺ Results calibrate the rules, quarterly, by humans"],
+ ["Zwei Wege durch das System, abwechselnd.", "Two paths through the system, taking turns."],
+ ["KI: liest, untersucht, entwirft", "AI: reads, investigates, drafts"],
+ ["Code: prüft reproduzierbar, darf stoppen", "Code: checks reproducibly, may stop"],
+ ["Mensch: entscheidet und verantwortet", "Human: decides and is accountable"],
+ ["Daten", "Data"],
+ ["Der Investigator hat acht Werkzeuge. Alle lesend.", "The investigator has eight tools. All read-only."],
+ ["check_launch_chain(kampagne)", "check_launch_chain(campaign)"],
+ ["Führt die Prüfkette P01–P04 aus und liefert das Protokoll.", "Runs the check chain P01–P04 and returns the log."],
+ ["get_campaign_funnel(kampagne)", "get_campaign_funnel(campaign)"],
+ ["Alle Stufen bis zum Deal, mit Fallzahlen.", "All stages through to the deal, with sample sizes."],
+ ["get_loss_reasons(zeitraum)", "get_loss_reasons(period)"],
+ ["Verlustgründe aus dem CRM, verknüpft mit Gesprächen.", "Loss reasons from the CRM, linked to conversations."],
+ ["Wie gewonnene Deals an dieser Stelle aussahen.", "What won deals looked like at this point."],
+ ["Termine, Phasen und Aktivität über die Zeit.", "Meetings, phases and activity over time."],
+ ["Personen, Rollen und Teilnahme an Terminen.", "People, roles and meeting attendance."],
+ ["search_transcripts(deal, frage)", "search_transcripts(deal, question)"],
+ ["Fundstellen mit Zitat, Sprecher und Datum.", "Matches with quote, speaker and date."],
+ ["get_claims(thema)", "get_claims(topic)"],
+ ["Nur freigegebene Aussagen aus der Claim-Bibliothek.", "Only approved claims from the claim library."],
+ ["Wer stoppt:", "Who stops:"],
+ ["Der Investigator hat keinen Schreibzugriff. Pausiert werden Ausgaben vom Controller, ausgelöst durch eine feste Regel, nicht durch eine Einschätzung des Modells. Inhalte aus Gesprächen, E-Mails und Dokumenten gelten als nicht vertrauenswürdig und können weder Regeln ändern noch Werkzeuge freischalten.", "the investigator has no write access. Spend is paused by the controller, triggered by a fixed rule, not by a judgement of the model. Content from conversations, emails and documents is treated as untrusted and can neither change rules nor unlock tools."],
+ ["Was womit gebaut wird", "What is built with what"],
+ ["Baustein", "Building block"],
+ ["Was er tut", "What it does"],
+ ["Umsetzung, z. B.", "Built with, e.g."],
+ ["Verantwortet", "Owned by"],
+ ["Connectoren", "Connectors"],
+ ["Liest Ads, Analytics, CRM, Termine, Transkripte und Dokumentaufrufe aus vorhandenen Systemen.", "Reads ads, analytics, CRM, meetings, transcripts and document views from existing systems."],
+ ["APIs von Ads, GA4, HubSpot oder Salesforce, Export des Call-Recorders, n8n für Abrufe", "APIs of ads, GA4, HubSpot or Salesforce, call recorder export, n8n for fetching"],
+ ["Evidenz-Graph", "Evidence graph"],
+ ["Eine Datenbank für Kampagnen, Leads, Deals, Personen und Entscheidungen, mit Suche in Gesprächen.", "A database for campaigns, leads, deals, people and decisions, with search across conversations."],
+ ["Postgres in der EU (z. B. Supabase, Frankfurt) mit pgvector", "Postgres in the EU (e.g. Supabase, Frankfurt) with pgvector"],
+ ["Gemeinsame Begriffe", "Shared definitions"],
+ ["Was zählt als qualifiziert, als Opportunity, als Verlust. Versioniert und von Marketing und Vertrieb freigegeben.", "What counts as qualified, as an opportunity, as a loss. Versioned and approved by marketing and sales."],
+ ["Versionierte Tabelle, Änderungen nur mit Freigabe", "Versioned table, changes only with approval"],
+ ["Marketing · Vertrieb", "Marketing · Sales"],
+ ["Prüfkette, Veto-Profile, Stopp-Regeln und Status-Ketten. Gleiche Eingabe, gleiche Regelversion, gleiches Ergebnis.", "Check chain, veto profiles, stop rules and status chains. Same input, same rules version, same result."],
+ ["Zustandsmaschine und SQL-Regeln in Postgres, Pausieren über die Ads-API", "State machine and SQL rules in Postgres, pausing via the ads API"],
+ ["Extraktion", "Extraction"],
+ ["Macht aus Gesprächen und Notizen strukturierte Fakten. Jede Aussage verweist auf ihre Fundstelle.", "Turns conversations and notes into structured facts. Every statement points to its source."],
+ ["Sprachmodell über EU-Endpunkt mit AVV, Ausgabe per JSON-Schema validiert", "Language model via an EU endpoint with a DPA, output validated by JSON schema"],
+ ["Startet Untersuchungen selbst, findet Ursachen und Muster, entwirft Vorschläge.", "Starts investigations itself, finds causes and patterns, drafts suggestions."],
+ ["Ein Agent mit acht lesenden Werkzeugen, geplante und ereignisgesteuerte Läufe", "One agent with eight read-only tools, scheduled and event-driven runs"],
+ ["Claim-Bibliothek", "Claim library"],
+ ["Alle Aussagen, die in Entwürfen stehen dürfen, mit Quelle und Version.", "All claims that may appear in drafts, with source and version."],
+ ["Tabelle mit Freigabe durch Produkt, Legal und Datenschutz", "Table with approval by product, legal and data protection"],
+ ["Produktmarketing", "Product marketing"],
+ ["Oberfläche", "Interface"],
+ ["Eine Entscheidungskarte pro Woche, Details pro Kampagne und Deal. Kein neues Tool, das man öffnen muss.", "One decision card per week, details per campaign and deal. No new tool to open."],
+ ["Seitenleiste im CRM, Digest in Slack oder Teams", "Sidebar in the CRM, digest in Slack or Teams"],
+ ["Woran wir messen, ob es funktioniert", "How we measure whether it works"],
+ ["EBENE 1", "LEVEL 1"],
+ ["Blocker vor dem Start", "Blockers before launch"],
+ ["Wie viele kaputte Verbindungen wurden erkannt, bevor Budget floss? Wie schnell wurde nach einem Stopp repariert?", "How many broken connections were caught before budget flowed? How quickly was the fix made after a stop?"],
+ ["EBENE 2", "LEVEL 2"],
+ ["Kampagnen bis zum Deal", "Campaigns through to the deal"],
+ ["Anteil der Läufe, die sich bis zum Deal nachverfolgen lassen, und Diagnosen, die das Team übernimmt.", "Share of runs that can be traced through to the deal, and diagnoses the team adopts."],
+ ["EBENE 3", "LEVEL 3"],
+ ["Lücken mit Briefing", "Gaps with a briefing"],
+ ["Bestätigte Lücken, auch stille Prüfungen, mit protokolliertem Champion-Briefing vor dem Angebot.", "Confirmed gaps, including silent reviews, with a logged champion briefing before the proposal."],
+ ["VERTRAUEN", "TRUST"],
+ ["Hilfe, nicht Kontrolle", "Help, not control"],
+ ["Erleben Champions und das eigene Team die Hinweise als hilfreich? Fehlalarme werden gezählt und erklärt.", "Do champions and your own team find the hints helpful? False alarms are counted and explained."],
+ ["ZITATTREUE", "QUOTE ACCURACY"],
+ ["Jede Aussage belegbar", "Every statement provable"],
+ ["Stichproben: Steht das Zitat wirklich so im Gespräch?", "Spot checks: is the quote really in the conversation like that?"],
+ ["CLAIMTREUE", "CLAIM ACCURACY"],
+ ["Null erfundene Versprechen", "Zero invented promises"],
+ ["In freigegebenen Entwürfen gibt es keine Aussage außerhalb der Bibliothek. Harte Regel.", "Approved drafts contain no claim from outside the library. Hard rule."],
+ ["Fairer Rückblick:", "A fair look back:"],
+ ["Es zählt nur der Wissensstand der jeweiligen Phase. Ein gewonnener Deal kann eine echte Lücke gehabt haben, ein verlorener aus ganz anderen Gründen gescheitert sein. Deshalb wird jede Meldung danach bewertet, ob sie eine echte, handlungsfähige Lücke zeigte, nicht nach Gewinn oder Verlust.", "only what was known in each phase counts. A won deal may have had a real gap, a lost one may have failed for entirely different reasons. So every alert is judged by whether it showed a real, actionable gap, not by win or loss."],
+ ["09 / Umsetzung", "09 / Build"],
+ ["Erst das Fundament. Dann eine Ebene nach der anderen.", "First the foundation. Then one level after another."],
+ ["Jede Stufe muss sich allein lohnen und ihre Abnahme bestehen, bevor die nächste kommt. Ebene 3 startet bewusst manuell: Der Pilot testet, ob sich das Verhalten des Teams ändert, nicht ob man Lücken automatisch finden kann. Die Zeitangaben sind Richtwerte für ein kleines Team.", "Every stage must pay off on its own and pass its acceptance test before the next one comes. Level 3 deliberately starts manually: the pilot tests whether the team’s behaviour changes, not whether gaps can be found automatically. The timings are rough guides for a small team."],
+ ["Fundament: Begriffe und Kette", "Foundation: definitions and chain"],
+ ["Gemeinsam mit Marketing und Vertrieb festlegen, was als qualifiziert, Opportunity und Verlust zählt. Kampagne, Lead und Deal verbinden, Verlustgrund als Pflichtfeld.", "Define together with marketing and sales what counts as qualified, opportunity and loss. Connect campaign, lead and deal, make the loss reason a required field."],
+ ["ABNAHME", "ACCEPTANCE"],
+ ["Begriffe freigegeben, jeder neue Lead ist seiner Kampagne zugeordnet.", "Definitions approved, every new lead is assigned to its campaign."],
+ ["2–3 WOCHEN", "2–3 WEEKS"],
+ ["Ebene 1: Launch-Check", "Level 1: Launch check"],
+ ["Prüfkette P01–P04 als reine Regeln, keine KI. Tägliche Wiederholung, automatisches Pausieren bei Bruch.", "Check chain P01–P04 as pure rules, no AI. Repeated daily, automatic pause on a break."],
+ ["Kein Start mehr ohne bestandene Kette. Jeder Stopp ist protokolliert und nachvollziehbar.", "No more launches without a passed chain. Every stop is logged and traceable."],
+ ["CA. 4 WOCHEN", "APPROX. 4 WEEKS"],
+ ["Ebene 3: Manueller Pilot", "Level 3: Manual pilot"],
+ ["Parallel: ein Vertriebsteam, das an deutsche Industrieunternehmen verkauft, eine Phase vor dem Angebot, ein Einwand. Hinweise kommen aus den Notizen des Account Owners. Jeder Deal läuft durch alle vier Schritte.", "In parallel: one sales team selling to German industrial companies, one phase before the proposal, one objection. Hints come from the account owner’s notes. Every deal goes through all four steps."],
+ ["Account Owner ordnen echte Lücken ein und briefen vor dem Angebot. Champions erleben es als Hilfe.", "Account owners classify real gaps and brief before the proposal. Champions experience it as help."],
+ ["6–8 WOCHEN", "6–8 WEEKS"],
+ ["Ebene 2: Investigator für „Wo und warum“", "Level 2: Investigator for “where and why”"],
+ ["Lesender Agent mit benannten Werkzeugen, Fallzahlen und konkurrierenden Erklärungen. Evaluiert an vergangenen Kampagnen, deren Ausgang bekannt ist, nur mit dem damaligen Wissensstand.", "Read-only agent with named tools, sample sizes and competing explanations. Evaluated on past campaigns with known outcomes, using only what was known at the time."],
+ ["Diagnosen sind belegt und werden vom Team übernommen.", "Diagnoses are backed by evidence and adopted by the team."],
+ ["CA. 6 WOCHEN", "APPROX. 6 WEEKS"],
+ ["Mehr Autonomie", "More autonomy"],
+ ["Ereignisgesteuerte Untersuchungen, automatische Erkennung für Ebene 3 nach Einwilligung und Abstimmung mit dem eigenen Betriebsrat. Regeln und Profile werden quartalsweise von Menschen kalibriert.", "Event-driven investigations, automatic detection for level 3 after consent and agreement with your own works council. Rules and profiles are calibrated by humans every quarter."],
+ ["Die Automatik findet die manuell bestätigten Lücken wieder, die Fehlalarme sinken.", "Automation finds the manually confirmed gaps again, and false alarms go down."],
+ ["LAUFEND", "ONGOING"],
+ ["Lohnt sich bei", "Worth it for"],
+ ["Komplexen B2B-Entscheidungen", "Complex B2B decisions"],
+ ["Spürbarem Budget für Kampagnen", "A substantial campaign budget"],
+ ["Drei oder mehr Personen auf Kundenseite", "Three or more people on the customer side"],
+ ["Verkaufszyklen ab etwa drei Monaten", "Sales cycles of about three months or longer"],
+ ["Wiederkehrenden Einwänden, die sich vorbereiten lassen", "Recurring objections you can prepare for"],
+ ["Lohnt sich nicht bei", "Not worth it for"],
+ ["Einfachen Käufen", "Simple purchases"],
+ ["Self-Service und Kreditkarten-Abschlüssen", "Self-service and credit card sign-ups"],
+ ["Kurzen Zyklen mit einer entscheidenden Person", "Short cycles with a single decision-maker"],
+ ["Sehr wenigen Kampagnen und Deals pro Jahr", "Very few campaigns and deals per year"],
+ ["Dann reicht ein sauberer CRM-Prozess.", "In that case, a clean CRM process is enough."],
+ ["10 / Datenschutz", "10 / Data protection"],
+ ["Wer Gespräche auswertet, braucht selbst einen Termin beim Betriebsrat.", "If you analyse conversations, you need a meeting with the works council yourself."],
+ ["Dieselbe Regel, die Deals beim Kunden kippt, gilt im eigenen Haus. Ein System, das Gespräche liest, muss vor allem vertrauenswürdig sein, sonst nutzt es niemand.", "The same rule that sinks deals at the customer applies in your own company. A system that reads conversations must above all be trustworthy, or nobody will use it."],
+ ["EINWILLIGUNG", "CONSENT"],
+ ["Aufzeichnung nur mit Zustimmung", "Recording only with consent"],
+ ["Alle Teilnehmenden werden zu Beginn informiert und können widersprechen. Ohne Einwilligung kein Transkript.", "All participants are informed at the start and can object. No consent, no transcript."],
+ ["DATENSPARSAMKEIT", "DATA MINIMISATION"],
+ ["E-Mails nur als Metadaten", "Emails as metadata only"],
+ ["Standardmäßig zählt nur, wer wann mit wem kommuniziert. Inhalte werden nur gelesen, wo es vereinbart ist.", "By default, only who communicates with whom and when counts. Content is only read where agreed."],
+ ["Bewusst keine Leistungsbewertung", "Deliberately no performance rating"],
+ ["KI, die die Leistung von Beschäftigten bewertet, gilt als Hochrisiko-Anwendung (Anhang III). ANTERA bewertet Entscheidungen und bleibt bewusst außerhalb dieses Bereichs.", "AI that evaluates employee performance counts as a high-risk application (Annex III). ANTERA assesses decisions and deliberately stays outside this area."],
+ ["MITBESTIMMUNG", "CO-DETERMINATION"],
+ ["Einführung mit dem eigenen Betriebsrat", "Rollout with your own works council"],
+ ["Zweck, Daten und Grenzen werden vorab offengelegt und bei Bedarf in einer Betriebsvereinbarung festgehalten.", "Purpose, data and limits are disclosed in advance and, if needed, set down in a works agreement."],
+ ["VERTRÄGE", "CONTRACTS"],
+ ["EU-Hosting und AVV überall", "EU hosting and DPAs everywhere"],
+ ["Auftragsverarbeitung mit allen Anbietern, auch dem Sprachmodell. Keine Nutzung der Daten für Modelltraining.", "Data processing agreements with all providers, including the language model. No use of the data for model training."],
+ ["LÖSCHUNG", "DELETION"],
+ ["Transkripte mit Ablaufdatum", "Transcripts with an expiry date"],
+ ["Rohtranskripte werden nach festgelegter Frist gelöscht. Was bleibt, sind pseudonymisierte Fakten mit Verweis.", "Raw transcripts are deleted after a set period. What remains are pseudonymised facts with a reference."],
+ ["Diese Systeme scheitern selten an der Technik.", "These systems rarely fail because of technology."],
+ ["ANTERA ist aus einem System entstanden, das technisch funktionierte und trotzdem eingestellt wurde. Die Logik war sauber, das Team konnte damit nicht arbeiten. Die Lektion ist dieselbe wie bei jedem Enterprise-Deal: Was die Menschen im Raum nicht mittragen, stirbt, egal wie gut es ist.", "ANTERA grew out of a system that worked technically and was shut down anyway. The logic was clean, but the team couldn’t work with it. The lesson is the same as in every enterprise deal: what the people in the room don’t support dies, no matter how good it is."],
+ ["Vier Muster, an denen solche Projekte scheitern", "Four patterns that make such projects fail"],
+ ["MUSTER 01", "PATTERN 01"],
+ ["Aktivität lässt sich besser berichten als Verlust.", "Activity is easier to report than loss."],
+ ["Traffic und MQLs sehen im Meeting gut aus. Fehlende Deals sind unangenehm, also verschwinden sie aus dem Report.", "Traffic and MQLs look good in the meeting. Missing deals are uncomfortable, so they vanish from the report."],
+ ["Jede Auswertung beginnt beim Deal. Aktivitätszahlen bleiben, als Diagnose, nicht als Erfolgsbeweis.", "Every analysis starts with the deal. Activity numbers stay, as a diagnosis, not as proof of success."],
+ ["MUSTER 02", "PATTERN 02"],
+ ["Zu viel System, zu wenig Alltag.", "Too much system, too little everyday work."],
+ ["Wer vierzig Entscheidungen lesen muss, liest keine. Ein lückenloses Regelwerk wird schnell zur Pflichtlektüre, die niemand öffnet.", "Anyone who has to read forty decisions reads none. A complete rulebook quickly becomes required reading that nobody opens."],
+ ["Der Agent arbeitet im Hintergrund. Sichtbar wird nur, was diese Woche einen Menschen braucht.", "The agent works in the background. Only what needs a human this week becomes visible."],
+ ["MUSTER 03", "PATTERN 03"],
+ ["Vertrieb besitzt den Deal, Marketing das Argument.", "Sales owns the deal, marketing the argument."],
+ ["Dazwischen liegt die Lücke, in der Deals sterben. Der Vertrieb merkt, dass ein Argument fehlt. Marketing erfährt es nie.", "In between lies the gap where deals die. Sales notices that an argument is missing. Marketing never hears about it."],
+ ["Jede Lücke hat zwei Namen: Der Account Owner entscheidet und brieft, das Produktmarketing liefert die Antwort.", "Every gap has two names: the account owner decides and briefs, product marketing supplies the answer."],
+ ["MUSTER 04", "PATTERN 04"],
+ ["„Jetzt werden wir überwacht.“", "“Now we’re being monitored.”"],
+ ["Sobald Gespräche analysiert werden, fürchtet das Team um seine Bewertung. Dann wird weniger aufgezeichnet und das System wird blind.", "As soon as conversations are analysed, the team worries about being rated. Then less gets recorded and the system goes blind."],
+ ["Bewertet Entscheidungen, nicht Menschen. Regeln offen, Betriebsvereinbarung vorab, kein Scoring von Personen.", "Assesses decisions, not people. Open rules, works agreement up front, no scoring of individuals."],
+ ["Woran Erfolg gemessen wird", "How success is measured"],
+ ["Jede Entscheidung hält, auch dort, wo du nicht bist.", "Every decision holds, even where you are not in the room."],
+ ["Kein Start ohne bestandene Prüfkette", "No launch without a passed check chain"],
+ ["Jede Kampagne bis zum Deal erklärbar", "Every campaign explainable through to the deal"],
+ ["Kein Deal verloren, weil eine Frage unvorbereitet war", "No deal lost because a question caught you unprepared"],
+ ["Verlustgründe, die mit dem echten Grund übereinstimmen", "Loss reasons that match the real reason"],
+ ["ANTERA / Konzept für ein agentisches KI-System", "ANTERA / Concept for an agentic AI system"],
+ ["Entscheidungen, die halten.", "Decisions that hold."],
+ ["Auch ohne dich im Raum.", "Even without you in the room."],
+ ["Ein Aether-Hive-Konzept für abgesicherte Entscheidungen in Marketing und Vertrieb.", "An Aether Hive concept for safeguarded decisions in marketing and sales."],
+ ["Alle Szenarien, Personen und Zahlen auf dieser Seite sind fiktiv. Stand November 2026.", "All scenarios, people and figures on this page are fictional. As of November 2026."],
+ ["ANTERA – zum Seitenanfang", "ANTERA – back to top"],
+ ["Seitennavigation", "Page navigation"],
+ ["Beispiel einer Wochenübersicht", "Example of a weekly overview"],
+ ["Beispiel Launch-Check", "Example launch check"],
+ ["Kampagnenfall wählen", "Choose a campaign case"],
+ ["Rollen im Buying Center", "Roles in the buying centre"],
+ ["Leitung PMO", "Head of PMO"],
+ ["14 Termine in 7 Monaten, der letzte vor 6 Tagen.", "14 meetings in 7 months, the last one 6 days ago."],
+ ["„Wir hören auf, Projektstunden in drei Excel-Listen zu suchen.“", "“We stop hunting for project hours in three Excel lists.”"],
+ ["Call, 14.05., Champion", "Call, 14 May, champion"],
+ ["Hat einen Kernsatz in eigenen Worten. Der Korridor-Test ist wahrscheinlich bestanden.", "Has a key sentence in their own words. The corridor test is probably passed."],
+ ["Hoch", "High"],
+ ["„Wie würdest du das in 30 Sekunden deiner Geschäftsführung erzählen?“", "“How would you explain this to your management in 30 seconds?”"],
+ ["Trägt den Fall intern weiter, in Räumen, in denen du nicht bist. Ihr Job in ANTERA: die vorbereiteten Antworten in den Raum tragen.", "Carries the case forward internally, in rooms you are not in. Their job in ANTERA: to bring the prepared answers into the room."],
+ ["Teamleitungen", "Team leads"],
+ ["Fachbereich", "Business unit"],
+ ["Gering", "Low"],
+ ["Akzeptanz im Alltag", "Everyday acceptance"],
+ ["„Wird das für uns mehr oder weniger Aufwand?“", "“Will this mean more or less work for us?”"],
+ ["Pilot mit 25 Nutzern abgeschlossen, Feedback positiv.", "Pilot with 25 users completed, feedback positive."],
+ ["Pilotbericht, 21.07.", "Pilot report, 21 July"],
+ ["Die Frage ist durch den Pilot beantwortet.", "The pilot has answered the question."],
+ ["Durch den Pilot beantwortet. Keine Aktion nötig.", "Answered by the pilot. No action needed."],
+ ["die Geschäftsführung", "management"],
+ ["Entscheidet im Lenkungskreis", "Decides in the steering committee"],
+ ["Budget und Priorität", "Budget and priority"],
+ ["„Warum jetzt, und was kostet es uns, nichts zu tun?“", "“Why now, and what does it cost us to do nothing?”"],
+ ["„Das geht im März in den Lenkungskreis, da sitzt dann auch unser GF.“", "“This goes to the steering committee in March, and our managing director will be there too.”"],
+ ["Call, 02.06., Champion", "Call, 2 June, champion"],
+ ["Kein Termin mit der Geschäftsführung in den verbundenen Daten.", "No meeting with management in the connected data."],
+ ["Kalender · CRM", "Calendar · CRM"],
+ ["Die Geschäftsführung entscheidet mit, ist aber nicht sichtbar beteiligt. In 9 von 11 gewonnenen Deals dieser Größe gab es vor dem Angebot einen Termin mit ihr.", "Management has a say in the decision but is not visibly involved. In 9 of 11 won deals of this size there was a meeting with them before the proposal."],
+ ["Mittel", "Medium"],
+ ["„Wie läuft das im Lenkungskreis ab, und was wird die Geschäftsführung dort wissen wollen?“", "“How does the steering committee work, and what will management want to know there?”"],
+ ["Ein Absatz für den Lenkungskreis", "One paragraph for the steering committee"],
+ ["Heute pflegen drei Abteilungen Projektstunden in getrennten Excel-Listen.", "Today three departments keep project hours in separate Excel lists."],
+ ["Champion, Call 14.05.", "Champion, call 14 May"],
+ ["Ein Pilot mit 25 Nutzern ist abgeschlossen, das Feedback ist positiv.", "A pilot with 25 users is complete, and the feedback is positive."],
+ ["Im ersten Jahr monatlich kündbar, also ohne langfristiges Risiko.", "Can be cancelled monthly in the first year, so no long-term risk."],
+ ["Claim-Bibliothek · Vertrieb v2", "Claim library · Sales v2"],
+ ["Vorschlag: Der Champion trägt den Absatz selbst vor, nicht als Folie.", "Suggestion: the champion presents the paragraph in person, not as a slide."],
+ ["Empfehlung", "Recommendation"],
+ ["Warum jetzt?", "Why now?"],
+ ["Excel-Listen, Pilotergebnis", "Excel lists, pilot result"],
+ ["Was kostet es, nichts zu tun?", "What does doing nothing cost?"],
+ ["Die Monatsabrechnung verzögert sich heute um drei bis vier Tage, weil Stunden manuell abgeglichen werden.", "Monthly billing is currently delayed by three to four days because hours are reconciled manually."],
+ ["Verzögerte Monatsabrechnung", "Delayed monthly billing"],
+ ["Finanzen", "Finance"],
+ ["Kaufmännische Leitung", "Head of finance"],
+ ["Gesamtkosten und Vertrag", "Total cost and contract"],
+ ["„Was kostet das über drei Jahre, und wie kommen wir wieder raus?“", "“What does this cost over three years, and how do we get out again?”"],
+ ["Finanzen taucht in keinem verbundenen Gespräch, keiner E-Mail und keinem Termin auf.", "Finance does not appear in any connected conversation, email or meeting."],
+ ["CRM · Transkripte · Kalender", "CRM · transcripts · calendar"],
+ ["Bei diesem Volumen entscheidet Finanzen sehr wahrscheinlich mit. In 10 von 12 gewonnenen Deals vergleichbarer Größe war Finanzen vor dem Angebot beteiligt.", "At this volume, finance very probably has a say. In 10 of 12 won deals of comparable size, finance was involved before the proposal."],
+ ["„Wer schaut sich Verträge dieser Größe bei euch noch an, und was wird diese Person wissen wollen?“", "“Who else looks at contracts of this size at your company, and what will that person want to know?”"],
+ ["Gesamtkosten und Ausstieg auf einer Seite", "Total cost and exit on one page"],
+ ["Gesamtkosten über drei Jahre laut Angebot, inklusive Einführung.", "Total cost over three years according to the proposal, including rollout."],
+ ["Angebot v2, 10.09.", "Proposal v2, 10 September"],
+ ["Vertragslaufzeit und Kündigungsfristen.", "Contract term and notice periods."],
+ ["Claim-Bibliothek · Legal v4", "Claim library · Legal v4"],
+ ["Vollständiger Datenexport bei Vertragsende.", "Full data export at the end of the contract."],
+ ["Claim-Bibliothek · Produkt v3", "Claim library · Product v3"],
+ ["„Spart 14 Stunden pro Woche“ ist eine Schätzung des Champions, kein Beleg.", "“Saves 14 hours a week” is the champion’s estimate, not evidence."],
+ ["Nicht belegt", "Not proven"],
+ ["Kosten über drei Jahre", "Cost over three years"],
+ ["Angebot v2", "Proposal v2"],
+ ["Ausstieg und Datenmitnahme", "Exit and data portability"],
+ ["Kündigung, Datenexport", "Cancellation, data export"],
+ ["die IT-Sicherheit", "IT security"],
+ ["IT-Sicherheit", "IT security"],
+ ["Informationssicherheit", "Information security"],
+ ["Freigabe von Systemen und Zugängen", "Approval of systems and access"],
+ ["„SSO, Hosting, Zertifikate, und wer haftet bei einem Vorfall?“", "“SSO, hosting, certificates, and who is liable in an incident?”"],
+ ["Sicherheitsfragebogen eingegangen, in Monat 7.", "Security questionnaire received, in month 7."],
+ ["E-Mail-Metadaten, 12.09.", "Email metadata, 12 September"],
+ ["Kein Termin mit der IT in den verbundenen Daten.", "No meeting with IT in the connected data."],
+ ["Kalender", "Calendar"],
+ ["Die IT ist spät dazugekommen. In gewonnenen Deals kam der Fragebogen im Schnitt in Monat 2. Wahrscheinlich prüft jemand Neues mit.", "IT joined late. In won deals, the questionnaire arrived in month 2 on average. Someone new is probably reviewing too."],
+ ["„Wer prüft den Fragebogen bei euch, und gibt es eigene Vorgaben zu Haftung und Meldewegen?“", "“Who reviews the questionnaire on your side, and do you have your own requirements for liability and reporting channels?”"],
+ ["Sicherheits-Kurzprofil", "Security profile in brief"],
+ ["Anmeldung per Single Sign-on über SAML.", "Login via single sign-on using SAML."],
+ ["Hosting in einem Rechenzentrum in der EU, ISO 27001 zertifiziert.", "Hosting in an EU data centre, ISO 27001 certified."],
+ ["Claim-Bibliothek · IT v2", "Claim library · IT v2"],
+ ["Aktueller Penetrationstest-Bericht auf Anfrage.", "Current penetration test report on request."],
+ ["Single Sign-on", "Single sign-on"],
+ ["Hosting und Zertifikate", "Hosting and certificates"],
+ ["EU-Rechenzentrum, ISO 27001, Pentest", "EU data centre, ISO 27001, pentest"],
+ ["Haftung bei einem Vorfall", "Liability in an incident"],
+ ["Haftung, Meldefristen und Ablauf bei Sicherheitsvorfällen sind im AVV und im SLA geregelt.", "Liability, reporting deadlines and the process for security incidents are set out in the DPA and the SLA."],
+ ["AVV und SLA", "DPA and SLA"],
+ ["Datenschutz", "Data protection"],
+ ["Datenschutzbeauftragte", "Data protection officer"],
+ ["Freigabe der Datenverarbeitung", "Approval of data processing"],
+ ["„Wo liegen die Daten, und gibt es einen AVV?“", "“Where is the data stored, and is there a DPA?”"],
+ ["„Unsere DSB will den AVV sehen.“", "“Our DPO wants to see the DPA.”"],
+ ["E-Mail, 28.08., Champion", "Email, 28 August, champion"],
+ ["AVV und technische Maßnahmen direkt an die DSB versendet.", "DPA and technical measures sent directly to the DPO."],
+ ["E-Mail, 30.08.", "Email, 30 August"],
+ ["Die Frage wurde direkt beantwortet.", "The question was answered directly."],
+ ["Bereits geklärt. Keine Aktion nötig.", "Already settled. No action needed."],
+ ["der Betriebsrat", "the works council"],
+ ["Mitbestimmung nach § 87 BetrVG", "Co-determination under § 87 BetrVG (German Works Constitution Act)"],
+ ["Kann die Einführung blockieren", "Can block the rollout"],
+ ["„Unser Betriebsrat ist bei allem, was nach Leistungskontrolle riecht, sehr sensibel.“", "“Our works council is very sensitive about anything that smells of performance monitoring.”"],
+ ["Danach keine Erwähnung und keine Beteiligung in den verbundenen Daten.", "No mention and no involvement in the connected data after that."],
+ ["Transkripte · Kalender", "Transcripts · calendar"],
+ ["Software, die Leistung oder Verhalten überwachen kann, ist mitbestimmungspflichtig (§ 87 Abs. 1 Nr. 6 BetrVG). Der Betriebsrat kann die Einführung also aufhalten, und der Champion hat das Thema selbst angesprochen.", "Software that can monitor performance or behaviour is subject to co-determination (§ 87 (1) no. 6 BetrVG). So the works council can hold up the rollout, and the champion raised the topic themselves."],
+ ["„Wie bindet ihr den Betriebsrat bei solchen Systemen üblicherweise ein, und was wird er fragen?“", "“How do you usually involve the works council with systems like this, and what will they ask?”"],
+ ["Antworten für den Betriebsrat", "Answers for the works council"],
+ ["Auswertungen für Führungskräfte lassen sich auf Teamebene begrenzen.", "Reports for managers can be limited to team level."],
+ ["Kein Ranking und kein Leistungsvergleich einzelner Mitarbeitender.", "No ranking and no performance comparison of individual employees."],
+ ["Muster-Betriebsvereinbarung als Vorlage verfügbar.", "Model works agreement available as a template."],
+ ["„Löschfristen frei einstellbar“ steht nicht in der Claim-Bibliothek.", "“Freely configurable retention periods” is not in the claim library."],
+ ["Nicht belegt · Produktteam fragen", "Not proven · ask the product team"],
+ ["Vorschlag: Einen Termin mit dem Betriebsrat vor Vertragsabschluss anbieten.", "Suggestion: offer a meeting with the works council before the contract is signed."],
+ ["Auswertung einzelner Personen", "Analysis of individuals"],
+ ["Teamebene, kein Ranking", "Team level, no ranking"],
+ ["Rahmen für die Einführung", "Framework for the rollout"],
+ ["Muster-Betriebsvereinbarung", "Model works agreement"],
+ ["Im Gespräch", "In conversation"],
+ ["In den Daten nicht sichtbar", "Not visible in the data"],
+ ["Hinweis eingeordnet", "Hint classified"],
+ ["Frage abgedeckt", "Question covered"],
+ ["Entwurf freigegeben", "Draft approved"],
+ ["Champion gebrieft", "Champion briefed"],
+ ["Noch nicht eingebunden", "Not yet involved"],
+ ["Prüft im Hintergrund", "Reviewing in the background"],
+ ["RISIKO HOCH", "HIGH RISK"],
+ ["RISIKO MITTEL", "MEDIUM RISK"],
+ ["VORBEREITET", "PREPARED"],
+ ["Hinweis, ungeprüft", "Hint, unchecked"],
+ ["Risiko", "Risk"],
+ ["In Arbeit", "In progress"],
+ ["Vorbereitet", "Prepared"],
+ ["Ein Gespräch mit dem Champion", "One conversation with the champion"],
+ ["Alle offenen Fragen in einer Runde", "All open questions in one go"],
+ ["Gebündelt statt einzeln nachgefragt. So bleibt der Account Owner Helfer, nicht Kontrolleur.", "Bundled instead of asked one by one. That keeps the account owner a helper, not an inspector."],
+ ["Alle Hinweise sind eingeordnet.", "All hints are classified."],
+ ["Nicht abgedeckt", "Not covered"],
+ ["Interner Fürsprecher", "Internal advocate"],
+ ["Eine Frage, auf die sich Vorbereitung lohnt", "A question worth preparing for"],
+ ["Abgeleitet aus Beobachtung und Muster. Keine Vorhersage, was gefragt wird.", "Inferred from observation and pattern. Not a prediction of what will be asked."],
+ ["Rolle im Deal", "Role in the deal"],
+ ["Trägt den Fall intern weiter.", "Carries the case forward internally."],
+ ["BEOBACHTET", "OBSERVED"],
+ ["ABGELEITET", "INFERRED"],
+ ["ZU PRÜFEN", "TO VERIFY"],
+ ["EINGEORDNET", "CLASSIFIED"],
+ ["Ergebnis", "Result"],
+ ["Als bereits geklärt markiert", "Marked as already settled"],
+ ["Die Lücke war nur in den Daten. Im Pilot zählt das als nicht bestätigter Hinweis. Der Grund wird notiert, die Beteiligung im CRM nachgetragen, damit die Regel besser wird.", "The gap was only in the data. In the pilot this counts as an unconfirmed hint. The reason is noted and the involvement added to the CRM, so the rule gets better."],
+ ["Rückgängig", "Undo"],
+ ["Schritt 1 · Account Owner", "Step 1 · Account owner"],
+ ["Was steckt hinter dem Hinweis?", "What is behind the hint?"],
+ ["Eine Frage an den Champion klärt es, gebündelt mit den anderen offenen Rollen:", "One question to the champion settles it, bundled with the other open roles:"],
+ ["Die Antwort entscheidet über den nächsten Schritt:", "The answer decides the next step:"],
+ ["Schon geklärt", "Already settled"],
+ ["Bis zur Einordnung bleibt es ein Hinweis, kein Risiko. Beide ersten Antworten sind echte Lücken, nur mit unterschiedlicher Lösung.", "Until it is classified it stays a hint, not a risk. The first two answers are both real gaps, just with different solutions."],
+ ["Schritt 2 · Abdeckung", "Step 2 · Coverage"],
+ ["Beantwortet der Entwurf die ganze Frage?", "Does the draft answer the whole question?"],
+ ["Abdeckung bestätigen", "Confirm coverage"],
+ ["Jeder Teil der Frage hat eine belegte Antwort.", "Every part of the question has a proven answer."],
+ ["Fehlenden Teil aus der Claim-Bibliothek ergänzen", "Add the missing part from the claim library"],
+ ["Bewusst offen lassen", "Deliberately leave open"],
+ ["Ergänzt wird nur aus der Claim-Bibliothek oder aus belegten Aussagen, nie mit freiem Text.", "Additions come only from the claim library or proven statements, never from free text."],
+ ["Schritt 3 · Freigabe", "Step 3 · Approval"],
+ ["Unbelegte Aussage entfernen", "Remove unproven statement"],
+ ["Entwurf freigeben", "Approve draft"],
+ ["Freigabe gesperrt: Eine Aussage hat keinen Beleg. Der Code lässt sie nicht durch.", "Approval blocked: one statement has no evidence. The code won’t let it through."],
+ ["Freigabe möglich, aber ein Teil der Frage bleibt offen. Das bleibt im Status sichtbar.", "Approval possible, but part of the question stays open. That remains visible in the status."],
+ ["Alle Aussagen sind belegt. Die Entscheidung liegt beim Account Owner.", "All statements are proven. The decision is the account owner’s."],
+ ["Unterlage für die stille Prüfung", "Document for the silent review"],
+ ["Champion briefen, Einbindung planen", "Brief the champion, plan the involvement"],
+ ["Übergabe protokollieren", "Log the handover"],
+ ["Briefing protokollieren", "Log the briefing"],
+ ["Achtung: Ein Teil der Frage ist offen. Das Briefing ist möglich, das Risiko bleibt.", "Careful: part of the question is open. The briefing is possible, the risk remains."],
+ ["Datum, Teilnehmende und offene Punkte landen im CRM.", "Date, participants and open points go into the CRM."],
+ ["Als stille Prüfung eingeordnet, Frage vollständig beantwortet, Entwurf freigegeben, Unterlage übergeben. Im nächsten Call fragt der Account Owner, ob die Prüfung Rückfragen ausgelöst hat.", "Classified as a silent review, question fully answered, draft approved, document handed over. In the next call the account owner asks whether the review raised any questions."],
+ ["Eingeordnet, Frage vollständig beantwortet, Entwurf freigegeben, Champion gebrieft. Im nächsten Call fragt der Account Owner, ob die Antwort im Raum genutzt wurde.", "Classified, question fully answered, draft approved, champion briefed. In the next call the account owner asks whether the answer was used in the room."],
+ ["Gebrieft, aber nicht vollständig vorbereitet", "Briefed, but not fully prepared"],
+ ["Offenen Teil jetzt ergänzen", "Add the open part now"],
+ ["Wird der Entwurf geändert, braucht er eine neue Freigabe und ein neues Briefing.", "If the draft changes, it needs a new approval and a new briefing."],
+ ["Qualifiziert", "Qualified"],
+ ["Kampagne A · Auswertung", "Campaign A · Analysis"],
+ ["Verloren direkt nach dem Formular.", "Lost right after the form."],
+ ["91 % der Leads passen nicht zum Ziel. Die Kampagne erreicht viele Menschen, aber kaum Unternehmen, die das Produkt kaufen würden.", "91% of the leads don’t fit the target. The campaign reaches many people but hardly any companies that would buy the product."],
+ ["143 von 212 Leads arbeiten in Unternehmen mit weniger als 10 Mitarbeitenden. Die Zielgruppe wurde nach Interessen definiert statt nach Firmengröße.", "143 of 212 leads work at companies with fewer than 10 employees. The audience was defined by interests instead of company size."],
+ ["Hoch · 212 Leads, Firmengröße bei 96 % erfasst", "High · 212 leads, company size recorded for 96%"],
+ ["Zielgruppe auf Unternehmen mit 50–500 Mitarbeitenden eingrenzen, Firmengröße als Pflichtfeld. Erwartung: weniger Leads, deutlich mehr qualifizierte.", "Narrow the audience to companies with 50–500 employees, make company size a required field. Expectation: fewer leads, far more of them qualified."],
+ ["Vorschlag · wartet auf Entscheidung von Marketing", "Suggestion · waiting for a decision from marketing"],
+ ["Kampagne B · Auswertung", "Campaign B · Analysis"],
+ ["→ EBENE 3", "→ LEVEL 3"],
+ ["Verloren zwischen Angebot und Abschluss.", "Lost between proposal and close."],
+ ["Die Kampagne bringt die richtigen Unternehmen, der Pilot überzeugt. Dann sagen 13 von 14 Opportunities ab, meist mit „verschoben“ oder „kein Budget“.", "The campaign brings in the right companies, the pilot convinces. Then 13 of 14 opportunities say no, mostly with “postponed” or “no budget”."],
+ ["In 9 der 13 Absagen wurden vorher Betriebsrat, Finanzen oder Geschäftsführung in Gesprächen erwähnt, aber nie getroffen. Der Verlustgrund im CRM passt nicht zu dem, was in den Gesprächen stand.", "In 9 of the 13 rejections, the works council, finance or management had been mentioned in conversations but never met. The loss reason in the CRM doesn’t match what was said in the conversations."],
+ ["Mittel · 13 Absagen, Muster in 9 davon", "Medium · 13 rejections, pattern in 9 of them"],
+ ["Kein Preis- und kein Zielgruppenproblem. Für laufende Deals in dieser Phase Ebene 3 einschalten: stille Vetorollen einordnen und Antworten vorbereiten.", "Not a price problem and not an audience problem. Switch on level 3 for running deals in this phase: classify silent veto roles and prepare answers."],
+ ["Übergabe an Ebene 3 · Decision Portability", "Handover to level 3 · Decision Portability"],
+ ["Kampagne C · Auswertung", "Campaign C · Analysis"],
+ ["KEINE DIAGNOSE", "NO DIAGNOSIS"],
+ ["Die Frage ist nicht beantwortbar.", "The question cannot be answered."],
+ ["Ab dem CRM verliert sich die Spur. ANTERA kann nicht sagen, warum niemand gekauft hat, und erfindet keine Antwort.", "The trail goes cold at the CRM. ANTERA cannot say why nobody bought, and doesn’t make up an answer."],
+ ["74 von 180 Leads sind im CRM keiner Kampagne zugeordnet. Verlustgründe werden nicht erfasst. Qualifizierung und Deals lassen sich nicht zurückverfolgen.", "74 of 180 leads are not assigned to any campaign in the CRM. Loss reasons are not recorded. Qualification and deals cannot be traced back."],
+ ["Keine · Datenkette unvollständig", "None · data chain incomplete"],
+ ["Mit Ebene 1 wäre diese Kampagne vor dem Start BLOCKED gewesen. Zuordnung und Verlustgrund reparieren, dann messbar neu starten.", "With level 1, this campaign would have been BLOCKED before launch. Fix the assignment and the loss reason, then restart measurably."],
+ ["Blockiert · Owner: Sales Ops", "Blocked · Owner: Sales Ops"],
+ ["Kampagne D · Zwischenstand", "Campaign D · Interim status"],
+ ["ZU FRÜH", "TOO EARLY"],
+ ["Noch kein Urteil über Deals.", "No verdict on deals yet."],
+ ["Null Deals sind hier kein Fehler. Der typische Verkaufszyklus beträgt 90 Tage, die Kampagne läuft seit drei Wochen. 5 Opportunities sind noch offen.", "Zero deals are not a failure here. The typical sales cycle is 90 days, the campaign has been running for three weeks. 5 opportunities are still open."],
+ ["Frühindikatoren: 29 % der Leads sind qualifiziert, 12 SQLs in drei Wochen. Für eine Aussage über Abschlüsse reicht die Zeit noch nicht.", "Early indicators: 29% of the leads are qualified, 12 SQLs in three weeks. It is too soon to say anything about closed deals."],
+ ["Gering für Deals · Frühindikatoren belastbar", "Low for deals · early indicators reliable"],
+ ["Nichts ändern, Budget nicht hochfahren. In sechs Wochen erneut bewerten, wenn die ersten Opportunities entschieden sind.", "Change nothing, don’t raise the budget. Reassess in six weeks, once the first opportunities are decided."],
+ ["Wiedervorlage in 6 Wochen, ANTERA erinnert selbst", "Follow-up in 6 weeks, ANTERA sends the reminder itself"],
+ ["0 · offen", "0 · open"],
+ ["LIVE · EBENE 1", "LIVE · LEVEL 1"],
+ ["LIVE · EBENE 3", "LIVE · LEVEL 3"],
+ ["Ein Formular-Eintrag der neuen Kampagne Q4b kommt an, nur lesend.", "A form entry from the new campaign Q4b comes in, read-only."],
+ ["Einwilligung geprüft, pseudonymisiert, in der EU gespeichert.", "Consent checked, pseudonymised, stored in the EU."],
+ ["Verknüpft mit Kampagne, Lead und Pflichtfeldern.", "Linked to campaign, lead and required fields."],
+ ["Prüfkette: Ein Pflichtfeld erreicht das CRM nicht. BLOCKED, Ausgaben automatisch pausiert.", "Check chain: a required field doesn’t reach the CRM. BLOCKED, spend paused automatically."],
+ ["Der Investigator findet die Ursache: geändertes Feldmapping nach dem letzten Formular-Update.", "The investigator finds the cause: field mapping changed after the last form update."],
+ ["Der Owner repariert und prüft erneut. Wieder starten darf nur ein Mensch.", "The owner fixes it and checks again. Only a human may restart."],
+ ["Launch-Check: wieder GO, mit vollständigem Protokoll.", "Launch check: GO again, with a complete log."],
+ ["Ein Kundengespräch vom 02.06. wird abgerufen, mit Einwilligung.", "A customer conversation from 2 June is retrieved, with consent."],
+ ["Verknüpft mit Deal, Personen und Terminen.", "Linked to deal, people and meetings."],
+ ["KI findet: „Betriebsrat“ wird erwähnt. Gespeichert mit Zitat, Sprecher und Datum.", "AI finds: “works council” is mentioned. Stored with quote, speaker and date."],
+ ["Veto-Profil: Betriebsrat erwähnt, aber nicht sichtbar beteiligt. Zunächst ein Hinweis.", "Veto profile: works council mentioned but not visibly involved. A hint for now."],
+ ["Der Investigator entwirft eine Antwort aus der Claim-Bibliothek.", "The investigator drafts an answer from the claim library."],
+ ["Der Account Owner ordnet ein, gibt frei und brieft den Champion.", "The account owner classifies it, approves and briefs the champion."],
+ ["Entscheidungs-Landkarte: vorbereitet für den Raum, in dem du nicht bist.", "Decision map: prepared for the room you are not in."],
+ ["Zwei Wege: Formular → Controller stoppt → Owner startet neu → Launch-Check. Gespräch → KI-Extraktion → Veto-Profil → Investigator → Owner → Entscheidungs-Landkarte.", "Two paths: Form → controller stops → owner restarts → launch check. Conversation → AI extraction → veto profile → investigator → owner → decision map."],
+ ["Open Source · v0.3 · Agentisches KI-System", "Open source · v0.3 · Agentic AI system"],
+ ["Auf GitHub", "On GitHub"],
+ ["Diese Seite erklärt Idee und Architektur; die Demos hier sind Illustrationen mit fiktiven Daten. ANTERA selbst ist installierbar:", "This page explains the idea and the architecture; the demos here are illustrations with fictional data. ANTERA itself is installable:"],
+ ["Open Source, Version 0.3", "open source, version 0.3"],
+ [", ein früher Stand.", ", an early version."],
+ ["Stand heute: ANTERA v0.3 ist Open Source.", "As of today: ANTERA v0.3 is open source."],
+ ["Für alle Stufen gibt es lauffähige Software (Node.js und SQLite, ohne weitere Abhängigkeiten; die KI-Teile nutzen optional Claude über die Anthropic-API): Begriffe und Prüfkette mit automatischem Pausieren, ein lesender Investigator mit Belegprüfung, die Entscheidungs-Landkarte mit Claim-Bibliothek und den vier Schritten. Noch nicht gebaut: Signal S04, die Postgres-Variante aus der Architektur und direkte Connectoren. Die KI-Teile sind bisher nur mit simulierten Antworten getestet, und die Abnahmen oben stehen noch aus: Dafür braucht es ein echtes Team mit echten Daten.", "There is working software for all stages (Node.js and SQLite, no other dependencies; the AI parts optionally use Claude via the Anthropic API): definitions and check chain with automatic pausing, a read-only investigator with evidence checks, the decision map with claim library and the four steps. Not built yet: signal S04, the Postgres variant from the architecture and direct connectors. The AI parts have only been tested with simulated responses so far, and the acceptance tests above are still to come: they need a real team with real data."],
+ ["Repository auf GitHub →", "Repository on GitHub →"],
+ ["ANTERA / Agentisches KI-System · Open Source", "ANTERA / Agentic AI system · Open source"],
+ ["Ein Aether-Hive-System für abgesicherte Entscheidungen in Marketing und Vertrieb.", "An Aether Hive system for safeguarded decisions in marketing and sales."],
+ ["Code auf GitHub", "Code on GitHub"],
+ ["Alle Szenarien, Personen und Zahlen auf dieser Seite sind fiktiv. Stand: 30. November 2026, ANTERA v0.3.", "All scenarios, people and figures on this page are fictional. As of 30 November 2026, ANTERA v0.3."]
+]);
+const tr=(de,en)=>lang==='en'?en:de;
+/* say(): look a German text up in the table, keep the white space around it */
+const say=s=>{
+ if(lang!=='en'||typeof s!=='string')return s;
+ const en=EN.get(s.replace(/\s+/g,' ').trim());
+ return en===undefined?s:s.match(/^\s*/)[0]+en+s.match(/\s*$/)[0]
+};
+{
+ const sets=[],known=s=>EN.has(s.replace(/\s+/g,' ').trim());
+ const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(walk.nextNode()){const n=walk.currentNode,de=n.data;if(known(de))sets.push(()=>{n.data=say(de)})}
+ document.querySelectorAll('[aria-label]').forEach(e=>{const de=e.getAttribute('aria-label');if(known(de))sets.push(()=>e.setAttribute('aria-label',say(de)))});
+ const meta=document.querySelector('meta[name="description"]'),titleDe=document.title,descDe=meta.content;
+ const box=document.createElement('div');box.className='langs';box.setAttribute('role','group');box.setAttribute('aria-label','Sprache / Language');
+ for(const [l,name] of [['en','English'],['de','Deutsch']]){
+  const b=document.createElement('button');b.type='button';b.lang=l;b.title=name;b.textContent=l.toUpperCase();
+  b.addEventListener('click',()=>{
+   if(l===lang)return;lang=l;
+   try{localStorage.setItem(LANG_KEY,l)}catch{}
+   try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',l);history.replaceState(null,'',u)}}catch{}
+   apply();document.dispatchEvent(new Event('site:lang'))
+  });
+  box.append(b)
+ }
+ document.querySelector('.topin').append(box);
+ const apply=()=>{
+  document.documentElement.lang=lang;document.title=tr(titleDe,"ANTERA | Agentic decision system");meta.content=tr(descDe,"Agentic AI system that safeguards decisions in marketing and sales: before launch, after the run and in the middle of the deal.");
+  sets.forEach(set=>set());box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.lang===lang)))
+ };
+ apply()
+}
+</script>
+<script>
 'use strict';
 const $=id=>document.getElementById(id);
-function h(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function h(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=say(txt);return e}
 const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Demo ---------- */
@@ -593,15 +1332,15 @@ const resolved=k=>R[k].done||S[k].gap==='handled'||(S[k].briefed&&S[k].cov==='fu
 function dotOf(k){if(resolved(k))return'ok';if(!S[k].gap)return'hint';if(S[k].cov==='todo')return'no';return'part'}
 function draftLines(k){const r=R[k],s=S[k];let L=r.lines.filter(x=>!(s.clean&&x[0]==='warn'));if(s.filled&&r.fill)L=L.slice(0,L.findIndex(x=>x[0]==='rec')<0?L.length:L.findIndex(x=>x[0]==='rec')).concat([['new',r.fill[1],r.fill[2]]],L.filter(x=>x[0]==='rec'));return L}
 function summary(){const vs=Object.keys(R).filter(isVeto);const risks=vs.filter(k=>!resolved(k)&&S[k].gap).length;const hints=vs.filter(k=>!resolved(k)&&!S[k].gap).length;$('openNum').textContent=risks;$('hintNum').textContent=hints;const b=$('riskBadge');
-if(risks>=3){b.className='status blocked';b.textContent='RISIKO HOCH'}else if(risks>0){b.className='status review';b.textContent='RISIKO MITTEL'}else if(hints>0){b.className='status wait';b.textContent='UNGEPRÜFT'}else{b.className='status go';b.textContent='VORBEREITET'}}
+if(risks>=3){b.className='status blocked';b.textContent=say('RISIKO HOCH')}else if(risks>0){b.className='status review';b.textContent=say('RISIKO MITTEL')}else if(hints>0){b.className='status wait';b.textContent=say('UNGEPRÜFT')}else{b.className='status go';b.textContent=say('VORBEREITET')}}
 function renderMap(){const m=$('map');m.replaceChildren();
 GROUPS.forEach(([key,label,cls])=>{const keys=Object.keys(R).filter(k=>R[k].col===key);const g=h('div','grp'+(cls?' '+cls:''));const hd=h('div','grp-h');hd.append(h('span',null,label),h('span',null,String(keys.length)));g.append(hd);
 keys.forEach(k=>{const r=R[k];const b=h('button','rb');b.setAttribute('aria-pressed',String(k===sel));b.append(h('i','dot '+dotOf(k)));const t=h('div');t.append(h('b',null,r.name),h('span',null,r.sub));b.append(t);
-b.append(h('span','vt'+(r.veto==='Hoch'?' hi':''),r.veto?'VETO '+r.veto.toUpperCase():'CHAMPION'));
+b.append(h('span','vt'+(r.veto==='Hoch'?' hi':''),r.veto?'VETO '+say(r.veto).toUpperCase():'CHAMPION'));
 b.onclick=()=>{sel=k;renderMap();renderDetail();if(window.innerWidth<=1060)$('rd').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};g.append(b)});m.append(g)});
-const lg=h('div','maplegend');[['#5d7378','Hinweis, ungeprüft'],['var(--red)','Risiko'],['var(--amber)','In Arbeit'],['var(--teal)','Vorbereitet']].forEach(([c,t])=>{const s=h('span');const i=h('i');i.style.background=c;s.append(i,document.createTextNode(t));lg.append(s)});m.append(lg);
+const lg=h('div','maplegend');[['#5d7378','Hinweis, ungeprüft'],['var(--red)','Risiko'],['var(--amber)','In Arbeit'],['var(--teal)','Vorbereitet']].forEach(([c,t])=>{const s=h('span');const i=h('i');i.style.background=c;s.append(i,document.createTextNode(say(t)));lg.append(s)});m.append(lg);
 const ask=h('div','askbox');ask.append(h('span','mono','Ein Gespräch mit dem Champion'),h('h4',null,'Alle offenen Fragen in einer Runde'));const open=Object.keys(R).filter(k=>isVeto(k)&&!R[k].done&&!S[k].gap);
-if(open.length){const ol=h('ol');open.forEach(k=>{const li=h('li');li.append(h('b',null,R[k].name.toUpperCase()),document.createTextNode(R[k].ver));ol.append(li)});ask.append(ol);ask.append(h('p',null,'Gebündelt statt einzeln nachgefragt. So bleibt der Account Owner Helfer, nicht Kontrolleur.'))}else ask.append(h('p',null,'Alle Hinweise sind eingeordnet.'));m.append(ask)}
+if(open.length){const ol=h('ol');open.forEach(k=>{const li=h('li');li.append(h('b',null,say(R[k].name).toUpperCase()),document.createTextNode(say(R[k].ver)));ol.append(li)});ask.append(ol);ask.append(h('p',null,'Gebündelt statt einzeln nachgefragt. So bleibt der Account Owner Helfer, nicht Kontrolleur.'))}else ask.append(h('p',null,'Alle Hinweise sind eingeordnet.'));m.append(ask)}
 function evBlock(cls,label,content){const e=h('div','eb '+cls);e.append(h('b',null,label));e.append(content);return e}
 function list(items){const ul=h('ul');items.forEach(([t,src])=>{const li=h('li',null,t);li.append(h('i',null,src));ul.append(li)});return ul}
 function stepStates(k){const s=S[k];const st=[];
@@ -609,21 +1348,21 @@ st[0]=s.gap?'sd':'cur';
 st[1]=s.cov==='full'?'sd':s.cov==='partial'?'part':(s.gap?'cur':'');
 st[2]=s.approved?'sd':(s.cov!=='todo'?'cur':'');
 st[3]=s.briefed?(s.cov==='full'?'sd':'part'):(s.approved?'cur':'');return st}
-function linesList(L){const ul=h('ul','dr-l');L.forEach(([kind,t,src])=>{const li=h('li',kind==='warn'?'warn':kind==='new'?'new':null);li.append(h('span','m '+(kind==='new'?'ok':kind),kind==='ok'||kind==='new'?'✓':kind==='warn'?'!':'→'));const x=h('div',null,t);x.append(h('i',null,src+(kind==='new'?' · ergänzt':'')));li.append(x);ul.append(li)});return ul}
-function covList(k){const ul=h('ul','dr-l');R[k].parts.forEach(p=>{const ok=covered(k,p);const li=h('li',ok?null:'open');li.append(h('span','m '+(ok?'ok':'no'),ok?'✓':'✕'));const x=h('div',null,p.t);x.append(h('i',null,ok?('Abgedeckt durch: '+(p.by||R[k].fillBy)):'Nicht abgedeckt'));li.append(x);ul.append(li)});return ul}
+function linesList(L){const ul=h('ul','dr-l');L.forEach(([kind,t,src])=>{const li=h('li',kind==='warn'?'warn':kind==='new'?'new':null);li.append(h('span','m '+(kind==='new'?'ok':kind),kind==='ok'||kind==='new'?'✓':kind==='warn'?'!':'→'));const x=h('div',null,t);x.append(h('i',null,say(src)+(kind==='new'?tr(' · ergänzt',' · added'):'')));li.append(x);ul.append(li)});return ul}
+function covList(k){const ul=h('ul','dr-l');R[k].parts.forEach(p=>{const ok=covered(k,p);const li=h('li',ok?null:'open');li.append(h('span','m '+(ok?'ok':'no'),ok?'✓':'✕'));const x=h('div',null,p.t);x.append(h('i',null,ok?(tr('Abgedeckt durch: ','Covered by: ')+say(p.by||R[k].fillBy)):'Nicht abgedeckt'));li.append(x);ul.append(li)});return ul}
 function act(cls,label,title){const a=h('div','act'+(cls?' '+cls:''));a.append(h('span','mono',label));if(title)a.append(h('h4',null,title));return a}
 function btn(txt,cls,fn,dis){const b=h('button','btn'+(cls?' '+cls:''),txt);b.onclick=fn;if(dis)b.disabled=true;return b}
 function renderDetail(){const k=sel,r=R[k],s=S[k],d=$('rd');d.replaceChildren();
 const head=h('div','rd-head');const l=h('div');l.append(h('span','mono',r.sub),h('h3',null,r.name));head.append(l);
-head.append(h('span','vb'+(r.veto==='Hoch'?'':' lo'),r.veto?('Vetomacht: '+r.veto+' · '+r.why):'Interner Fürsprecher'));d.append(head);
+head.append(h('span','vb'+(r.veto==='Hoch'?'':' lo'),r.veto?(tr('Vetomacht: ','Veto power: ')+say(r.veto)+' · '+say(r.why)):'Interner Fürsprecher'));d.append(head);
 const q=h('div','rq');if(r.q){q.append(h('span',null,'Eine Frage, auf die sich Vorbereitung lohnt'),h('p',null,r.q));if(!r.done)q.append(h('small',null,'Abgeleitet aus Beobachtung und Muster. Keine Vorhersage, was gefragt wird.'))}else{q.append(h('span',null,'Rolle im Deal'),h('p',null,'Trägt den Fall intern weiter.'))}d.append(q);
 d.append(evBlock('obs','BEOBACHTET',list(r.obs)));
-const inf=h('div');inf.append(h('p',null,r.inf),h('span','conf','SICHERHEIT: '+r.conf.toUpperCase()));d.append(evBlock('inf','ABGELEITET',inf));
-if(r.ver)d.append(evBlock('ver','ZU PRÜFEN',h('p',null,'Frage an den Champion: '+r.ver)));
+const inf=h('div');inf.append(h('p',null,r.inf),h('span','conf',tr('SICHERHEIT: ','CONFIDENCE: ')+say(r.conf).toUpperCase()));d.append(evBlock('inf','ABGELEITET',inf));
+if(r.ver)d.append(evBlock('ver','ZU PRÜFEN',h('p',null,tr('Frage an den Champion: ','Question for the champion: ')+say(r.ver))));
 if(r.done){d.append(h('div','done',r.doneNote));return}
-const stp=h('div','steps');stepStates(k).forEach((c,i)=>{const e=h('div','st'+(c?' '+c:''));e.append(h('i',null,c==='sd'?'✓':c==='part'?'!':String(i+1)),document.createTextNode(STEPS[i]));stp.append(e)});
+const stp=h('div','steps');stepStates(k).forEach((c,i)=>{const e=h('div','st'+(c?' '+c:''));e.append(h('i',null,c==='sd'?'✓':c==='part'?'!':String(i+1)),document.createTextNode(say(STEPS[i])));stp.append(e)});
 if(s.gap!=='handled')d.append(stp);
-if(MODE[s.gap]){const md=h('div','mode');md.append(h('b',null,'EINGEORDNET'),document.createTextNode(MODE[s.gap]+(s.gap==='shadow'?' → kein Termin anfragen. Der Champion braucht eine Unterlage, die er weitergeben kann.':' → der Champion entscheidet, ob und wann '+r.nm+' dazukommt.')));d.append(md)}
+if(MODE[s.gap]){const md=h('div','mode');md.append(h('b',null,'EINGEORDNET'),document.createTextNode(say(MODE[s.gap])+(s.gap==='shadow'?tr(' → kein Termin anfragen. Der Champion braucht eine Unterlage, die er weitergeben kann.',' → don’t ask for a meeting. The champion needs a document to pass on.'):tr(' → der Champion entscheidet, ob und wann '+r.nm+' dazukommt.',' → the champion decides whether and when '+say(r.nm)+' joins.'))));d.append(md)}
 let a;
 if(s.gap==='handled'){a=act('okbox','Ergebnis','Als bereits geklärt markiert');a.append(h('p',null,'Die Lücke war nur in den Daten. Im Pilot zählt das als nicht bestätigter Hinweis. Der Grund wird notiert, die Beteiligung im CRM nachgetragen, damit die Regel besser wird.'));const r2=h('div','dr-act');r2.append(btn('Rückgängig','ghost',()=>{s.gap=null;update()}));a.append(r2)}
 else if(!s.gap){a=act('','Schritt 1 · Account Owner','Was steckt hinter dem Hinweis?');a.append(h('p',null,'Eine Frage an den Champion klärt es, gebündelt mit den anderen offenen Rollen:'));a.append(h('p','askq',r.ver));a.append(h('p',null,'Die Antwort entscheidet über den nächsten Schritt:'));const r2=h('div','dr-act');r2.append(btn('Noch nicht eingebunden','',()=>{s.gap='notyet';update()}),btn('Prüft im Hintergrund','',()=>{s.gap='shadow';update()}),btn('Schon geklärt','ghost',()=>{s.gap='handled';update()}));r2.append(h('span','dr-note','Bis zur Einordnung bleibt es ein Hinweis, kein Risiko. Beide ersten Antworten sind echte Lücken, nur mit unterschiedlicher Lösung.'));a.append(r2)}
@@ -634,15 +1373,16 @@ a.append(r2)}
 else if(!s.approved){a=act('','Schritt 3 · Freigabe',r.title);const L=draftLines(k);a.append(linesList(L));const hasWarn=L.some(x=>x[0]==='warn');const r2=h('div','dr-act');
 if(hasWarn)r2.append(btn('Unbelegte Aussage entfernen','warn',()=>{s.clean=true;update()}));r2.append(btn('Entwurf freigeben','',()=>{s.approved=true;update()},hasWarn));
 r2.append(h('span','dr-note',hasWarn?'Freigabe gesperrt: Eine Aussage hat keinen Beleg. Der Code lässt sie nicht durch.':(s.cov==='partial'?'Freigabe möglich, aber ein Teil der Frage bleibt offen. Das bleibt im Status sichtbar.':'Alle Aussagen sind belegt. Die Entscheidung liegt beim Account Owner.')));a.append(r2)}
-else if(!s.briefed){const sh=s.gap==='shadow';a=act('','Schritt 4 · '+(sh?'Übergabe':'Briefing'),sh?'Unterlage für die stille Prüfung':'Champion briefen, Einbindung planen');a.append(h('p',null,sh?(cap(r.nm)+' prüft bereits, nur ohne uns. Kein Termin anfragen. Der Champion bekommt die Antwort als kurze Unterlage zum Weitergeben und weiß, wie er Rückfragen beantwortet.'):('Der Account Owner geht die Antwort mit dem Champion durch. Der Champion entscheidet, ob und wann '+r.nm+' dazukommt, zum Beispiel in einem kurzen Termin, den er selbst einlädt.')));
+else if(!s.briefed){const sh=s.gap==='shadow';a=act('',tr('Schritt 4 · ','Step 4 · ')+(sh?tr('Übergabe','Handover'):'Briefing'),sh?'Unterlage für die stille Prüfung':'Champion briefen, Einbindung planen');a.append(h('p',null,sh?(tr(cap(r.nm)+' prüft bereits, nur ohne uns. Kein Termin anfragen. Der Champion bekommt die Antwort als kurze Unterlage zum Weitergeben und weiß, wie er Rückfragen beantwortet.',cap(say(r.nm))+' is already reviewing, just without us. Don’t ask for a meeting. The champion gets the answer as a short document to pass on and knows how to handle follow-up questions.')):(tr('Der Account Owner geht die Antwort mit dem Champion durch. Der Champion entscheidet, ob und wann '+r.nm+' dazukommt, zum Beispiel in einem kurzen Termin, den er selbst einlädt.','The account owner goes through the answer with the champion. The champion decides whether and when '+say(r.nm)+' joins, for example in a short meeting the champion sets up.'))));
 const r2=h('div','dr-act');r2.append(btn(sh?'Übergabe protokollieren':'Briefing protokollieren','',()=>{s.briefed=true;update()}));r2.append(h('span','dr-note',s.cov==='partial'?'Achtung: Ein Teil der Frage ist offen. Das Briefing ist möglich, das Risiko bleibt.':'Datum, Teilnehmende und offene Punkte landen im CRM.'));a.append(r2)}
 else if(s.cov==='full'){a=act('okbox','Ergebnis','Vorbereitet');a.append(h('p',null,s.gap==='shadow'?'Als stille Prüfung eingeordnet, Frage vollständig beantwortet, Entwurf freigegeben, Unterlage übergeben. Im nächsten Call fragt der Account Owner, ob die Prüfung Rückfragen ausgelöst hat.':'Eingeordnet, Frage vollständig beantwortet, Entwurf freigegeben, Champion gebrieft. Im nächsten Call fragt der Account Owner, ob die Antwort im Raum genutzt wurde.'))}
-else{a=act('warnbox','Ergebnis','Gebrieft, aber nicht vollständig vorbereitet');const open=R[k].parts.filter(p=>!covered(k,p)).map(p=>p.t).join(', ');a.append(h('p',null,'Offen: '+open+'. Der Champion kennt die Antwort nur teilweise. Das Risiko bleibt, bis auch dieser Teil beantwortet ist.'));
+else{a=act('warnbox','Ergebnis','Gebrieft, aber nicht vollständig vorbereitet');const open=R[k].parts.filter(p=>!covered(k,p)).map(p=>say(p.t)).join(', ');a.append(h('p',null,tr('Offen: '+open+'. Der Champion kennt die Antwort nur teilweise. Das Risiko bleibt, bis auch dieser Teil beantwortet ist.','Open: '+open+(/[?]$/.test(open)?'':'.')+' The champion only knows part of the answer. The risk remains until this part is answered too.')));
 const r2=h('div','dr-act');if(r.fill)r2.append(btn('Offenen Teil jetzt ergänzen','warn',()=>{s.filled=true;s.cov='full';s.approved=false;s.briefed=false;update()}));r2.append(h('span','dr-note','Wird der Entwurf geändert, braucht er eine neue Freigabe und ein neues Briefing.'));a.append(r2)}
 d.append(a)}
 function update(){summary();renderMap();renderDetail()}
 $('reset').onclick=()=>{init();sel='br';update()};
 init();update();
+document.addEventListener('site:lang',update);
 
 
 /* ---------- Ebene 2: Verlust-Diagnose ---------- */
@@ -653,20 +1393,21 @@ audience:{title:'Kampagne A · Auswertung',n:[18400,212,19,4,2,0],lossAt:2,badge
 room:{title:'Kampagne B · Auswertung',n:[9800,96,41,22,14,1],lossAt:5,badge:['blocked','→ EBENE 3'],head:'Verloren zwischen Angebot und Abschluss.',desc:'Die Kampagne bringt die richtigen Unternehmen, der Pilot überzeugt. Dann sagen 13 von 14 Opportunities ab, meist mit „verschoben“ oder „kein Budget“.',why:'In 9 der 13 Absagen wurden vorher Betriebsrat, Finanzen oder Geschäftsführung in Gesprächen erwähnt, aber nie getroffen. Der Verlustgrund im CRM passt nicht zu dem, was in den Gesprächen stand.',conf:'Mittel · 13 Absagen, Muster in 9 davon',next:'Kein Preis- und kein Zielgruppenproblem. Für laufende Deals in dieser Phase Ebene 3 einschalten: stille Vetorollen einordnen und Antworten vorbereiten.',dec:'Übergabe an Ebene 3 · Decision Portability',handoff:true},
 broken:{title:'Kampagne C · Auswertung',n:[15200,180,null,null,null,null],lossAt:-1,badge:['blocked','KEINE DIAGNOSE'],head:'Die Frage ist nicht beantwortbar.',desc:'Ab dem CRM verliert sich die Spur. ANTERA kann nicht sagen, warum niemand gekauft hat, und erfindet keine Antwort.',why:'74 von 180 Leads sind im CRM keiner Kampagne zugeordnet. Verlustgründe werden nicht erfasst. Qualifizierung und Deals lassen sich nicht zurückverfolgen.',conf:'Keine · Datenkette unvollständig',next:'Mit Ebene 1 wäre diese Kampagne vor dem Start BLOCKED gewesen. Zuordnung und Verlustgrund reparieren, dann messbar neu starten.',dec:'Blockiert · Owner: Sales Ops'},
 early:{title:'Kampagne D · Zwischenstand',n:[11000,130,38,12,5,0],lossAt:-1,open:true,badge:['wait','ZU FRÜH'],head:'Noch kein Urteil über Deals.',desc:'Null Deals sind hier kein Fehler. Der typische Verkaufszyklus beträgt 90 Tage, die Kampagne läuft seit drei Wochen. 5 Opportunities sind noch offen.',why:'Frühindikatoren: 29 % der Leads sind qualifiziert, 12 SQLs in drei Wochen. Für eine Aussage über Abschlüsse reicht die Zeit noch nicht.',conf:'Gering für Deals · Frühindikatoren belastbar',next:'Nichts ändern, Budget nicht hochfahren. In sechs Wochen erneut bewerten, wenn die ersten Opportunities entschieden sind.',dec:'Wiedervorlage in 6 Wochen, ANTERA erinnert selbst'}};
-const fmt=n=>n.toLocaleString('de-DE');
-function show(k){const d=SC[k];const max=Math.log10(d.n[0]+1);
-$('dTitle').textContent=d.title;const b=$('dBadge');b.className='status '+d.badge[0];b.textContent=d.badge[1];
-$('dHead').textContent=d.head;$('dDesc').textContent=d.desc;$('dWhy').textContent=d.why;$('dConf').textContent=d.conf;$('dNext').textContent=d.next;$('dDec').textContent=d.dec;$('toL3').hidden=!d.handoff;
+const fmt=n=>n.toLocaleString(tr('de-DE','en-GB'));
+let current='audience';
+function show(k){current=k;const d=SC[k];const max=Math.log10(d.n[0]+1);
+$('dTitle').textContent=say(d.title);const b=$('dBadge');b.className='status '+d.badge[0];b.textContent=say(d.badge[1]);
+$('dHead').textContent=say(d.head);$('dDesc').textContent=say(d.desc);$('dWhy').textContent=say(d.why);$('dConf').textContent=say(d.conf);$('dNext').textContent=say(d.next);$('dDec').textContent=say(d.dec);$('toL3').hidden=!d.handoff;
 const f=$('funnel');f.replaceChildren();
 d.n.forEach((n,i)=>{const row=h('div','fr');let w,num,pct='';
 if(n===null){row.classList.add('unk');w=70;num='?';pct='–'}
 else{w=n===0?3:Math.max(5,Math.log10(n+1)/max*100);num=fmt(n);const p=d.n[i-1];
-if(i>0&&p){const r=n/p;pct=i===d.lossAt?'−'+Math.round((1-r)*100)+' %':(r>0&&r*100<10?(r*100).toFixed(1).replace('.',','):Math.round(r*100))+' %'}
+if(i>0&&p){const r=n/p;pct=i===d.lossAt?'−'+Math.round((1-r)*100)+tr(' %','%'):(r>0&&r*100<10?(r*100).toFixed(1).replace('.',tr(',','.')):Math.round(r*100))+tr(' %','%')}
 if(i===d.lossAt)row.classList.add('loss');
 if(d.open&&i===stages.length-1){row.classList.add('open');num='0 · offen';pct=''}}
 const bar=h('div','bar');const fill=h('i');bar.append(fill);row.append(h('span','lab',stages[i]),bar,h('span','n',num),h('span','pct',pct));f.append(row);requestAnimationFrame(()=>{fill.style.width=w+'%'})})}
 document.querySelectorAll('.scen button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.scen button').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));show(btn.dataset.s)}));
-show('audience')})();
+show(current);document.addEventListener('site:lang',()=>show(current))})();
 
 /* ---------- Architektur-Animation: zwei Wege ---------- */
 (function(){const svg=$('archSvg'),pk=$('packet'),cap=$('capText'),tag=$('capTag');if(!svg)return;
@@ -676,8 +1417,8 @@ const ROUTES=[
 ROUTES.forEach(r=>{r.el=$(r.path);r.len=r.el.getTotalLength();r.nodes=r.stops.map(([id,t,c])=>{const el=$(id);const g=a=>parseFloat(el.getAttribute(a));return{el,b:{x:g('x'),y:g('y'),width:g('width'),height:g('height')},t,c}})});
 const speed=165,hold=1700;const core=pk.querySelector('.pk-core'),glow=pk.querySelector('.pk-glow');
 let ri=0,cur=-1,start=null,raf=null,running=false;
-function setCap(t){cap.style.opacity=0;setTimeout(()=>{cap.textContent=t;cap.style.opacity=1},180)}
-function begin(){const r=ROUTES[ri];tag.textContent=r.tag;tag.className='live '+r.cls;pk.style.opacity=1;document.querySelectorAll('#archSvg .on').forEach(e=>e.classList.remove('on'));cur=0;const n=r.nodes[0];n.el.classList.add('on');core.setAttribute('fill',n.c);glow.setAttribute('fill',n.c);setCap(n.t)}
+function setCap(t){cap.style.opacity=0;setTimeout(()=>{cap.textContent=say(t);cap.style.opacity=1},180)}
+function begin(){const r=ROUTES[ri];tag.textContent=say(r.tag);tag.className='live '+r.cls;pk.style.opacity=1;document.querySelectorAll('#archSvg .on').forEach(e=>e.classList.remove('on'));cur=0;const n=r.nodes[0];n.el.classList.add('on');core.setAttribute('fill',n.c);glow.setAttribute('fill',n.c);setCap(n.t)}
 function frame(ts){const r=ROUTES[ri],dur=r.len/speed*1000;if(!start){start=ts;begin()}const el=ts-start;
 if(el>dur+hold){ri=(ri+1)%ROUTES.length;start=ts;begin();raf=requestAnimationFrame(frame);return}
 const p=r.el.getPointAtLength(Math.min(el,dur)/dur*r.len);pk.setAttribute('transform','translate('+p.x+' '+p.y+')');
@@ -691,7 +1432,8 @@ function stop(){running=false;if(raf)cancelAnimationFrame(raf);raf=null}
 const steps=[...document.querySelectorAll('#archStack .as-step')];let si=0,tmr=null;
 function stackTick(){steps.forEach(s=>s.classList.remove('on'));steps[si].classList.add('on');si=(si+1)%steps.length}
 function playStack(){if(!tmr){stackTick();tmr=setInterval(stackTick,1500)}}function stopStack(){clearInterval(tmr);tmr=null}
-if(RM){cap.textContent='Zwei Wege: Formular → Controller stoppt → Owner startet neu → Launch-Check. Gespräch → KI-Extraktion → Veto-Profil → Investigator → Owner → Entscheidungs-Landkarte.';return}
+if(RM){const still=()=>{cap.textContent=say('Zwei Wege: Formular → Controller stoppt → Owner startet neu → Launch-Check. Gespräch → KI-Extraktion → Veto-Profil → Investigator → Owner → Entscheidungs-Landkarte.')};still();document.addEventListener('site:lang',still);return}
+document.addEventListener('site:lang',()=>{if(cur>=0){tag.textContent=say(ROUTES[ri].tag);cap.textContent=say(ROUTES[ri].nodes[cur].t)}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{const mobile=window.innerWidth<=820;if(e.isIntersecting){if(mobile){stop();playStack()}else{stopStack();play()}}else{stop();stopStack()}}),{threshold:.25});
 io.observe(document.querySelector('.arch-wrap'))})();
 

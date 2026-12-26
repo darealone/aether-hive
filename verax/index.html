@@ -271,6 +271,12 @@ footer a{color:var(--ice)}
 .film #scaler{margin:0 auto}
 .film #frame{box-shadow:0 0 0 1px var(--ice-12)}
 .film #transport{padding:12px 0 0}
+/* language toggle, same pattern as KAIROS */
+.langs{display:flex;flex:none;overflow:hidden;border:1px solid var(--line);border-radius:10px}
+.langs button{border:0;background:transparent;color:var(--muted);padding:8px 10px;font:700 11px/1.25 var(--mono);letter-spacing:.08em;cursor:pointer}
+.langs button:hover{color:var(--cream,#F5EEDE)}
+.langs button[aria-pressed="true"]{background:var(--lime);color:#001E27}
+.langs button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -647,18 +653,282 @@ VERAX_TOKEN=vxm_… node bin/verax.js run 12
 </footer>
 
 <script>
+/* ---------- language: German is the source text, English the translation ----------
+   Same pattern as KAIROS and PARALLAX: EN/DE toggle in the header, choice kept in localStorage.
+   Order: ?lang=en|de in the link, then the saved choice, then the browser language. */
+const LANG_KEY='verax.lang';
+const isLang=l=>l==='en'||l==='de';
+let lang=(()=>{
+ const q=new URLSearchParams(location.search).get('lang');if(isLang(q))return q;
+ try{const saved=localStorage.getItem(LANG_KEY);if(isLang(saved))return saved}catch{}
+ return (navigator.language||'').toLowerCase().startsWith('de')?'de':'en'
+})();
+const EN=new Map([
+ ["Zum Inhalt", "Skip to content"],
+ ["Launch-Readiness-Gate", "Launch readiness gate"],
+ ["Ablauf", "How it works"],
+ ["Ausprobieren", "Try it"],
+ ["Regeln", "Rules"],
+ ["Open Source · Apache-2.0 · Selbst gehostet", "Open source · Apache-2.0 · Self-hosted"],
+ ["Kein Launch", "No launch"],
+ ["ohne", "without"],
+ ["Beleg.", "proof."],
+ ["VERAX MERIDIAN prüft vor dem Start, ob alles, wovon ein Launch abhängt, wirklich funktioniert, und gibt nur mit namentlicher Freigabe grünes Licht. Jede Entscheidung landet in einem Protokoll, das sich nicht unbemerkt ändern lässt.", "Before go-live, VERAX MERIDIAN checks that everything a launch depends on really works, and only gives the green light with a named approval. Every decision goes into a log that cannot be changed unnoticed."],
+ ["In 2 Minuten starten", "Get started in 2 minutes"],
+ ["▶ Film ansehen", "▶ Watch the film"],
+ ["Keine Abhängigkeiten", "No dependencies"],
+ ["Eine SQLite-Datei", "One SQLite file"],
+ ["Deutsch & Englisch", "English & German"],
+ ["CI-tauglich", "CI-ready"],
+ ["Webinar-Kampagne Q1", "Webinar campaign Q1"],
+ ["Fingerprint 3f9a…c21e · Regeln 2026.1", "Fingerprint 3f9a…c21e · Rules 2026.1"],
+ ["Landingpage erreichbar", "Landing page reachable"],
+ ["kritisch", "critical"],
+ ["Routing-API liefert Queue", "Routing API returns queue"],
+ ["Testlead kommt im CRM an", "Test lead arrives in the CRM"],
+ ["Freigabe durch zweite Person", "Approval by a second person"],
+ ["CHECK_FAILED · Feld company_size fehlt im CRM", "CHECK_FAILED · field company_size missing in CRM"],
+ ["● Protokoll verifiziert", "● Log verified"],
+ ["Erklärt in 80 Sekunden", "Explained in 80 seconds"],
+ ["Eine Kette, vier Prüfungen,", "One chain, four checks,"],
+ ["ein Beleg.", "one proof."],
+ ["Der Film zeigt einen Launch von der Anzeige bis zum Routing: wo die Kette reißt, wie VERAX es bemerkt und warum ohne zweite Person kein GO entsteht. Kapitel anklicken, um zu springen.", "The film follows a launch from ad to routing: where the chain breaks, how VERAX notices, and why there is no GO without a second person. Click a chapter to jump to it."],
+ ["· Erklärt", "· Explained"],
+ ["Dashboard · live · alles grün", "Dashboard · live · all green"],
+ ["Synthetischer Test-Lead", "Synthetic test lead"],
+ ["CHECK_FAILED · company_size fehlt im CRM", "CHECK_FAILED · company_size missing in CRM"],
+ ["Behoben · Feld zugeordnet · erneut bestanden", "Fixed · field mapped · passed again"],
+ ["Launch-Readiness-Gate · Open Source", "Launch readiness gate · Open source"],
+ ["Prüfung 1 / 4", "Check 1 / 4"],
+ ["Kritisch", "Critical"],
+ ["Entscheidungsregeln", "Decision rules"],
+ ["Version 2026.1 · im Code · getestet", "Version 2026.1 · in code · tested"],
+ ["Gleiche Eingaben, gleiches Ergebnis", "Same inputs, same result"],
+ ["DETERMINISTISCH", "DETERMINISTIC"],
+ ["Fehler oder Zeitüberschreitung", "Error or timeout"],
+ ["UNBEKANNT ≠ BESTANDEN", "UNKNOWN ≠ PASSED"],
+ ["Kritische Prüfung fehlgeschlagen, unbekannt, veraltet oder nie gelaufen", "Critical check failed, unknown, stale or never run"],
+ ["Kritische Prüfung abhaken", "Ticking off a critical check"],
+ ["NICHT MÖGLICH", "NOT POSSIBLE"],
+ ["Alle kritischen Prüfungen frisch bestanden. Eine zweite Person hat genau diesen Stand freigegeben.", "All critical checks freshly passed. A second person approved exactly this state."],
+ ["Technisch steht nichts im Weg, aber ein Mensch wird gebraucht: eine fehlende Freigabe oder eine Lücke ohne dokumentierte Ausnahme.", "Nothing technical is in the way, but a human is needed: a missing approval or a gap without a documented exception."],
+ ["Eine kritische Prüfung ist fehlgeschlagen, nicht verifizierbar, veraltet oder nie gelaufen. Das lässt sich nicht wegklicken.", "A critical check failed, cannot be verified, is stale or never ran. You can’t click that away."],
+ ["Freigabe", "Approval"],
+ ["Vier-Augen-Prinzip", "Four-eyes principle"],
+ ["Launch-Verantwortliche", "Launch owner"],
+ ["darf den eigenen Launch nicht freigeben", "may not approve their own launch"],
+ ["✕ NICHT ERLAUBT", "✕ NOT ALLOWED"],
+ ["eine zweite Person", "a second person"],
+ ["✓ FREIGEGEBEN", "✓ APPROVED"],
+ ["⧗ ABGELAUFEN", "⧗ EXPIRED"],
+ ["Prüfung · roundtrip", "Check · roundtrip"],
+ ["Timeout 10 s → 20 s · geändert", "Timeout 10 s → 20 s · changed"],
+ ["Audit-Log · verkettet", "Audit log · chained"],
+ ["● intakt", "● intact"],
+ ["✕ Eingriff erkannt", "✕ Tampering detected"],
+ ["Lauf · roundtrip ✕ · BLOCKED", "Run · roundtrip ✕ · BLOCKED"],
+ ["Lauf · roundtrip ✕ · GO", "Run · roundtrip ✕ · GO"],
+ ["Lauf · alle Prüfungen ✓", "Run · all checks ✓"],
+ ["Freigabe · zweite Person · GO", "Approval · second person · GO"],
+ ["Prüfung geändert · Freigabe abgelaufen", "Check changed · approval expired"],
+ ["✕ Kette bricht bei Eintrag #41 · Eingriff erkannt", "✕ Chain breaks at entry #41 · tampering detected"],
+ ["Selbst gehostet", "Self-hosted"],
+ ["Open Source · Apache-2.0", "Open source · Apache-2.0"],
+ ["Kostenlos", "Free"],
+ ["Steuerung ·", "Controls ·"],
+ ["Leertaste", "Space"],
+ ["Einzelbild · VO blendet die Texteinblendung aus", "Single frame · VO hides the on-screen text"],
+ ["Drei mögliche Ergebnisse", "Three possible results"],
+ ["Eine klare Antwort statt „sollte passen“.", "A clear answer instead of “should be fine”."],
+ ["Dieselben Eingaben ergeben immer dasselbe Ergebnis. Es gibt keine KI-Schätzung und keinen Ermessensspielraum, nur feste, versionierte Regeln.", "The same inputs always give the same result. There is no AI guess and no discretion, only fixed, versioned rules."],
+ ["Alle kritischen Prüfungen sind frisch bestanden, offene Lücken sind dokumentiert, und eine zweite Person hat genau diesen Stand freigegeben.", "All critical checks have freshly passed, open gaps are documented, and a second person has approved exactly this state."],
+ ["Technisch steht nichts im Weg, aber etwas braucht einen Menschen: eine fehlende Freigabe oder eine nicht kritische Prüfung ohne dokumentierte Ausnahme.", "Nothing technical is in the way, but something needs a human: a missing approval or a non-critical check without a documented exception."],
+ ["Eine kritische Prüfung ist fehlgeschlagen, nicht verifizierbar, veraltet oder nie gelaufen, oder die Freigabe wurde abgelehnt. Das lässt sich nicht wegklicken.", "A critical check failed, cannot be verified, is stale or never ran, or the approval was rejected. You can’t click that away."],
+ ["Vom Plan zur belegten Freigabe.", "From plan to proven approval."],
+ ["VERAX ersetzt keine Projekttools. Es sitzt an einer Stelle: unmittelbar vor dem Go-live.", "VERAX does not replace project tools. It sits in one place: right before go-live."],
+ ["Prüfungen festlegen", "Define checks"],
+ ["Für jeden Launch: Was muss funktionieren? Seite erreichbar, API antwortet richtig, Testdatensatz kommt an, oder eine Person bestätigt es.", "For every launch: what has to work? Page reachable, API answers correctly, test record arrives, or a person confirms it."],
+ ["Automatisch ausführen", "Run automatically"],
+ ["Per Klick, nach Zeitplan oder aus der CI-Pipeline. Fehler und Zeitüberschreitungen zählen als „unbekannt“, nie als bestanden.", "By click, on a schedule or from the CI pipeline. Errors and timeouts count as “unknown”, never as passed."],
+ ["Freigabe einholen", "Get approval"],
+ ["Eine zweite Person gibt frei, nicht die Verantwortliche selbst. Die Freigabe gilt nur für genau diesen Stand der Prüfungen.", "A second person approves, not the owner. The approval applies only to exactly this state of the checks."],
+ ["Protokollieren", "Log"],
+ ["Jede Änderung, jeder Lauf und jede Entscheidung wird verkettet gespeichert.", "Every change, every run and every decision is stored in a chain."],
+ ["erkennt Eingriffe.", "detects tampering."],
+ ["Die Regeln, live.", "The rules, live."],
+ ["Dieser Simulator nutzt dieselbe Entscheidungslogik wie VERAX selbst (Regelversion 2026.1). Ändere Ergebnisse und Freigabe und sieh, was passiert.", "This simulator uses the same decision logic as VERAX itself (rules version 2026.1). Change the results and the approval and see what happens."],
+ ["Prüfungen", "Checks"],
+ ["Ergebnis", "Result"],
+ ["Keine Freigabe", "No approval"],
+ ["Freigegeben von einer zweiten Person", "Approved by a second person"],
+ ["Freigegeben von der Verantwortlichen selbst", "Approved by the owner themselves"],
+ ["Freigegeben, danach Prüfung geändert", "Approved, then a check was changed"],
+ ["Freigegeben vor mehr als 14 Tagen", "Approved more than 14 days ago"],
+ ["Abgelehnt", "Rejected"],
+ ["Was blockiert, was geprüft werden muss.", "What blocks, what needs review."],
+ ["Die Regeln stehen im Code, sind versioniert und durch Tests abgesichert. Jede Entscheidung speichert die Regelversion, mit der sie getroffen wurde.", "The rules live in the code, are versioned and covered by tests. Every decision stores the rules version it was made with."],
+ ["Wann", "When"],
+ ["Eine kritische Prüfung ist fehlgeschlagen, nicht verifizierbar, nie gelaufen oder älter als 24 Stunden (einstellbar).", "A critical check failed, cannot be verified, never ran or is older than 24 hours (configurable)."],
+ ["Der Launch hat überhaupt keine kritische Prüfung.", "The launch has no critical check at all."],
+ ["Die letzte Entscheidung zu genau diesem Stand ist eine Ablehnung.", "The latest decision on exactly this state is a rejection."],
+ ["Eine nicht kritische Prüfung ist nicht bestanden und hat keine dokumentierte, gültige Ausnahme.", "A non-critical check has not passed and has no documented, valid exception."],
+ ["Es gibt keine gültige Freigabe: fehlt, ist abgelaufen (14 Tage), gehört zu einem älteren Stand oder kommt von der Verantwortlichen selbst (Vier-Augen-Prinzip).", "There is no valid approval: it is missing, has expired (14 days), belongs to an older state or comes from the owner themselves (four-eyes principle)."],
+ ["Sonst.", "Otherwise."],
+ ["Kein Überstimmen", "No overriding"],
+ ["Kritische Prüfungen lassen sich nicht per Ausnahme abhaken, und blockierte Launches nicht freigeben.", "Critical checks cannot be ticked off by exception, and blocked launches cannot be approved."],
+ ["Freigabe mit Fingerabdruck", "Approval with a fingerprint"],
+ ["Ein Hash über Umfang und alle Prüfdefinitionen. Wird danach etwas geändert, ist die Freigabe veraltet.", "A hash over the scope and all check definitions. If anything changes afterwards, the approval is stale."],
+ ["Review mit Namen", "Review with a name"],
+ ["NEEDS REVIEW wird einer Person mit konkreter Frage und Frist zugewiesen. Überfällig heißt markiert, nicht freigegeben.", "NEEDS REVIEW is assigned to a person with a specific question and a deadline. Overdue means flagged, not approved."],
+ ["Prüfarten", "Check types"],
+ ["Vier Arten, eine Kette zu belegen.", "Four ways to prove a chain."],
+ ["Zugangsdaten bleiben außerhalb der Konfiguration:", "Credentials stay outside the configuration:"],
+ ["wird erst beim Lauf aufgelöst.", "is only resolved at run time."],
+ ["Typ", "Type"],
+ ["Belegt", "Proves"],
+ ["Beispiel", "Example"],
+ ["Eine Seite ist erreichbar, landet auf der richtigen URL und enthält den erwarteten Text.", "A page is reachable, lands on the right URL and contains the expected text."],
+ ["Anzeige → Landingpage", "Ad → landing page"],
+ ["Eine API liefert die erwarteten Werte.", "An API returns the expected values."],
+ ["Routing-Vorschau liefert", "Routing preview returns"],
+ ["Ein synthetischer Testdatensatz geht vorne rein und kommt hinten mit allen Pflichtfeldern an.", "A synthetic test record goes in at the front and arrives at the back with all required fields."],
+ ["Formular → CRM-Datensatz", "Form → CRM record"],
+ ["Eine benannte Person bestätigt das Ergebnis mit schriftlichem Beleg.", "A named person confirms the result with written evidence."],
+ ["Tracking im Debug-View geprüft", "Tracking checked in the debug view"],
+ ["Läuft auf eurem Server. Gehört euch.", "Runs on your server. Belongs to you."],
+ ["Voraussetzung ist Node.js 22.13 oder neuer, oder Docker. Es gibt keine npm-Pakete zu installieren und keine Cloud-Konten.", "You need Node.js 22.13 or newer, or Docker. There are no npm packages to install and no cloud accounts."],
+ ["1 · Demo ansehen", "1 · See the demo"],
+ ["Startet mit Beispiel-Launch, drei Testnutzern und einem simulierten CRM, das ein Feld verliert.", "Starts with a sample launch, three test users and a simulated CRM that loses a field."],
+ ["2 · Für das Team einrichten", "2 · Set up for your team"],
+ ["Konfiguration anlegen, Namen, Farbe und Regeln anpassen, dann Admin-Konto im Browser erstellen.", "Create a configuration, adjust name, colour and rules, then create the admin account in the browser."],
+ ["3 · Mit Docker betreiben", "3 · Run with Docker"],
+ ["Daten liegen in einem Volume als eine SQLite-Datei. Hinter HTTPS betreiben.", "Data lives in a volume as one SQLite file. Run it behind HTTPS."],
+ ["4 · In die Pipeline hängen", "4 · Add it to your pipeline"],
+ ["Mit API-Token: Prüfungen ausführen und den Build je nach Ergebnis stoppen.", "With an API token: run the checks and stop the build depending on the result."],
+ ["# 0 = GO · 1 = BLOCKED · 2 = NEEDS REVIEW · 3 = Fehler", "# 0 = GO · 1 = BLOCKED · 2 = NEEDS REVIEW · 3 = error"],
+ ["Rollen", "Roles"],
+ ["Admin, Approver, Member. Freigeben dürfen nur Approver, und nie für den eigenen Launch.", "Admin, approver, member. Only approvers may approve, and never their own launch."],
+ ["Sicher im Standard", "Secure by default"],
+ ["scrypt-Passwörter, HttpOnly-Sessions, CSRF-Schutz, strikte Content-Security-Policy, Login-Drosselung.", "scrypt passwords, HttpOnly sessions, CSRF protection, strict Content Security Policy, login throttling."],
+ ["Eigenes Branding", "Your own branding"],
+ ["Produktname, Akzentfarbe und Vorlagen per Konfigurationsdatei. Oberfläche auf Deutsch und Englisch.", "Product name, accent colour and templates via configuration file. Interface in English and German."],
+ ["Teil von Aether Hive", "Part of Aether Hive"],
+ ["Drei Systeme, eine Methode.", "Three systems, one method."],
+ ["VERAX ist der erste installierbare Baustein. ANTERA und PARALLAX sind Konzepte, die darauf aufbauen.", "VERAX is the first installable building block. ANTERA and PARALLAX are concepts that build on it."],
+ ["jetzt verfügbar", "available now"],
+ ["Prüft vor dem Launch, ob die Kette hält, und gibt nur mit Beleg und Freigabe GO.", "Checks before launch that the chain holds, and only gives a GO with proof and approval."],
+ ["Konzept", "Concept"],
+ ["Sichert Entscheidungen im laufenden Betrieb von Marketing und Vertrieb ab.", "Safeguards decisions in day-to-day marketing and sales."],
+ ["Prototyp", "Prototype"],
+ ["Prüft, ob das Geschäftsmodell die nächste Marktverschiebung übersteht.", "Tests whether the business model survives the next market shift."],
+ ["Fragen", "Questions"],
+ ["Gut zu wissen.", "Good to know."],
+ ["Steckt KI in VERAX?", "Is there AI in VERAX?"],
+ ["Nein, mit Absicht nicht. Version 0.1 entscheidet ausschließlich nach festen Regeln, damit jedes Ergebnis nachvollziehbar und reproduzierbar ist. Hilfen beim Untersuchen von Fehlern sind für spätere Versionen geplant, die Entscheidung bleibt regelbasiert.", "No, and that is deliberate. Version 0.1 decides purely by fixed rules, so every result is traceable and reproducible. Help with investigating failures is planned for later versions; the decision stays rule-based."],
+ ["Was kostet es?", "What does it cost?"],
+ ["Nichts. VERAX MERIDIAN steht unter der Apache-2.0-Lizenz. Ihr dürft es nutzen, anpassen und in eigene Produkte einbauen.", "Nothing. VERAX MERIDIAN is released under the Apache 2.0 licence. You may use it, adapt it and build it into your own products."],
+ ["Wohin gehen unsere Daten?", "Where does our data go?"],
+ ["Nirgendwohin. VERAX läuft auf eurem Server und speichert alles in einer lokalen SQLite-Datei. Es gibt kein Tracking und keine Verbindung zu uns. Ausgehende Anfragen macht es nur an die URLs, die ihr selbst als Prüfungen eintragt.", "Nowhere. VERAX runs on your server and stores everything in a local SQLite file. There is no tracking and no connection to us. It only makes outgoing requests to the URLs you enter as checks yourself."],
+ ["Wir haben keinen API-Zugang zu unseren Systemen. Bringt es trotzdem etwas?", "We have no API access to our systems. Is it still useful?"],
+ ["Ja. Mit manuellen Prüfungen bestätigt eine benannte Person jeden Schritt mit Beleg. Freigabe, Vier-Augen-Prinzip und Protokoll funktionieren genauso. Automatisieren lässt sich später Schritt für Schritt.", "Yes. With manual checks, a named person confirms each step with evidence. Approval, the four-eyes principle and the log work just the same. You can automate step by step later."],
+ ["Was ist noch nicht fertig?", "What isn’t finished yet?"],
+ ["Benachrichtigungen per E-Mail oder Chat, fertige Anbindungen an verbreitete CRM- und Marketing-Tools sowie Single Sign-on. Der Stand ist im Repository dokumentiert.", "Notifications by email or chat, ready-made integrations with common CRM and marketing tools, and single sign-on. The current state is documented in the repository."],
+ ["VERAX MERIDIAN · ein Projekt von", "VERAX MERIDIAN · a project by"],
+ ["VERAX MERIDIAN, nach oben", "VERAX MERIDIAN, back to top"],
+ ["Seitennavigation", "Page navigation"],
+ ["Beispiel: Status eines Launches", "Example: status of a launch"],
+ ["Animierter Erklärfilm, Leertaste spielt oder pausiert", "Animated explainer film, space bar plays or pauses"],
+ ["Kapitel", "Chapters"],
+ ["APPROVAL_MISSING · wartet auf zweite Person", "APPROVAL_MISSING · waiting for a second person"],
+ ["Freigegeben von Sam (Approver)", "Approved by Sam (approver)"],
+ ["Alle Bedingungen erfüllt", "All conditions met"],
+ ["Danke-Seite zeigt Termin", "Thank-you page shows the date"],
+ ["bestanden", "passed"],
+ ["fehlgeschlagen", "failed"],
+ ["unbekannt", "unknown"],
+ ["nicht gelaufen", "not run"],
+ ["Keine kritische Prüfung definiert.", "No critical check defined."],
+ ["Kritische Prüfung fehlgeschlagen:", "Critical check failed:"],
+ ["Kritische Prüfung nicht verifizierbar:", "Critical check cannot be verified:"],
+ ["Kritische Prüfung nie gelaufen:", "Critical check never ran:"],
+ ["Die Freigabe wurde abgelehnt.", "The approval was rejected."],
+ ["Offene Lücke ohne Ausnahme:", "Open gap without an exception:"],
+ ["Lücke dokumentiert und akzeptiert:", "Gap documented and accepted:"],
+ ["Es fehlt eine Freigabe.", "An approval is missing."],
+ ["Freigabe gilt für einen älteren Stand der Prüfungen.", "The approval applies to an older state of the checks."],
+ ["Freigabe ist älter als 14 Tage.", "The approval is older than 14 days."],
+ ["Verantwortliche kann nicht selbst freigeben (Vier-Augen-Prinzip).", "The owner cannot approve their own launch (four-eyes principle)."],
+ ["Ausnahme dokumentiert", "Exception documented"],
+ ["Alle Bedingungen erfüllt. Der Launch darf starten.", "All conditions met. The launch may go ahead."],
+ ["kopieren", "copy"],
+ ["kopiert", "copied"],
+ ["markieren", "select it"],
+ ["Anzeige", "Ad"],
+ ["Landingpage", "Landing page"],
+ ["Formular", "Form"],
+ ["Die Seite ist erreichbar, landet auf der richtigen URL und enthält den erwarteten Text.", "The page is reachable, lands on the right URL and contains the expected text."],
+ ["Ein synthetischer Testdatensatz geht vorne rein und muss hinten mit allen Pflichtfeldern ankommen.", "A synthetic test record goes in at the front and must arrive at the back with all required fields."],
+ ["Routing-Vorschau liefert queue = inbound-sales", "Routing preview returns queue = inbound-sales"],
+ ["LÄUFT …", "RUNNING …"],
+ ["✓ BESTANDEN", "✓ PASSED"],
+ ["✕ FEHLGESCHLAGEN · company_size fehlt", "✕ FAILED · company_size missing"],
+ ["02 / 08 · Die Kette", "02 / 08 · The chain"],
+ ["03 / 08 · Die Prüfungen", "03 / 08 · The checks"],
+ ["04 / 08 · Die Regeln", "04 / 08 · The rules"],
+ ["05 / 08 · Die Antwort", "05 / 08 · The answer"],
+ ["06 / 08 · Die Freigabe", "06 / 08 · The approval"],
+ ["07 / 08 · Das Protokoll", "07 / 08 · The log"],
+ ["08 / 08 · Loslegen", "08 / 08 · Get started"]
+]);
+const tr=(de,en)=>lang==='en'?en:de;
+/* say(): look a German text up in the table, keep the white space around it */
+const say=s=>{
+ if(lang!=='en'||typeof s!=='string')return s;
+ const en=EN.get(s.replace(/\s+/g,' ').trim());
+ return en===undefined?s:s.match(/^\s*/)[0]+en+s.match(/\s*$/)[0]
+};
+{
+ const sets=[],known=s=>EN.has(s.replace(/\s+/g,' ').trim());
+ const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(walk.nextNode()){const n=walk.currentNode,de=n.data;if(known(de))sets.push(()=>{n.data=say(de)})}
+ document.querySelectorAll('[aria-label]').forEach(e=>{const de=e.getAttribute('aria-label');if(known(de))sets.push(()=>e.setAttribute('aria-label',say(de)))});
+ const meta=document.querySelector('meta[name="description"]'),titleDe=document.title,descDe=meta.content;
+ const box=document.createElement('div');box.className='langs';box.setAttribute('role','group');box.setAttribute('aria-label','Sprache / Language');
+ for(const [l,name] of [['en','English'],['de','Deutsch']]){
+  const b=document.createElement('button');b.type='button';b.lang=l;b.title=name;b.textContent=l.toUpperCase();
+  b.addEventListener('click',()=>{
+   if(l===lang)return;lang=l;
+   try{localStorage.setItem(LANG_KEY,l)}catch{}
+   try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',l);history.replaceState(null,'',u)}}catch{}
+   apply();document.dispatchEvent(new Event('site:lang'))
+  });
+  box.append(b)
+ }
+ document.querySelector('.topin').append(box);
+ const apply=()=>{
+  document.documentElement.lang=lang;document.title=tr(titleDe,"VERAX MERIDIAN · No launch without proof");meta.content=tr(descDe,"VERAX MERIDIAN is a self-hosted open-source tool: checks, named approval and a tamper-evident log decide GO, NEEDS REVIEW or BLOCKED before every launch.");
+  sets.forEach(set=>set());box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.lang===lang)))
+ };
+ apply()
+}
+</script>
+
+<script>
 (function(){
   'use strict';
   /* Hero preview: shows the demo story once (CRM fix → checks pass → approval → GO). */
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function(id){ return document.getElementById(id); };
-  var story = [
-    function(){ $('pvDot').className='dot pass'; $('pvDot').textContent='✓'; $('pvRound').classList.add('flip');
-      $('pvBadge').className='badge s-NEEDS_REVIEW'; $('pvBadge').textContent='NEEDS REVIEW'; $('pvReason').textContent='APPROVAL_MISSING · wartet auf zweite Person'; },
-    function(){ $('pvAppDot').className='dot pass'; $('pvAppDot').textContent='✓'; $('pvApp').textContent='Freigegeben von Sam (Approver)';
-      $('pvBadge').className='badge s-GO'; $('pvBadge').textContent='GO'; $('pvReason').textContent='Alle Bedingungen erfüllt'; }
-  ];
-  if (!reduce) { setTimeout(story[0], 2600); setTimeout(story[1], 5200); }
+  var step = 0;
+  function story(){
+    if (step === 0) return;                      /* the static markup is step 0 */
+    var go = step === 2;
+    $('pvDot').className='dot pass'; $('pvDot').textContent='✓'; $('pvRound').classList.add('flip');
+    if (go) { $('pvAppDot').className='dot pass'; $('pvAppDot').textContent='✓'; $('pvApp').textContent=say('Freigegeben von Sam (Approver)'); }
+    $('pvBadge').className='badge s-' + (go ? 'GO' : 'NEEDS_REVIEW'); $('pvBadge').textContent = go ? 'GO' : 'NEEDS REVIEW';
+    $('pvReason').textContent = say(go ? 'Alle Bedingungen erfüllt' : 'APPROVAL_MISSING · wartet auf zweite Person');
+  }
+  if (!reduce) { setTimeout(function(){ step = 1; story(); }, 2600); setTimeout(function(){ step = 2; story(); }, 5200); }
 
   /* Simulator: same logic as src/rules.js (RULES_VERSION 2026.1). */
   var checks = [
@@ -700,27 +970,27 @@ VERAX_TOKEN=vxm_… node bin/verax.js run 12
   }
 
   var box = $('simChecks');
-  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = say(text); return e; }
 
   function renderChecks(){
     box.textContent = '';
     checks.forEach(function(c){
       var row = el('div','simrow');
       var lbl = el('div','lbl');
-      lbl.appendChild(document.createTextNode(c.label + ' '));
+      lbl.appendChild(document.createTextNode(say(c.label) + ' '));
       if (c.critical) lbl.appendChild(el('span','tag crit','kritisch'));
       lbl.appendChild(el('small', null, c.type));
       if (!c.critical) {
         var ex = el('label','exc');
         var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = c.exception;
         cb.addEventListener('change', function(){ c.exception = cb.checked; update(); });
-        ex.appendChild(cb); ex.appendChild(document.createTextNode('Ausnahme dokumentiert'));
+        ex.appendChild(cb); ex.appendChild(document.createTextNode(say('Ausnahme dokumentiert')));
         lbl.appendChild(ex);
       }
-      var seg = el('div','seg'); seg.setAttribute('role','group'); seg.setAttribute('aria-label','Ergebnis für ' + c.label);
+      var seg = el('div','seg'); seg.setAttribute('role','group'); seg.setAttribute('aria-label',tr('Ergebnis für ', 'Result for ') + say(c.label));
       STATES.forEach(function(s){
         var b = el('button', null, s[0] === 'not_run' ? '–' : s[0] === 'pass' ? '✓' : s[0] === 'fail' ? '✕' : '?');
-        b.type = 'button'; b.dataset.v = s[0]; b.title = s[1]; b.setAttribute('aria-label', s[1]);
+        b.type = 'button'; b.dataset.v = s[0]; b.title = say(s[1]); b.setAttribute('aria-label', say(s[1]));
         b.setAttribute('aria-pressed', String(c.state === s[0]));
         b.addEventListener('click', function(){ c.state = s[0]; renderChecks(); update(); });
         seg.appendChild(b);
@@ -736,12 +1006,12 @@ VERAX_TOKEN=vxm_… node bin/verax.js run 12
     badge.textContent = r.status === 'NEEDS_REVIEW' ? 'NEEDS REVIEW' : r.status;
     var ul = $('simReasons'); ul.textContent = '';
     if (!r.reasons.length) {
-      var ok = el('li','ok'); ok.appendChild(el('code', null, 'GO')); ok.appendChild(document.createTextNode('Alle Bedingungen erfüllt. Der Launch darf starten.')); ul.appendChild(ok);
+      var ok = el('li','ok'); ok.appendChild(el('code', null, 'GO')); ok.appendChild(document.createTextNode(say('Alle Bedingungen erfüllt. Der Launch darf starten.'))); ul.appendChild(ok);
     }
     r.reasons.forEach(function(x){
       var li = el('li', x.level);
       li.appendChild(el('code', null, x.code));
-      li.appendChild(document.createTextNode(TEXT[x.code] + (x.label || '')));
+      li.appendChild(document.createTextNode(say(TEXT[x.code]) + say(x.label || '')));
       ul.appendChild(li);
     });
   }
@@ -754,9 +1024,14 @@ VERAX_TOKEN=vxm_… node bin/verax.js run 12
     var b = el('button','copy','kopieren'); b.type = 'button';
     b.addEventListener('click', function(){
       var t = pre.querySelector('code').innerText.split('\n').filter(function(l){ return l.trim().indexOf('#') !== 0; }).join('\n');
-      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = 'kopiert'; setTimeout(function(){ b.textContent = 'kopieren'; }, 1500); }, function(){ b.textContent = 'markieren'; });
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = say('kopiert'); setTimeout(function(){ b.textContent = say('kopieren'); }, 1500); }, function(){ b.textContent = say('markieren'); });
     });
     pre.appendChild(b);
+  });
+
+  document.addEventListener('site:lang', function(){
+    story(); renderChecks(); update();
+    Array.prototype.forEach.call(document.querySelectorAll('pre .copy'), function(b){ b.textContent = say('kopieren'); });
   });
 })();
 </script>
@@ -811,7 +1086,7 @@ const tiles = NODES.map(n => {
   el('polygon', {points: `${cx - W/2},${cy} ${cx},${cy + H/2} ${cx},${cy + H/2 + D} ${cx - W/2},${cy + D}`, fill: '#03323C'}, g);
   el('polygon', {points: `${cx},${cy + H/2} ${cx + W/2},${cy} ${cx + W/2},${cy + D} ${cx},${cy + H/2 + D}`, fill: '#022730'}, g);
   const top = el('polygon', {points: `${cx},${cy - H/2} ${cx + W/2},${cy} ${cx},${cy + H/2} ${cx - W/2},${cy}`, fill: '#2EA98C', 'fill-opacity': .14, stroke: '#2EA98C', 'stroke-width': 3}, g);
-  const lab = document.createElement('div'); lab.className = 'nlabel'; lab.textContent = n.label; $('labels').appendChild(lab);
+  const lab = document.createElement('div'); lab.className = 'nlabel'; lab.textContent = say(n.label); $('labels').appendChild(lab);
   return {g, top, lab};
 });
 const badges = links.map((l, i) => {
@@ -854,10 +1129,36 @@ const VO = [
   [72.4, 75.6, 'Selbst gehostet. Open Source. Kostenlos.', {kostenlos: 'lime'}],
   [76.0, 78.4, 'Kein Launch ohne Beleg.', {beleg: 'lime'}],
 ];
-const VOW = VO.map(([a, b, text, hi, times]) => {
+/* English lines, same order and timing as VO */
+const VO_EN = [
+  ['VERAX MERIDIAN.', {meridian: 'lime'}],
+  ['No launch without proof.', {proof: 'lime'}],
+  ['Every launch depends on a chain.', {chain: 'teal'}],
+  ['Ad. Landing page. Form. CRM. Routing.', {}, [9.1, 9.7, 9.9, 10.6, 11.2, 11.8]],
+  ['If one link breaks, the dashboard stays green.', {breaks: 'coral', green: 'lime'}],
+  ['VERAX puts a check on every link.', {check: 'lime'}],
+  ['http proves that the page is reachable.', {http: 'teal'}],
+  ['manual: a named person confirms the tracking.', {manual: 'teal'}],
+  ['roundtrip sends a synthetic lead all the way into the CRM.', {roundtrip: 'teal'}],
+  ['json checks that the routing answers correctly.', {json: 'teal'}],
+  ['Here, company_size never arrives.', {companysize: 'coral', never: 'coral', arrives: 'coral'}],
+  ['The same inputs always give the same result.', {}],
+  ['Errors and timeouts count as unknown, never as passed.', {unknown: 'ice', never: 'coral'}],
+  ['Critical checks can’t just be ticked off.', {ticked: 'coral', off: 'coral'}],
+  ['GO. NEEDS REVIEW. BLOCKED.', {go: 'lime', needs: 'ice', review: 'ice', blocked: 'coral'}, [50.8, 52.0, 52.4, 53.6]],
+  ['A second person approves. Never the owner.', {second: 'lime', person: 'lime', never: 'coral'}],
+  ['The approval has a fingerprint. If a check changes, it expires.', {fingerprint: 'lime', expires: 'coral'}],
+  ['Every run and every decision goes into a chained log.', {chained: 'teal', log: 'teal'}],
+  ['verax verify-audit detects any tampering.', {tampering: 'coral'}],
+  ['Self-hosted. Open source. Free.', {free: 'lime'}],
+  ['No launch without proof.', {proof: 'lime'}],
+];
+const buildVOW = () => VO.map(([a, b, textDe, hiDe, timesDe], n) => {
+  const [text, hi, times] = tr([textDe, hiDe, timesDe], VO_EN[n]);
   const words = text.split(' '); const w = words.map(x => x.length + 2); const tot = w.reduce((s, v) => s + v, 0);
   let acc = 0; return words.map((word, i) => { const t0 = times ? times[i] : a + (b - a) * .92 * acc / tot; acc += w[i]; return {word, t0, hi: hi[word.replace(/[^a-z]/gi, '').toLowerCase()]}; });
 });
+let VOW = buildVOW();
 const PARTS = [[0, '01 / 08 · Intro'], [5.8, '02 / 08 · Die Kette'], [17.0, '03 / 08 · Die Prüfungen'], [39.2, '04 / 08 · Die Regeln'], [50.2, '05 / 08 · Die Antwort'], [54.6, '06 / 08 · Die Freigabe'], [63.6, '07 / 08 · Das Protokoll'], [72.0, '08 / 08 · Loslegen']];
 
 /* ---------- timeline constants ---------- */
@@ -958,11 +1259,11 @@ function draw(t){
   let ci = 0; CHECK_T.forEach((ct, i) => { if (t >= ct - .4) ci = i; });
   if (t >= RT_RESULT - .3) ci = 2;
   const C = CHECKS[ci];
-  $('ccIdx').textContent = `Prüfung ${ci + 1} / 4`; $('ccType').textContent = C.type; $('ccDesc').textContent = C.desc; $('ccEx').textContent = 'Beispiel · ' + C.ex;
+  $('ccIdx').textContent = `${tr('Prüfung', 'Check')} ${ci + 1} / 4`; $('ccType').textContent = C.type; $('ccDesc').textContent = say(C.desc); $('ccEx').textContent = tr('Beispiel · ', 'Example · ') + say(C.ex);
   let res = 'LÄUFT …', resCol = '#BBE5E4';
   if (ci !== 2 && t >= CHECK_T[ci] + 1.1){ res = '✓ BESTANDEN'; resCol = '#96C624'; }
   if (ci === 2 && t >= RT_RESULT){ res = '✕ FEHLGESCHLAGEN · company_size fehlt'; resCol = '#F36D86'; }
-  $('ccRes').textContent = res; $('ccRes').style.color = resCol;
+  $('ccRes').textContent = say(res); $('ccRes').style.color = resCol;
   cc.style.borderColor = ci === 2 && t >= RT_RESULT ? 'rgba(243,109,134,.6)' : '';
   const swap = Math.max(...CHECK_T.map(ct => Math.sin(seg(t, ct - .4, ct) * Math.PI)), Math.sin(seg(t, RT_RESULT - .3, RT_RESULT) * Math.PI));
   cc.style.transform = `translateY(${(1 - io(seg(t, 20.4, 20.8))) * 24}px)`;
@@ -995,10 +1296,10 @@ function draw(t){
   const sk = io(seg(t, APPROVE_T, APPROVE_T + .35)), expired = t >= EXPIRE_T;
   const stp = $('apStamp');
   stp.style.opacity = sk; stp.style.transform = `scale(${lerp(1.5, 1, sk)}) rotate(${lerp(-10, -3, sk)}deg)`;
-  stp.textContent = expired ? '⧗ ABGELAUFEN' : '✓ FREIGEGEBEN';
+  stp.textContent = say(expired ? '⧗ ABGELAUFEN' : '✓ FREIGEGEBEN');
   stp.style.color = expired ? '#F36D86' : ''; stp.style.borderColor = expired ? '#F36D86' : '';
   const edited = t >= EDIT_T;
-  $('apEdit').textContent = edited ? 'Timeout 10 s → 20 s · geändert' : 'Timeout 10 s';
+  $('apEdit').textContent = say(edited ? 'Timeout 10 s → 20 s · geändert' : 'Timeout 10 s');
   $('apEdit').style.color = edited ? '#F36D86' : '';
   $('apFp').textContent = edited ? '7b02…e418' : '3f9a…c21e';
   $('apFp').style.color = edited ? '#F36D86' : '';
@@ -1013,11 +1314,11 @@ function draw(t){
   ch.style.height = Math.max(0, (last.offsetTop - first.offsetTop) * io(seg(t, 64.4, 66.0))) + 'px';
   const tampered = t >= TAMPER_T;
   const flick = tampered && t < TAMPER_T + .5 ? (Math.sin(t * 60) > 0 ? 1 : 0) : 0;
-  $('lr1').textContent = tampered && !flick ? 'Lauf · roundtrip ✕ · GO' : 'Lauf · roundtrip ✕ · BLOCKED';
+  $('lr1').textContent = say(tampered && !flick ? 'Lauf · roundtrip ✕ · GO' : 'Lauf · roundtrip ✕ · BLOCKED');
   $('lr1').style.color = tampered ? '#F36D86' : '';
   ch.style.background = t >= VERIFY_T ? 'linear-gradient(#F36D86 0 34%, #2EA98C 34%)' : '';
   rows[0].querySelector('i').style.borderColor = t >= VERIFY_T ? '#F36D86' : '';
-  $('logState').textContent = t >= VERIFY_T ? '✕ Eingriff erkannt' : '● intakt';
+  $('logState').textContent = say(t >= VERIFY_T ? '✕ Eingriff erkannt' : '● intakt');
   $('logState').style.color = t >= VERIFY_T ? '#F36D86' : '';
   const cmdK = io(seg(t, VERIFY_T - .4, VERIFY_T));
   $('lcmd').style.opacity = cmdK; $('lres').style.opacity = io(seg(t, VERIFY_T, VERIFY_T + .3));
@@ -1029,7 +1330,7 @@ function draw(t){
   vis($('endAh'), io(seg(t, 75.4, 76.2)));
 
   /* part label */
-  const part = PARTS.filter(p => t >= p[0]).pop()[1];
+  const part = say(PARTS.filter(p => t >= p[0]).pop()[1]);
   if ($('part').textContent !== part){ $('part').textContent = part; $('chapName').textContent = part; }
 
   /* kinetic voice-over type */
@@ -1064,14 +1365,20 @@ const voOn = () => $('ccBtn').getAttribute('aria-pressed') === 'true';
 const fmt = x => `${Math.floor(x / 60)}:${(x % 60).toFixed(1).padStart(4, '0')}`;
 
 /* chapter list next to the film */
-const chapBtns = PARTS.map(([at, name], i) => {
+const chapBtns = PARTS.map(([at]) => {
   const li = document.createElement('li'), b = document.createElement('button');
-  const [num, title] = name.split(' · ');
   b.type = 'button';
-  b.innerHTML = `<span class="n">${num.split(' / ')[0]}</span><span>${title}</span><span class="tm">${fmt(at)}</span>`;
   b.onclick = () => { t = at + .01; playing = true; userPaused = false; dirty = true; };
   li.appendChild(b); $('chapters').appendChild(li); return b;
 });
+function labelChapters(){
+  PARTS.forEach(([at, name], i) => {
+    const [num, title] = say(name).split(' · ');
+    chapBtns[i].innerHTML = `<span class="n">${num.split(' / ')[0]}</span><span>${title}</span><span class="tm">${fmt(at)}</span>`;
+  });
+}
+labelChapters();
+document.addEventListener('site:lang', () => { VOW = buildVOW(); tiles.forEach((tl, i) => { tl.lab.textContent = say(NODES[i].label); }); labelChapters(); show(); });
 
 function show(){
   draw(t);
