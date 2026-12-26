@@ -12,7 +12,7 @@
 
 ## In short (English)
 
-PARALLAX is a concept and working offline prototype for strategic blind-spot analysis. Its starting question: what happens to seat-based SaaS revenue when AI agents let customers do more work with fewer paid users? It turns such shifts into falsifiable hypotheses with causal paths, early indicators and counter-evidence, runs transparent scenario calculations, and turns every hypothesis into an owned experiment. Not a forecasting machine, but a verifiable thinking system. The interface is in German.
+PARALLAX is a concept and working offline prototype for strategic blind-spot analysis. Its starting question: what happens to seat-based SaaS revenue when AI agents let customers do more work with fewer paid users? It turns such shifts into falsifiable hypotheses with causal paths, early indicators and counter-evidence, runs transparent scenario calculations, and turns every hypothesis into an owned experiment. Not a forecasting machine, but a verifiable thinking system. The interface is available in English and German (EN/DE toggle in the header, or `?lang=en` in the link).
 
 ---
 

@@ -12,7 +12,7 @@
 
 ## In short (English)
 
-Three systems for reliable decisions from the studio Aether Hive. **VERAX MERIDIAN** is an installable, open-source launch readiness gate: deterministic checks, named approvals and an audit trail decide GO, BLOCKED or NEEDS REVIEW before a launch. **ANTERA** protects marketing and sales decisions before launch, after each campaign run and inside live enterprise deals. **PARALLAX** detects structural business-model risks before they show up in the numbers. In both, the agent observes, investigates and prepares; deciding, starting and sending stay with humans. ANTERA and PARALLAX are concepts in development with demo data. The pages are in German.
+Three systems for reliable decisions from the studio Aether Hive. **VERAX MERIDIAN** is an installable, open-source launch readiness gate: deterministic checks, named approvals and an audit trail decide GO, BLOCKED or NEEDS REVIEW before a launch. **ANTERA** protects marketing and sales decisions before launch, after each campaign run and inside live enterprise deals. **PARALLAX** detects structural business-model risks before they show up in the numbers. In both, the agent observes, investigates and prepares; deciding, starting and sending stay with humans. ANTERA and PARALLAX are concepts in development with demo data. The three product pages are available in English and German (EN/DE toggle in the header, or `?lang=en` in the link); the overview page is in German.
 
 ## Die Systeme
 

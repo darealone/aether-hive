@@ -123,6 +123,12 @@ body{background:var(--bg);background-image:radial-gradient(1100px 760px at 78% 0
 .btn.primary{background:var(--mint);border-color:var(--mint)}.btn.primary:hover{background:var(--mint2)}
 .btn.sm{font-size:11px;padding:8px 12px}
 .btn.flat{background:transparent}
+/* language toggle, same pattern as KAIROS */
+.langs{display:flex;flex:none;overflow:hidden;border:1px solid var(--line);border-radius:10px}
+.langs button{border:0;background:transparent;color:var(--muted);padding:8px 10px;font:700 11px/1.25 var(--mono);letter-spacing:.08em;cursor:pointer}
+.langs button:hover{color:var(--txt)}
+.langs button[aria-pressed="true"]{background:var(--mint);color:#001E27}
+.langs button:focus-visible{outline:2px solid var(--mint2);outline-offset:-3px}
 .tag,.chip{border-radius:7px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .filterbar button,.delete{border-radius:8px;font-family:var(--mono);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 /* film section */
@@ -267,7 +273,7 @@ body{background:var(--bg);background-image:radial-gradient(1100px 760px at 78% 0
  </nav>
  <div class="side-bottom"><strong>● LOCAL WORKSPACE</strong><p>Keine Verbindung zu externen Diensten. Änderungen bleiben in diesem Browser gespeichert.</p><span class="mini">AETHER HIVE / CONCEPT LAB</span></div>
 </aside>
-<div class="main"><header class="top"><div class="top-left"><span class="mono">AETHER HIVE / LAB</span><span class="sep">/</span><strong id="crumb">Cockpit</strong></div><div class="top-actions"><span class="tag demo">OFFLINE · DEMODATEN</span><button class="btn sm" id="exportJson" type="button">Snapshot ↓</button><button class="btn sm" id="importJson" type="button">Import ↑</button><button class="btn sm" id="resetBtn" type="button">Reset</button><input class="hidden" type="file" id="importFile" accept=".json,application/json"></div></header>
+<div class="main"><header class="top"><div class="top-left"><span class="mono">AETHER HIVE / LAB</span><span class="sep">/</span><strong id="crumb">Cockpit</strong></div><div class="top-actions"><span class="tag demo">OFFLINE · DEMODATEN</span><button class="btn sm" id="exportJson" type="button">Snapshot ↓</button><button class="btn sm" id="importJson" type="button">Import ↑</button><button class="btn sm" id="resetBtn" type="button">Reset</button><div class="langs" id="langToggle" role="group" aria-label="Sprache / Language"><button type="button" lang="en" data-lang="en" title="English" aria-pressed="false">EN</button><button type="button" lang="de" data-lang="de" title="Deutsch" aria-pressed="true">DE</button></div><input class="hidden" type="file" id="importFile" accept=".json,application/json"></div></header>
 <main class="content" id="mainContent">
  <section id="view-cockpit" class="view active" aria-labelledby="heroTitle">
   <div class="hero"><div class="hero-content"><div class="page-k">Strategic foresight · Second-order effects</div><h1 id="heroTitle">Du optimierst das Produkt. <span>Der Markt verändert das Geschäftsmodell.</span></h1><p>PARALLAX untersucht nicht nur, <em>was</em> sich verändert. Es verfolgt, welche Annahmen dadurch brechen, welche Frühindikatoren fehlen und welche Entscheidung du jetzt testen solltest.</p><div class="hero-note"><span class="tag demo">SYNTHETISCHER CASE</span><span class="tag">Seat-based B2B SaaS</span><button class="btn sm primary" data-jump="hypotheses" type="button">Blind Spots untersuchen ↗</button><a class="btn sm" href="#film">▶ Film ansehen</a></div></div><aside class="hero-aside"><div><div class="mono">Die strukturelle Frage</div><h3>Was passiert mit deinem Umsatz, wenn Kunden mehr Leistung mit weniger bezahlten Nutzern erzeugen?</h3></div><div><div class="rule"></div><span class="big-number red" id="heroLoss">−13,1 %</span><p>Modellierte Veränderung des gesamten ARR inklusive Automationsumsatz im Beispielportfolio. Keine Prognose über ein reales Unternehmen.</p></div></aside></div>
@@ -517,12 +523,342 @@ body{background:var(--bg);background-image:radial-gradient(1100px 760px at 78% 0
 /* PARALLAX – fully offline prototype. Never treats seeded examples as verified evidence. */
 const $=id=>document.getElementById(id);
 const KEY='parallax-foresight-v2';
-const H={
+/* ---------- language (German is the source text, English the translation) ----------
+   Order: ?lang=en|de in the link, then the saved choice, then the browser language. */
+const LANG_KEY='parallax.lang';
+const isLang=l=>l==='en'||l==='de';
+let lang=(()=>{
+ const q=new URLSearchParams(location.search).get('lang');if(isLang(q))return q;
+ try{const saved=localStorage.getItem(LANG_KEY);if(isLang(saved))return saved}catch{}
+ return (navigator.language||'').toLowerCase().startsWith('de')?'de':'en'
+})();
+const tr=(de,en)=>lang==='en'?en:de;
+const locale=()=>tr('de-DE','en-GB');
+/* Fixed page text: German text node or attribute -> English */
+const STATIC_EN=new Map([
+ ["Zum Inhalt", "Skip to content"],
+ ["Signale", "Signals"],
+ ["Hypothesen", "Hypotheses"],
+ ["Experimente", "Experiments"],
+ ["Methodik", "Method"],
+ ["Keine Verbindung zu externen Diensten. Änderungen bleiben in diesem Browser gespeichert.", "No connection to external services. Changes stay saved in this browser."],
+ ["OFFLINE · DEMODATEN", "OFFLINE · DEMO DATA"],
+ ["Du optimierst das Produkt.", "You optimise the product."],
+ ["Der Markt verändert das Geschäftsmodell.", "The market changes the business model."],
+ ["PARALLAX untersucht nicht nur,", "PARALLAX doesn’t just examine"],
+ ["was", "what"],
+ ["sich verändert. Es verfolgt, welche Annahmen dadurch brechen, welche Frühindikatoren fehlen und welche Entscheidung du jetzt testen solltest.", "is changing. It traces which assumptions break as a result, which early indicators are missing and which decision you should test now."],
+ ["SYNTHETISCHER CASE", "SYNTHETIC CASE"],
+ ["Blind Spots untersuchen ↗", "Investigate blind spots ↗"],
+ ["▶ Film ansehen", "▶ Watch the film"],
+ ["Die strukturelle Frage", "The structural question"],
+ ["Was passiert mit deinem Umsatz, wenn Kunden mehr Leistung mit weniger bezahlten Nutzern erzeugen?", "What happens to your revenue when customers produce more output with fewer paid users?"],
+ ["Modellierte Veränderung des gesamten ARR inklusive Automationsumsatz im Beispielportfolio. Keine Prognose über ein reales Unternehmen.", "Modelled change in total ARR, including automation revenue, for the sample portfolio. Not a forecast for any real company."],
+ ["Erklärt in 80 Sekunden", "Explained in 80 seconds"],
+ ["Vom schwachen Signal", "From weak signal"],
+ ["zum Test.", "to test."],
+ ["Der Film zeigt den synthetischen Case von der strukturellen Frage über die Kausalkette, den Stresstest und die Frühwarnung bis zum Experiment. Kapitel anklicken, um zu springen.", "The film follows the synthetic case from the structural question through the causal chain, the stress test and the early warning to the experiment. Click a chapter to jump to it."],
+ ["· Erklärt", "· Explained"],
+ ["Strategic Blindspot Intelligence · Konzept", "Strategic Blindspot Intelligence · Concept"],
+ ["H01 · offen", "H01 · open"],
+ ["Synthetische Daten · keine Prognose", "Synthetic data · not a forecast"],
+ ["Synthetischer Case · Seat-based B2B SaaS", "Synthetic case · Seat-based B2B SaaS"],
+ ["Index · heute = 100", "Index · today = 100"],
+ ["+12 Monate", "+12 months"],
+ ["Kundenleistung · +25 %", "Customer output · +25%"],
+ ["Seats je betr. Konto · −37,5 %", "Seats per affected account · −37.5%"],
+ ["Agenten übernehmen abrechenbare Routinen.", "Agents take over billable routine work."],
+ ["Projektarbeit braucht weniger menschliche Ausführung.", "Project work needs less human execution."],
+ ["Kunden ändern ihre Personalstruktur.", "Customers change how they staff."],
+ ["Gleiche Leistung mit weniger aktiven Seats.", "Same output with fewer active seats."],
+ ["Seat-Umsatz entkoppelt sich vom Kundenwert.", "Seat revenue decouples from customer value."],
+ ["Produktivität steigt, die Abrechnung sinkt.", "Productivity rises, billing falls."],
+ ["Das Preismodell verliert Elastizität.", "The pricing model loses elasticity."],
+ ["Kundenwachstum ist kein Anbieterwachstum mehr.", "Customer growth is no longer vendor growth."],
+ ["Überprüfbarer Wirkpfad · kein belegter Eintritt", "Testable causal path · not a proven event"],
+ ["Scenario Lab · ARR, 12 Monate", "Scenario Lab · ARR, 12 months"],
+ ["Deterministisch · offene Formeln", "Deterministic · open formulas"],
+ ["ARR heute · Konten × Seats × Preis × 12", "ARR today · accounts × seats × price × 12"],
+ ["Basis-ARR 100 %", "Baseline ARR 100%"],
+ ["Kundenleistung", "Customer output"],
+ ["Anbieter-ARR", "Vendor ARR"],
+ ["35,6 PP", "35.6 pp"],
+ ["Cohort Monitor · Veränderung, 12 Monate", "Cohort Monitor · change, 12 months"],
+ ["Regelbasiert", "Rule-based"],
+ ["Portfolio · Seats +0,3 %", "Portfolio · Seats +0.3%"],
+ ["Divergent · Frühwarnregel", "Divergent · early-warning rule"],
+ ["● Stützt", "● Supports"],
+ ["● Spricht dagegen", "● Contradicts"],
+ ["Seat-Rückgang trotz stabiler Leistung.", "Seats decline despite stable output."],
+ ["Synthetisches Beispiel", "Synthetic example"],
+ ["„Wir brauchen keine Analysten mehr.“", "“We don’t need analysts any more.”"],
+ ["LinkedIn-Post", "LinkedIn post"],
+ ["Hinweis, kein Beweis", "A hint, not proof"],
+ ["Einkauf bevorzugt weiter budgetierbare Seat-Lizenzen.", "Procurement still prefers seat licences it can budget for."],
+ ["Synthetisches Gegenbeispiel", "Synthetic counterexample"],
+ ["H01 Seat Compression · Priorität", "H01 Seat Compression · Priority"],
+ ["Sortierhilfe ≠ Wahrscheinlichkeit", "Sorting aid ≠ probability"],
+ ["Human owned · nicht automatisiert", "Human owned · not automated"],
+ ["Seat-vs-Output-Kohortenanalyse", "Seat-vs-output cohort analysis"],
+ ["Verantwortlich", "Owner"],
+ ["Messgröße", "Metric"],
+ ["Seat-Veränderung vs. Projektvolumen", "Seat change vs. project volume"],
+ ["Zeitraum", "Timeframe"],
+ ["Gleiche 12-Monats-Periode", "Same 12-month period"],
+ ["Widerlegt, wenn", "Disproved if"],
+ ["Seats stabil bleiben, obwohl das Volumen steigt", "Seats stay stable although volume rises"],
+ ["Decision Brief · lokal erzeugt", "Decision Brief · generated locally"],
+ ["Annahmen, Belege, Tests", "Assumptions, evidence, tests"],
+ ["Offline-Prototyp", "Offline prototype"],
+ ["Synthetische Daten", "Synthetic data"],
+ ["Keine Orakelmaschine", "Not an oracle"],
+ ["Steuerung ·", "Controls ·"],
+ ["Leertaste", "Space"],
+ ["Einzelbild · VO blendet die Texteinblendung aus", "Single frame · VO hides the on-screen text"],
+ ["Modellierte ARR-Veränderung p.a.", "Modelled ARR change p.a."],
+ ["−1,20 Mio. €", "−€1.20M"],
+ ["Seat-Verlust + Automationsumsatz; keine Prognose", "Seat loss + automation revenue; not a forecast"],
+ ["Seat-Veränderung je betroffenem Konto", "Seat change per affected account"],
+ ["Gewichtet nach Automationsadoption", "Weighted by automation adoption"],
+ ["Hypothesen im Blick", "Hypotheses in view"],
+ ["Priorität ≠ Eintrittswahrscheinlichkeit", "Priority ≠ probability of occurrence"],
+ ["Quellenlage", "Sources"],
+ ["Extern bestätigte Quellen: keine", "Externally confirmed sources: none"],
+ ["Die unsichtbare Kausalkette", "The invisible causal chain"],
+ ["HYPOTHESE H01", "HYPOTHESIS H01"],
+ ["Projektarbeit benötigt potenziell weniger menschliche Ausführung.", "Project work potentially needs less human execution."],
+ ["Gleiche oder höhere Leistung mit weniger aktiven Seats.", "Same or higher output with fewer active seats."],
+ ["Der Seat-Umsatz entkoppelt sich vom Kundenwert.", "Seat revenue decouples from customer value."],
+ ["Produktivität steigt, die nutzungsbasierte Abrechnung könnte sinken.", "Productivity rises, usage-based billing could fall."],
+ ["Das bestehende Preismodell verliert Elastizität.", "The existing pricing model loses elasticity."],
+ ["Wachstum des Kunden bedeutet nicht mehr Wachstum des Anbieters.", "Customer growth no longer means vendor growth."],
+ ["Entscheidend:", "Key point:"],
+ ["Das ist ein überprüfbarer Wirkpfad, kein belegter Eintritt. In einer echten Analyse müssten Kundenkohorten, Vertragsdaten und Produktnutzung die Kette bestätigen oder widerlegen.", "This is a testable causal path, not a proven event. In a real analysis, customer cohorts, contract data and product usage would have to confirm or disprove the chain."],
+ ["PRIORITÄTSMODELL", "PRIORITY MODEL"],
+ ["Vier mögliche Brüche. Die Prioritäten stammen aus editierbaren Bewertungen, nicht aus einer KI-Vorhersage.", "Four possible breaks. The priorities come from editable ratings, not from an AI prediction."],
+ ["Bewertungen und Gegenbeweise bearbeiten →", "Edit ratings and counter-evidence →"],
+ ["Die Ökonomie unter Stress setzen.", "Put the economics under stress."],
+ ["ANNAHMEN · KEINE FIRMENDATEN", "ASSUMPTIONS · NO COMPANY DATA"],
+ ["Ändere die Parameter. PARALLAX berechnet den Effekt deterministisch, ohne versteckte Modellannahmen.", "Change the parameters. PARALLAX calculates the effect deterministically, with no hidden model assumptions."],
+ ["Kundenkonten", "Customer accounts"],
+ ["Beispielportfolio", "Sample portfolio"],
+ ["Seats pro Konto, heute", "Seats per account, today"],
+ ["Durchschnitt", "Average"],
+ ["Preis je Seat / Monat (€)", "Price per seat / month (€)"],
+ ["Modellannahme", "Model assumption"],
+ ["Automationspreis je adoptierendem Konto / Monat (€)", "Automation price per adopting account / month (€)"],
+ ["Nur adoptierten Konten berechnet", "Charged to adopting accounts only"],
+ ["Anteil betroffener Konten", "Share of affected accounts"],
+ ["Auf welchen Anteil wirkt das Szenario?", "What share does the scenario apply to?"],
+ ["Basis-Seat-Rückgang je betroffenem Konto", "Baseline seat decline per affected account"],
+ ["Bei gleichem Seat-Preis", "At an unchanged seat price"],
+ ["Veränderung der Kundenleistung", "Change in customer output"],
+ ["Vergleichsmaß für den Value Capture Gap; keine Umsatzvariable", "Benchmark for the Value Capture Gap; not a revenue variable"],
+ ["Automationsadoption und Kostenstruktur", "Automation adoption and cost structure"],
+ ["Adoption unter betroffenen Konten", "Adoption among affected accounts"],
+ ["Nur diese Konten zahlen das Add-on.", "Only these accounts pay for the add-on."],
+ ["Zusätzlicher Seat-Abbau durch Adoption (Prozentpunkte)", "Additional seat reduction from adoption (percentage points)"],
+ ["15 PP", "15 pp"],
+ ["Auf den Basis-Abbau aufgeschlagen, maximal 100 %.", "Added to the baseline reduction, 100% at most."],
+ ["Seat-Bruttomarge", "Seat gross margin"],
+ ["Modellannahme, kein Branchenbenchmark.", "Model assumption, not an industry benchmark."],
+ ["Automation-Bruttomarge", "Automation gross margin"],
+ ["Nach variablen API-/Compute-/Servicekosten.", "After variable API/compute/service costs."],
+ ["Adoption und Seat-Abbau koppeln", "Couple adoption and seat reduction"],
+ ["Wenn aktiv, verstärkt jede Adoption die Seat-Reduktion im betreffenden Konto. Wenn inaktiv, sind die Effekte unabhängig.", "When on, each adoption increases the seat reduction in that account. When off, the effects are independent."],
+ ["Szenario-Parameter zurücksetzen", "Reset scenario parameters"],
+ ["In Decision Brief übernehmen →", "Take into Decision Brief →"],
+ ["ARR, Marge & Value Capture", "ARR, margin & value capture"],
+ ["12 MONATE · STATISCH", "12 MONTHS · STATIC"],
+ ["ARR heute", "ARR today"],
+ ["ARR nach Seat-Veränderung", "ARR after seat change"],
+ ["Neuer Automations-ARR", "New automation ARR"],
+ ["ARR inklusive Zusatzumsatz", "ARR including additional revenue"],
+ ["Netto-ARR-Differenz / Jahr", "Net ARR difference / year"],
+ ["Davon zusätzlicher Seat-Verlust durch Adoption", "Of which additional seat loss from adoption"],
+ ["Contribution economics · Bruttogewinn", "Contribution economics · gross profit"],
+ ["Bruttogewinn heute", "Gross profit today"],
+ ["Bruttogewinn nach Szenario", "Gross profit after scenario"],
+ ["Bruttogewinn-Differenz / Jahr", "Gross profit difference / year"],
+ ["Gemischte Bruttomarge nach Szenario", "Blended gross margin after scenario"],
+ ["Wertabschöpfung", "Value capture"],
+ ["Wachstum der Kundenleistung", "Customer output growth"],
+ ["Veränderung Vendor-ARR", "Change in vendor ARR"],
+ ["38,1 PP", "38.1 pp"],
+ ["ARR-Break-even je adoptierendem Konto / Monat", "ARR break-even per adopting account / month"],
+ ["Bruttogewinn-Break-even je adoptierendem Konto / Monat", "Gross profit break-even per adopting account / month"],
+ ["Basis-ARR", "Baseline ARR"],
+ ["Modellierter ARR nach Eingriff", "Modelled ARR after intervention"],
+ ["Weniger Seats trotz höherer Leistung: eine mögliche Entkopplung von Kundenwert und Anbieterumsatz.", "Fewer seats despite higher output: a possible decoupling of customer value and vendor revenue."],
+ ["Formeln: Basis-ARR = Konten × Seats × Seat-Preis × 12. Seat-Verlust = betroffene Konten × Basis-Abbau + adoptierende Konten × zusätzlicher Abbau (begrenzt auf die verbleibenden Seats), jeweils × Preis × 12. Automations-ARR = adoptierende Konten × Add-on × 12. Bruttogewinn = Seat-ARR × Seat-Marge + Automations-ARR × Automations-Marge. Value Capture Gap = Kundenleistungswachstum − Veränderung des gesamten Anbieter-ARR in Prozentpunkten. Break-even nur bei mindestens einem Adoptierenden und positiver Automationsmarge. Konstante Margen sind vereinfachende Annahmen; Churn, Neukunden, Steuer, Preistiers und weitere Kosten bleiben außen vor.", "Formulas: Baseline ARR = accounts × seats × seat price × 12. Seat loss = affected accounts × baseline reduction + adopting accounts × additional reduction (capped at the remaining seats), each × price × 12. Automation ARR = adopting accounts × add-on × 12. Gross profit = seat ARR × seat margin + automation ARR × automation margin. Value Capture Gap = customer output growth − change in total vendor ARR, in percentage points. Break-even only with at least one adopting account and a positive automation margin. Constant margins are simplifying assumptions; churn, new customers, tax, price tiers and other costs are left out."],
+ ["Frühwarnung jenseits des Durchschnitts.", "Early warning beyond the average."],
+ ["MANUELL · SYNTHETISCHE KOHORTEN", "MANUAL · SYNTHETIC COHORTS"],
+ ["Gesamtwerte entstehen aus einzelnen Kohorten. Eine kleine Vorreitergruppe kann einen massiven Einbruch zeigen, während das Mittel noch positiv ist. Die Kohortendaten sind unabhängig von den Annahmen im Scenario Lab.", "Totals are built from individual cohorts. A small group of early adopters can show a massive drop while the average is still positive. The cohort data is independent of the assumptions in the Scenario Lab."],
+ ["Kohorten bearbeiten · gleiche 12-Monats-Periode", "Edit cohorts · same 12-month period"],
+ ["+ Kohorte", "+ Cohort"],
+ ["Beispiel wiederherstellen", "Restore example"],
+ ["Seat-Trend wird mit Seats zu Periodenbeginn gewichtet; Volumen-Trend mit Projektvolumen zu Periodenbeginn. Divergenz-Anteil nach Anzahl der Kundenkonten gewichtet. Aus einem Kohortenmittel lässt sich nicht ableiten, wie viele einzelne Konten betroffen sind. Keine Hochrechnung aus einem Kohortenmuster, keine Kausalitätsbehauptung. Erforderlich wären beobachtete, vollständig abgegrenzte Kohorten mit unverändertem Messstandard.", "The seat trend is weighted by seats at the start of the period; the volume trend by project volume at the start of the period. The divergence share is weighted by number of customer accounts. A cohort average does not tell you how many individual accounts are affected. No extrapolation from a cohort pattern, no claim of causality. That would require observed, fully delineated cohorts with an unchanged measurement standard."],
+ ["Transparente Frühwarnregeln", "Transparent early-warning rules"],
+ ["Nächste Tests ansehen →", "See the next tests →"],
+ ["Was wissen wir? Was vermuten wir nur?", "What do we know? What are we only assuming?"],
+ ["Erfasse externe Signale und interne Beobachtungen. Pro und Contra gehören nebeneinander. Demo-Einträge sind keine Quellen; manuell eingetragene Quellen sind nicht automatisch unabhängig verifiziert.", "Record external signals and internal observations. Pro and con belong side by side. Demo entries are not sources; manually entered sources are not automatically independently verified."],
+ ["Neues Signal erfassen", "Record a new signal"],
+ ["QUELLE + POSITION", "SOURCE + POSITION"],
+ ["Beobachtung / Behauptung *", "Observation / claim *"],
+ ["Was wurde tatsächlich beobachtet? *", "What was actually observed? *"],
+ ["Zugehörige Hypothese", "Related hypothesis"],
+ ["Richtung", "Direction"],
+ ["Stützt die Hypothese", "Supports the hypothesis"],
+ ["Spricht dagegen", "Contradicts it"],
+ ["Quelle / Eigentümer *", "Source / owner *"],
+ ["Datum der Beobachtung", "Date of observation"],
+ ["Quellenlink (optional)", "Source link (optional)"],
+ ["Belegqualität, selbst eingeschätzt (1–5)", "Evidence quality, self-assessed (1–5)"],
+ ["5 = belastbare Primärdaten mit Methodik; 1 = unbestätigter Hinweis. Keine automatische Verifikation.", "5 = robust primary data with a documented method; 1 = unconfirmed hint. No automatic verification."],
+ ["Signal speichern", "Save signal"],
+ ["Eingabe leeren", "Clear form"],
+ ["Quellenbilanz", "Source balance"],
+ ["0 MANUELL", "0 MANUAL"],
+ ["Manuell erfasst", "Entered manually"],
+ ["Nicht unabhängig geprüft", "Not independently checked"],
+ ["Synthetische Signale", "Synthetic signals"],
+ ["Nur zur Demonstration", "For demonstration only"],
+ ["Regel:", "Rule:"],
+ ["Ein LinkedIn-Post ist ein Hinweis auf eine Behauptung, nicht der Beweis eines Strukturbruchs. Eine Hypothese darf durch Gegenbeweise schwächer werden.", "A LinkedIn post is a hint that a claim exists, not proof of a structural break. A hypothesis is allowed to get weaker through counter-evidence."],
+ ["Gütekriterien", "Quality criteria"],
+ ["Primärquelle? Vergleichbare Kohorte? Messdefinition? Publikationsdatum? Gegenbeispiel? Konflikt der Interessen? Erst danach wird aus einer interessanten Geschichte eine belastbare Entscheidungsgrundlage.", "Primary source? Comparable cohort? Metric definition? Publication date? Counterexample? Conflict of interest? Only then does an interesting story become a solid basis for a decision."],
+ ["Signal-Register", "Signal register"],
+ ["Alle", "All"],
+ ["Manuell", "Manual"],
+ ["Gegenbelege", "Counter-evidence"],
+ ["Nicht die Zukunft vorhersagen. Annahmen widerlegbar machen.", "Don’t predict the future. Make assumptions falsifiable."],
+ ["Jede Hypothese hat einen kausalen Wirkpfad, beobachtbare Frühindikatoren und einen Gegenbeweis. Passe Priorität und Reifestatus an. Die Zahl ist eine Sortierhilfe, keine Wahrscheinlichkeit.", "Every hypothesis has a causal path, observable early indicators and counter-evidence. Adjust its priority and review status. The number is a sorting aid, not a probability."],
+ ["Eine Warnung ist wertlos, wenn niemand etwas testet.", "A warning is worthless if nobody tests anything."],
+ ["Aus einer Risikohypothese wird erst dann strategische Arbeit, wenn jemand ein Experiment verantwortet, eine Widerlegungsbedingung definiert und das Resultat dokumentiert.", "A risk hypothesis only becomes strategic work once someone owns an experiment, defines what would disprove it and documents the result."],
+ ["Experiment hinzufügen", "Add an experiment"],
+ ["Test / Entscheidung *", "Test / decision *"],
+ ["Hypothese", "Hypothesis"],
+ ["Verantwortlich *", "Owner *"],
+ ["Welche Beobachtung bestätigt oder widerlegt die Annahme? *", "Which observation confirms or disproves the assumption? *"],
+ ["Experiment anlegen", "Create experiment"],
+ ["Arbeitsstatus", "Work status"],
+ ["NICHT AUTOMATISIERT", "NOT AUTOMATED"],
+ ["Abschluss bedeutet nicht „Hypothese bewiesen“. Ein dokumentiertes negatives Ergebnis ist genauso wertvoll. Das System rankt keine Mitarbeitenden und verschickt nichts automatisch.", "Completed does not mean “hypothesis proven”. A documented negative result is just as valuable. The system does not rank employees and sends nothing automatically."],
+ ["Die Test-Pipeline", "The test pipeline"],
+ ["Ein Briefing, das im Vorstandsraum bestehen muss.", "A briefing that has to hold up in the boardroom."],
+ ["Der Bericht entsteht lokal aus den eingegebenen Annahmen, Signalen und Experimenten. Keine generierten Quellen, kein scheinbarer KI-Befund.", "The report is built locally from the assumptions, signals and experiments you entered. No generated sources, no pseudo AI findings."],
+ ["Text kopieren", "Copy text"],
+ [".md exportieren ↓", "Export .md ↓"],
+ ["Drucken / PDF", "Print / PDF"],
+ ["Keine Orakelmaschine. Ein überprüfbares Denksystem.", "Not an oracle. A verifiable thinking system."],
+ ["Der Prototyp funktioniert vollständig offline. Um daraus ein fortlaufendes Intelligence-System zu machen, braucht es geprüfte Datenquellen, Versionierung, nachvollziehbare Regeln und menschliche Verantwortung.", "The prototype works entirely offline. Turning it into a continuous intelligence system takes vetted data sources, versioning, traceable rules and human accountability."],
+ ["Fakten registrieren", "Record facts"],
+ ["Primärdaten, eigene Kennzahlen, Marktbewegungen und widersprechende Beobachtungen mit Originalquelle, Zeitpunkt und Datenqualität erfassen.", "Capture primary data, your own metrics, market movements and contradicting observations with original source, time and data quality."],
+ ["Wirkpfade formulieren", "Formulate causal paths"],
+ ["Erst- und Zweitrundeneffekte als falsifizierbare Hypothesen mit Alternativerklärungen und benannten Unsicherheiten ablegen.", "Store first- and second-order effects as falsifiable hypotheses with alternative explanations and named uncertainties."],
+ ["Ökonomie rechnen", "Calculate the economics"],
+ ["Explizite Formeln für Seat-Modelle, Kundenkohorten, Wertabschöpfung und Pricing-Szenarien. Sensitivität sichtbar statt Pseudo-Präzision.", "Explicit formulas for seat models, customer cohorts, value capture and pricing scenarios. Visible sensitivity instead of false precision."],
+ ["Gegenbeweise suchen", "Look for counter-evidence"],
+ ["Für jede These: Was müsste beobachtet werden, damit wir sie verwerfen? Einschätzungen bleiben von Quellen getrennt.", "For every thesis: what would we have to observe to reject it? Judgements stay separate from sources."],
+ ["Experimente beauftragen", "Commission experiments"],
+ ["Ein Eigentümer, eine Messgröße, ein Zeitraum und ein Lernziel. Keine automatische strategische Entscheidung und kein blindes Versand-Workflow.", "One owner, one metric, one timeframe and one learning goal. No automated strategic decisions and no blind send-out workflow."],
+ ["Entscheidungen rückkoppeln", "Feed decisions back"],
+ ["Experimentresultate dokumentieren, Hypothesen neu bewerten und alte Aussagen mit aktuellem Wissen nicht rückwirkend überschreiben.", "Document experiment results, reassess hypotheses and never overwrite past statements retroactively with today’s knowledge."],
+ ["Technische Ausbaustufen", "Technical stages"],
+ ["IN DIESEM PROTOTYP", "IN THIS PROTOTYPE"],
+ ["Tatsächlich umgesetzt", "Actually implemented"],
+ ["Lokale ARR-/Bruttogewinn-Szenariorechnung mit Kopplung, Value Capture Gap, Kohortenfrühwarnung, Risiko-Sortierung, manuelles Quellenregister mit Contra-Signalen, editierbare Hypothesen und Experimente, Regelindikatoren, Decision Brief, JSON Import/Export und Browser-Speicherung.", "Local ARR and gross profit scenario calculation with coupling, Value Capture Gap, cohort early warning, risk sorting, manual source register with contra signals, editable hypotheses and experiments, rule indicators, Decision Brief, JSON import/export and browser storage."],
+ ["FÜR ECHTEN BETRIEB", "FOR REAL-WORLD USE"],
+ ["Notwendige Ergänzungen", "Necessary additions"],
+ ["Backend mit Rollen & Audit-Trail, verifizierte Feeds/Connectoren, Quellenarchiv, Zeitreihen und Kohorten, Versionierung von Regeln, LLM mit zitierter Extraktion, Review-Freigaben, Monitoring und DSGVO-konforme Datenflüsse.", "Backend with roles & audit trail, verified feeds/connectors, source archive, time series and cohorts, rule versioning, LLM with cited extraction, review approvals, monitoring and GDPR-compliant data flows."],
+ ["Was das System nicht behauptet.", "What the system does not claim."],
+ ["Die Vorbelegung ist vollständig synthetisch und enthält keine echten Unternehmenszahlen, keine bestätigten Marktereignisse und keine verifizierten Marktdaten. Eine manuell eingegebene Quelle gilt als Nutzerangabe, nicht als unabhängig geprüfter Beleg. Risiko-Prioritäten sind heuristische Sortierwerte. Die Berechnung ist eine statische Modellrechnung, keine Prognose und keine Investitionsberatung. Der Prototyp sendet keine Inhalte an ein Modell oder einen Server.", "The default data is entirely synthetic and contains no real company figures, no confirmed market events and no verified market data. A manually entered source counts as a user statement, not as independently verified evidence. Risk priorities are heuristic sorting values. The calculation is a static model, not a forecast and not investment advice. The prototype sends no content to a model or a server."],
+ ["Architekturprinzip:", "Architecture principle:"],
+ ["KI darf Hypothesen vorschlagen und Belege extrahieren. Verbindliche Berechnungen, Freigaben, Datenqualität und der Unterschied zwischen Fakt und Interpretation gehören in überprüfbare Regeln und Menschenhand.", "AI may propose hypotheses and extract evidence. Binding calculations, approvals, data quality and the difference between fact and interpretation belong in verifiable rules and human hands."],
+ ["STAND NOVEMBER 2026 · OFFLINE PROTOTYPE V1.2 · BRAND UPDATE", "AS OF NOVEMBER 2026 · OFFLINE PROTOTYPE V1.2 · BRAND UPDATE"],
+ ["Hauptnavigation", "Main navigation"],
+ ["Animierter Erklärfilm, Leertaste spielt oder pausiert", "Animated explainer film, space bar plays or pauses"],
+ ["Kapitel", "Chapters"],
+ ["z. B. Seat-Anzahl sinkt trotz steigender Projektmenge", "e.g. seat count falls despite rising project volume"],
+ ["Konkrete Daten, Zeitraum, Einschränkungen ...", "Concrete data, timeframe, limitations ..."],
+ ["Report / CRM-Export / Interview", "Report / CRM export / interview"],
+ ["z. B. 20 Kunden nach Seat-Reduktion untersuchen", "e.g. examine 20 customers after a seat reduction"],
+ ["+25 %", "+25%"],
+ ["−10,6 %", "−10.6%"],
+ ["100 %", "100%"],
+ ["35 %", "35%"],
+ ["37,5 %", "37.5%"],
+ ["40 %", "40%"],
+ ["88 %", "88%"],
+ ["55 %", "55%"],
+ ["0 %", "0%"],
+ ["86,9 %", "86.9%"],
+ ["−37,5 %", "−37.5%"],
+ ["−13,1 %", "−13.1%"]
+]);
+/* Demo entries are stored in German and translated only for display. Anything a user typed stays as typed. */
+const DEMO_EN=new Map([
+ ["Traditionelle Kunden", "Traditional customers"],
+ ["AI-Vorreiter", "AI pioneers"],
+ ["Neue Kohorte", "New cohort"],
+ ["Importiertes Gesamtportfolio", "Imported total portfolio"],
+ ["Illustratives B2B-SaaS-Portfolio", "Illustrative B2B SaaS portfolio"],
+ ["Synthetische Beispieldaten", "Synthetic sample data"],
+ ["Seat-Rückgang trotz stabiler Leistung", "Seats decline despite stable output"],
+ ["Fiktives Beispiel: Ein Projektkunde benötigt weniger aktive Seats, liefert aber dieselbe Anzahl Projekte.", "Fictional example: a project customer needs fewer active seats but delivers the same number of projects."],
+ ["Agent steuert Prozess über eine Schnittstelle", "Agent runs a process through an interface"],
+ ["Fiktives Beispiel: Eine interne Agentenoberfläche liest und schreibt Daten ohne direkten Produktlogin.", "Fictional example: an internal agent interface reads and writes data without a direct product login."],
+ ["Seat-Modell wird weiterhin bevorzugt", "The seat model is still preferred"],
+ ["Fiktives Gegenbeispiel: Einkauf bevorzugt budgetierbare Lizenzkosten gegenüber variablen Nutzungsgebühren.", "Fictional counterexample: procurement prefers licence costs it can budget for over variable usage fees."],
+ ["Agentische Arbeit ohne Kostenstellen-Zuordnung", "Agentic work with no cost centre assigned"],
+ ["Fiktives Beispiel: Automatisierte Arbeit wird im Auftrag ausgeführt, aber keinem Projektkostenblock zugeordnet.", "Fictional example: automated work is carried out on behalf of a client but not assigned to any project cost block."],
+ ["Seat-vs-Output-Kohortenanalyse", "Seat-vs-output cohort analysis"],
+ ["Bei vergleichbaren Kundenkohorten: Verläuft die Seat-Veränderung negativ, während Projektvolumen oder Wertschöpfung positiv ist?", "For comparable customer cohorts: is the seat change negative while project volume or value creation is positive?"],
+ ["Interface- und API-Nutzungsreise", "Interface and API usage journey"],
+ ["Nimmt der Anteil der durch KI/Integrationen ausgelösten Vorgänge zu, während aktive UI-Nutzung sinkt?", "Is the share of transactions triggered by AI/integrations rising while active UI usage falls?"],
+ ["Preismodell-Stresstest", "Pricing model stress test"],
+ ["Welches Nutzungs-/Outcome-Modell erzielt bei Pilotkunden höhere Akzeptanz ohne dauerhafte Margenverschlechterung?", "Which usage/outcome model gains higher acceptance with pilot customers without permanently eroding margins?"],
+ ["Agentic Record-of-Work Pilot", "Agentic record-of-work pilot"],
+ ["Lassen sich agentische Vorgänge vollständig, prüfbar und wirtschaftlich Projekten oder Ergebnissen zuordnen?", "Can agentic transactions be assigned to projects or outcomes completely, verifiably and economically?"]
+]);
+const demoText=v=>lang==='en'?DEMO_EN.get(v)??v:v;
+const META_DE=document.querySelector('meta[name="description"]').content;
+const META_EN='Concept for an agentic AI system that detects structural risks in the business model before they show up in the numbers. Working prototype with synthetic data.';
+const staticText=[];
+{
+ const norm=t=>t.replace(/\u00AD/g,'').replace(/\s+/g,' ').trim(),walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(walk.nextNode()){const n=walk.currentNode,de=n.data,en=STATIC_EN.get(norm(de));if(en!==undefined)staticText.push(l=>{n.data=l==='en'?de.match(/^\s*/)[0]+en+de.match(/\s*$/)[0]:de})}
+ for(const a of ['placeholder','aria-label'])document.querySelectorAll('['+a+']').forEach(e=>{const de=e.getAttribute(a),en=STATIC_EN.get(norm(de));if(en!==undefined)staticText.push(l=>e.setAttribute(a,l==='en'?en:de))});
+}
+function applyStatic(){
+ document.documentElement.lang=lang;document.querySelector('meta[name="description"]').content=tr(META_DE,META_EN);
+ staticText.forEach(set=>set(lang));
+ document.querySelectorAll('#langToggle button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)))
+}
+function setLang(l){
+ if(!isLang(l)||l===lang)return;lang=l;
+ try{localStorage.setItem(LANG_KEY,l)}catch{}
+ try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',l);history.replaceState(null,'',u)}}catch{}
+ /* keep text that was typed into a re-rendered form but not saved yet */
+ const fields=()=>['hypotheses','experiments'].includes(currentView)?[...document.querySelectorAll('#hypoDetail :is(input,select,textarea),#experimentList :is(select,textarea)')]:[];
+ const draft=fields().map(f=>f.value);
+ H=tr(H_DE,H_EN);applyStatic();setCrumb();renderView();
+ fields().forEach((f,i)=>{f.value=draft[i]});
+ document.dispatchEvent(new Event('parallax:lang'))
+}
+const H_DE={
  h1:{code:'H01',name:'Seat Compression',strap:'KI steigert Kundenproduktivität, während bezahlte Seats schrumpfen.',statement:'Wenn sich Wertschöpfung von menschlichen Seats löst, kann der Anbieter trotz wachsender Kundenleistung wiederkehrenden Umsatz verlieren.',path:['Agenten ersetzen Teile menschlicher Ausführung','Kunden verändern Headcount oder Rollen','Aktive Seats sinken oder wachsen langsamer','Seat-basierter ARR entkoppelt sich vom Kundenwert'],indicators:'Seats je Kundenkonto fallen, während Projektvolumen oder abgewickelte Rechnungen stabil bleiben oder wachsen.',counter:'Die Seat-Zahl bleibt in vergleichbaren Kundenkohorten stabil oder der Anbieter monetarisiert den zusätzlichen Workflow-Wert mindestens im gleichen Umfang.',test:'Kohortenanalyse von Seats, Projektvolumen und Kunden-ARR über 12 Monate.'},
  h2:{code:'H02',name:'Interface Displacement',strap:'Der AI-Assistent wird zum Zugangspunkt, SaaS rückt in den Hintergrund.',statement:'Wenn Menschen ihre Arbeit überwiegend über Agenten erledigen, kann die sichtbare Nutzerbeziehung vom Fachprodukt zur Agentenoberfläche wandern.',path:['Assistenten koordinieren fachliche Arbeit','Nutzer interagieren seltener mit der Fachoberfläche','APIs werden zur primären Zugangsschicht','Differenzierung und Preissetzungsmacht können abnehmen'],indicators:'Fallende UI-Nutzung bei stabilen API-Transaktionen; agentengesteuerte Workflows; geringere direkte Markeninteraktion.',counter:'Kunden benötigen die Fachoberfläche für Entscheidungen, Compliance und Kontrolle; Nutzungsintensität und Zahlungsbereitschaft bleiben erhalten.',test:'Journey-Analyse von UI, API, agentischer Nutzung und Kaufentscheidungen.'},
  h3:{code:'H03',name:'Pricing Mismatch',strap:'Kunden kaufen Outcomes, das Produkt verkauft weiterhin Zugänge.',statement:'Eine steigende Diskrepanz zwischen verkauften Seats und realem Kundennutzen kann neue Preislogiken attraktiver machen und klassische Lizenzmodelle unter Druck setzen.',path:['Produktion wird automatisierter','Wert lässt sich weniger über Mitarbeiterzahl schätzen','Neue Anbieter bieten Nutzungs- oder Outcome-Modelle','Budget verschiebt sich zwischen Anbietern'],indicators:'Preis-Einwände trotz steigender Nutzung; Ausschreibungen mit Workflow- oder Transaktionspreisen; Agententarife bei Wettbewerbern.',counter:'Die Kunden bevorzugen kalkulierbare Seats, Preisrealisation bleibt stabil und neue Tarife erzielen keine höhere Zahlungsbereitschaft.',test:'Willingness-to-pay-Interviews und kontrollierter Packaging-Test bei Bestandskunden.'},
  h4:{code:'H04',name:'Invisible Work',strap:'Agenten erledigen Arbeit außerhalb dessen, was heutige Systeme messen.',statement:'Wenn relevante Arbeit automatisch entsteht, ohne in heutigen Erfassungs- und Steuerungsprozessen sichtbar zu werden, können traditionelle Steuerungsdaten an Aussagekraft verlieren.',path:['Agenten führen Aufgaben selbständig aus','Zeit-/Arbeitsereignisse werden nicht wie Human Work erfasst','Kalkulation und Projektkosten verlieren Transparenz','Ein alternativer Record-of-Work entsteht'],indicators:'Wachsende Zahl agentischer Tasks ohne Zuordnung zu Projektergebnis, Kostenstelle oder Rechnungsposition.',counter:'Alle agentischen Aktionen lassen sich revisionssicher den bestehenden Systemen zuordnen und die Kunden bleiben auf die bisherige Datenlogik angewiesen.',test:'Mit zwei Kunden einen Agent-to-Project Audit-Trail simulieren und Bilanzierbarkeit bewerten.'}
 };
+const H_EN={
+ h1:{code:'H01',name:'Seat Compression',strap:'AI raises customer productivity while paid seats shrink.',statement:'If value creation decouples from human seats, the vendor can lose recurring revenue even though customer output is growing.',path:['Agents replace parts of human execution','Customers change headcount or roles','Active seats fall or grow more slowly','Seat-based ARR decouples from customer value'],indicators:'Seats per customer account fall while project volume or invoices processed stay stable or grow.',counter:'The seat count stays stable in comparable customer cohorts, or the vendor monetises the additional workflow value to at least the same extent.',test:'Cohort analysis of seats, project volume and customer ARR over 12 months.'},
+ h2:{code:'H02',name:'Interface Displacement',strap:'The AI assistant becomes the point of access, SaaS moves into the background.',statement:'If people do most of their work through agents, the visible user relationship can shift from the specialist product to the agent interface.',path:['Assistants coordinate specialist work','Users interact less often with the specialist interface','APIs become the primary access layer','Differentiation and pricing power can decline'],indicators:'Falling UI usage with stable API transactions; agent-driven workflows; less direct brand interaction.',counter:'Customers need the specialist interface for decisions, compliance and control; usage intensity and willingness to pay hold up.',test:'Journey analysis of UI, API, agentic usage and purchase decisions.'},
+ h3:{code:'H03',name:'Pricing Mismatch',strap:'Customers buy outcomes, the product still sells access.',statement:'A growing discrepancy between seats sold and actual customer benefit can make new pricing logics more attractive and put classic licence models under pressure.',path:['Production becomes more automated','Value is harder to estimate from employee count','New vendors offer usage or outcome models','Budget shifts between vendors'],indicators:'Price objections despite rising usage; tenders with workflow or transaction pricing; agent plans from competitors.',counter:'Customers prefer predictable seats, price realisation stays stable and new plans achieve no higher willingness to pay.',test:'Willingness-to-pay interviews and a controlled packaging test with existing customers.'},
+ h4:{code:'H04',name:'Invisible Work',strap:'Agents do work outside what today’s systems measure.',statement:'If relevant work is created automatically without becoming visible in today’s tracking and control processes, traditional management data can lose its informative value.',path:['Agents carry out tasks autonomously','Time/work events are not recorded like human work','Costing and project costs lose transparency','An alternative record of work emerges'],indicators:'A growing number of agentic tasks not assigned to a project result, cost centre or invoice item.',counter:'All agentic actions can be assigned to the existing systems in an audit-proof way and customers continue to depend on the existing data logic.',test:'Simulate an agent-to-project audit trail with two customers and assess whether it can be accounted for.'}
+};
+let H=tr(H_DE,H_EN);
 const seed=()=>({
  version:2,company:{name:'Illustratives B2B-SaaS-Portfolio',accounts:1000,seats:40,price:19,affected:35,reduction:37.5,outputGrowth:25,addon:250,adoption:40,inducedReduction:15,coupled:true,seatMargin:88,autoMargin:55},
  cohorts:[{id:'demo-mainstream',name:'Traditionelle Kunden',accounts:960,seats:40,workBase:100,seatTrend:2,workTrend:5,agentShare:10},{id:'demo-vanguard',name:'AI-Vorreiter',accounts:40,seats:40,workBase:100,seatTrend:-40,workTrend:30,agentShare:65}],
@@ -543,7 +879,7 @@ const seed=()=>({
 function validNum(v,lo,hi,backup){const n=Number(v);return Number.isFinite(n)?Math.max(lo,Math.min(hi,n)):backup}
 function trim(s,n=500){return String(s??'').slice(0,n)}
 function sanitized(raw){
- const base=seed();if(!raw||typeof raw!=='object'||![1,2].includes(raw.version))throw Error('Ungültige PARALLAX-Datei (Version 1 oder 2 erwartet).');
+ const base=seed();if(!raw||typeof raw!=='object'||![1,2].includes(raw.version))throw Error(tr('Ungültige PARALLAX-Datei (Version 1 oder 2 erwartet).','Invalid PARALLAX file (version 1 or 2 expected).'));
  const c=raw.company||{},i=raw.indicators||{};const legacy=raw.version===1;
  for(const k of ['accounts','seats','price','affected','reduction','outputGrowth','addon','adoption','inducedReduction','seatMargin','autoMargin']){
   const fallback=legacy?(k==='adoption'?100:k==='inducedReduction'?0:base.company[k]):base.company[k];
@@ -551,7 +887,7 @@ function sanitized(raw){
   base.company[k]=validNum(c[k],limits[0],limits[1],fallback)
  }
  base.company.coupled=legacy?false:(typeof c.coupled==='boolean'?c.coupled:base.company.coupled);
- if(Array.isArray(raw.cohorts)&&raw.cohorts.length){base.cohorts=raw.cohorts.slice(0,12).filter(x=>x&&typeof x==='object').map((x,n)=>({id:trim(x.id||`imp-c-${n}`,70),name:trim(x.name||`Kohorte ${n+1}`,70),accounts:validNum(x.accounts,0,1e6,0),seats:validNum(x.seats,1,1e5,40),workBase:validNum(x.workBase,0.01,1e7,100),seatTrend:validNum(x.seatTrend,-100,500,0),workTrend:validNum(x.workTrend,-100,500,0),agentShare:validNum(x.agentShare,0,100,0)}))}
+ if(Array.isArray(raw.cohorts)&&raw.cohorts.length){base.cohorts=raw.cohorts.slice(0,12).filter(x=>x&&typeof x==='object').map((x,n)=>({id:trim(x.id||`imp-c-${n}`,70),name:trim(x.name||tr(`Kohorte ${n+1}`,`Cohort ${n+1}`),70),accounts:validNum(x.accounts,0,1e6,0),seats:validNum(x.seats,1,1e5,40),workBase:validNum(x.workBase,0.01,1e7,100),seatTrend:validNum(x.seatTrend,-100,500,0),workTrend:validNum(x.workTrend,-100,500,0),agentShare:validNum(x.agentShare,0,100,0)}))}
  else if(legacy){base.cohorts=[{id:'legacy',name:'Importiertes Gesamtportfolio',accounts:base.company.accounts,seats:base.company.seats,workBase:100,seatTrend:validNum(i.seatTrend,-100,500,-8),workTrend:validNum(i.workTrend,-100,500,14),agentShare:validNum(i.agentShare,0,100,18)}]}
  for(const k in H){const a=raw.hypotheses?.[k]||{},b=base.hypotheses[k];b.likelihood=validNum(a.likelihood,1,5,b.likelihood);b.impact=validNum(a.impact,1,5,b.impact);b.horizon=validNum(a.horizon,1,60,b.horizon);b.status=['offen','in-pruefung','gestuetzt','widerlegt'].includes(a.status)?a.status:b.status;b.note=trim(a.note,600)}
  if(Array.isArray(raw.signals))base.signals=raw.signals.slice(0,500).filter(x=>x&&typeof x==='object'&&H[x.hyp]).map((x,n)=>({id:trim(x.id||`imp-s-${n}`,70),title:trim(x.title,150),detail:trim(x.detail,900),source:trim(x.source,180),date:/^\d{4}-\d\d-\d\d$/.test(x.date||'')?x.date:'',url:usableUrl(x.url),hyp:x.hyp,stance:x.stance==='against'?'against':'for',strength:validNum(x.strength,1,5,3),kind:x.kind==='demo'?'demo':'user'}));
@@ -559,12 +895,13 @@ function sanitized(raw){
 }
 function usableUrl(url){try{let u=new URL(String(url||''));return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 let state;try{const data=localStorage.getItem(KEY)||localStorage.getItem('parallax-foresight-v1');state=data?sanitized(JSON.parse(data)):seed()}catch{state=seed()}
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{toast('Lokale Speicherung nicht möglich. Bitte Snapshot exportieren.')}};
-const fmtEUR=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
-const fmtPct=n=>new Intl.NumberFormat('de-DE',{maximumFractionDigits:1}).format(n)+' %';
-const shortEUR=n=>new Intl.NumberFormat('de-DE',{notation:'compact',maximumFractionDigits:2}).format(n)+' €';
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{toast(tr('Lokale Speicherung nicht möglich. Bitte Snapshot exportieren.','Local storage is not available. Please export a snapshot.'))}};
+const fmtEUR=n=>new Intl.NumberFormat(locale(),{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const fmtPct=n=>new Intl.NumberFormat(locale(),{maximumFractionDigits:1}).format(n)+tr(' %','%');
+const shortEUR=n=>new Intl.NumberFormat(locale(),{style:'currency',currency:'EUR',notation:'compact',maximumFractionDigits:2}).format(n);
 const signedEUR=n=>(n<0?'−':n>0?'+':'')+fmtEUR(Math.abs(n));
 const signedPct=n=>(n<0?'−':n>0?'+':'')+fmtPct(Math.abs(n));
+const inPoints=(s,de=' PP',en=' pp')=>s.replace(/ ?%$/,tr(de,en));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pid=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'id-'+Date.now()+'-'+Math.floor(Math.random()*100000);
 const today=()=>new Date().toISOString().slice(0,10);
@@ -599,100 +936,102 @@ function cohortSummary(){
 function priority(k){const a=state.hypotheses[k];const urgency=a.horizon<=6?5:a.horizon<=12?4:a.horizon<=24?3:2;return a.likelihood*a.impact*urgency}
 function ranked(){return Object.keys(H).sort((a,b)=>priority(b)-priority(a))}
 function signalSummary(k){const all=state.signals.filter(s=>s.hyp===k&&s.kind==='user');const pos=all.filter(s=>s.stance==='for').reduce((n,s)=>n+s.strength,0);const neg=all.filter(s=>s.stance==='against').reduce((n,s)=>n+s.strength,0);return {all:all.length,pos,neg,for:all.filter(s=>s.stance==='for').length,against:all.filter(s=>s.stance==='against').length}}
-const STATUS={'offen':'Offen','in-pruefung':'In Prüfung','gestuetzt':'Vorläufig gestützt','widerlegt':'Vorläufig widerlegt'};
+const STATUS={get 'offen'(){return tr('Offen','Open')},get 'in-pruefung'(){return tr('In Prüfung','Under review')},get 'gestuetzt'(){return tr('Vorläufig gestützt','Provisionally supported')},get 'widerlegt'(){return tr('Vorläufig widerlegt','Provisionally disproved')}};
 function renderCockpit(){
  const m=model();$('heroLoss').textContent=signedPct(m.pct);
  $('metricArr').textContent=signedEUR(m.addon-m.loss);$('metricAccount').textContent='−'+fmtPct(m.acctLoss);$('metricHyp').textContent=Object.keys(H).length;
- const real=state.signals.filter(s=>s.kind==='user');$('metricSources').textContent=real.length;$('metricSourcesText').textContent=`${real.length} manuell erfasst · nicht unabhängig geprüft`;
+ const real=state.signals.filter(s=>s.kind==='user');$('metricSources').textContent=real.length;$('metricSourcesText').textContent=tr(`${real.length} manuell erfasst · nicht unabhängig geprüft`,`${real.length} entered manually · not independently checked`);
  $('radarCards').innerHTML=ranked().map((k,n)=>`<button type="button" class="risk-card" data-hyp="${k}"><span class="risk-score">${priority(k)}</span><span><b>${esc(H[k].name)}</b><small>${esc(H[k].strap)}</small></span><span class="rank">#0${n+1} ↗</span></button>`).join('');
  for(const k of ['accounts','seats','price','addon','affected','reduction','outputGrowth','adoption','inducedReduction','seatMargin','autoMargin'])$(k).value=state.company[k];
  $('coupled').checked=state.company.coupled;
- $('affectedLabel').textContent=fmtPct(state.company.affected);$('reductionLabel').textContent=fmtPct(state.company.reduction);$('growthLabel').textContent=signedPct(state.company.outputGrowth);$('adoptionLabel').textContent=fmtPct(state.company.adoption);$('inducedLabel').textContent=fmtPct(state.company.inducedReduction).replace(' %',' PP');$('seatMarginLabel').textContent=fmtPct(state.company.seatMargin);$('autoMarginLabel').textContent=fmtPct(state.company.autoMargin);
+ $('affectedLabel').textContent=fmtPct(state.company.affected);$('reductionLabel').textContent=fmtPct(state.company.reduction);$('growthLabel').textContent=signedPct(state.company.outputGrowth);$('adoptionLabel').textContent=fmtPct(state.company.adoption);$('inducedLabel').textContent=inPoints(fmtPct(state.company.inducedReduction));$('seatMarginLabel').textContent=fmtPct(state.company.seatMargin);$('autoMarginLabel').textContent=fmtPct(state.company.autoMargin);
  $('baseArr').textContent=fmtEUR(m.base);$('futureSeatsArr').textContent=fmtEUR(m.seatAfter);$('newArr').textContent=fmtEUR(m.addon);$('totalArr').textContent=fmtEUR(m.after);$('netArr').textContent=signedEUR(m.addon-m.loss);$('coupledLoss').textContent=fmtEUR(m.extraLoss);
  $('grossBase').textContent=fmtEUR(m.grossBase);$('grossAfter').textContent=fmtEUR(m.grossAfter);$('grossDelta').textContent=signedEUR(m.grossDelta);$('blendedMargin').textContent=fmtPct(m.blendedMargin);
- $('valueGrowth').textContent=signedPct(state.company.outputGrowth);$('arrGrowth').textContent=signedPct(m.pct);$('valueGap').textContent=signedPct(m.valueGap).replace(' %',' PP');
- $('breakEven').textContent=m.breakEven===null?'n/a · keine Adoption':fmtEUR(m.breakEven);
- $('profitBreakEven').textContent=m.profitBreakEven===null?'n/a · keine Adoption / Marge':fmtEUR(m.profitBreakEven);
+ $('valueGrowth').textContent=signedPct(state.company.outputGrowth);$('arrGrowth').textContent=signedPct(m.pct);$('valueGap').textContent=inPoints(signedPct(m.valueGap));
+ $('breakEven').textContent=m.breakEven===null?tr('n/a · keine Adoption','n/a · no adoption'):fmtEUR(m.breakEven);
+ $('profitBreakEven').textContent=m.profitBreakEven===null?tr('n/a · keine Adoption / Marge','n/a · no adoption / margin'):fmtEUR(m.profitBreakEven);
  const ratio=m.base?m.after/m.base*100:100;$('barFuture').style.width=Math.max(0,Math.min(100,ratio))+'%';$('barLabel').textContent=fmtPct(ratio);
- $('scenarioConclusion').innerHTML=`<strong>Wertabschöpfungslücke: ${esc(signedPct(m.valueGap).replace(' %',' Prozentpunkte'))}.</strong> Kundenleistung ${esc(signedPct(state.company.outputGrowth))}, Vendor-ARR ${esc(signedPct(m.pct))}, Bruttogewinn ${esc(signedPct(m.grossPct))}. ${m.addon>=m.loss&&m.grossDelta<0?'Warnung: ARR ist rechnerisch kompensiert, Bruttogewinn noch nicht.':''} Diese Werte sind Szenarioannahmen, keine Prognose.`;
+ $('scenarioConclusion').innerHTML=`<strong>${tr(`Wertabschöpfungslücke:`,`Value Capture Gap:`)} ${esc(inPoints(signedPct(m.valueGap),' Prozentpunkte',' percentage points'))}.</strong> ${tr(`Kundenleistung ${esc(signedPct(state.company.outputGrowth))}, Vendor-ARR ${esc(signedPct(m.pct))}, Bruttogewinn ${esc(signedPct(m.grossPct))}.`,`Customer output ${esc(signedPct(state.company.outputGrowth))}, vendor ARR ${esc(signedPct(m.pct))}, gross profit ${esc(signedPct(m.grossPct))}.`)} ${m.addon>=m.loss&&m.grossDelta<0?tr('Warnung: ARR ist rechnerisch kompensiert, Bruttogewinn noch nicht.','Warning: ARR is offset on paper, gross profit is not yet.'):''} ${tr(`Diese Werte sind Szenarioannahmen, keine Prognose.`,`These values are scenario assumptions, not a forecast.`)}`;
  renderCohorts();renderRules()
 }
 function renderCohorts(){
  const q=cohortSummary();
  $('cohortRows').innerHTML=state.cohorts.map(r=>{
   const share=q.accounts?100*r.accounts/q.accounts:0,wedge=r.workTrend-r.seatTrend;
-  return `<div class="cohort-row" data-cohort-row="${esc(r.id)}"><div class="field"><label>Kohorte</label><input aria-label="Kohortenname" maxlength="70" data-cohort-input="name" data-cohort-id="${esc(r.id)}" value="${esc(r.name)}"></div>
-   <div class="field"><label>Konten</label><input aria-label="Anzahl Konten" type="number" min="0" max="1000000" step="1" data-cohort-input="accounts" data-cohort-id="${esc(r.id)}" value="${r.accounts}"></div>
-   <div class="field"><label>Seats / Konto (Basis)</label><input aria-label="Seats je Konto" type="number" min="1" max="100000" data-cohort-input="seats" data-cohort-id="${esc(r.id)}" value="${r.seats}"></div>
-   <div class="field"><label>Projekte / Konto (Basis)</label><input aria-label="Projektvolumen Einheiten je Konto" type="number" min="0.01" max="10000000" data-cohort-input="workBase" data-cohort-id="${esc(r.id)}" value="${r.workBase}"></div>
-   <div class="field"><label>Seats Δ %</label><input aria-label="Seat Trend" type="number" min="-100" max="500" step="0.5" data-cohort-input="seatTrend" data-cohort-id="${esc(r.id)}" value="${r.seatTrend}"></div>
-   <div class="field"><label>Projekte Δ %</label><input aria-label="Projektvolumen Trend" type="number" min="-100" max="500" step="0.5" data-cohort-input="workTrend" data-cohort-id="${esc(r.id)}" value="${r.workTrend}"></div>
-   <div class="field"><label>KI-Workflows %</label><input aria-label="Anteil KI Workflows" type="number" min="0" max="100" step="1" data-cohort-input="agentShare" data-cohort-id="${esc(r.id)}" value="${r.agentShare}"></div>
-   <button class="delete" type="button" data-cohort-delete="${esc(r.id)}" aria-label="${esc(r.name)} entfernen" ${state.cohorts.length===1?'disabled':''}>×</button>
-   <div class="cohort-wedge">${esc(r.name)} · ${fmtPct(share)} der Konten · Output vs. Seats <b>${signedPct(wedge).replace(' %',' PP')}</b>${r.seatTrend<0&&r.workTrend>0?' · DIVERGENT':''}</div></div>`
+  return `<div class="cohort-row" data-cohort-row="${esc(r.id)}"><div class="field"><label>${tr(`Kohorte`,`Cohort`)}</label><input aria-label="${tr(`Kohortenname`,`Cohort name`)}" maxlength="70" data-cohort-input="name" data-cohort-id="${esc(r.id)}" value="${esc(demoText(r.name))}"></div>
+   <div class="field"><label>${tr(`Konten`,`Accounts`)}</label><input aria-label="${tr(`Anzahl Konten`,`Number of accounts`)}" type="number" min="0" max="1000000" step="1" data-cohort-input="accounts" data-cohort-id="${esc(r.id)}" value="${r.accounts}"></div>
+   <div class="field"><label>${tr(`Seats / Konto (Basis)`,`Seats / account (baseline)`)}</label><input aria-label="${tr(`Seats je Konto`,`Seats per account`)}" type="number" min="1" max="100000" data-cohort-input="seats" data-cohort-id="${esc(r.id)}" value="${r.seats}"></div>
+   <div class="field"><label>${tr(`Projekte / Konto (Basis)`,`Projects / account (baseline)`)}</label><input aria-label="${tr(`Projektvolumen Einheiten je Konto`,`Project volume units per account`)}" type="number" min="0.01" max="10000000" data-cohort-input="workBase" data-cohort-id="${esc(r.id)}" value="${r.workBase}"></div>
+   <div class="field"><label>Seats Δ %</label><input aria-label="${tr(`Seat Trend`,`Seat trend`)}" type="number" min="-100" max="500" step="0.5" data-cohort-input="seatTrend" data-cohort-id="${esc(r.id)}" value="${r.seatTrend}"></div>
+   <div class="field"><label>${tr(`Projekte Δ %`,`Projects Δ %`)}</label><input aria-label="${tr(`Projektvolumen Trend`,`Project volume trend`)}" type="number" min="-100" max="500" step="0.5" data-cohort-input="workTrend" data-cohort-id="${esc(r.id)}" value="${r.workTrend}"></div>
+   <div class="field"><label>${tr(`KI-Workflows %`,`AI workflows %`)}</label><input aria-label="${tr(`Anteil KI Workflows`,`Share of AI workflows`)}" type="number" min="0" max="100" step="1" data-cohort-input="agentShare" data-cohort-id="${esc(r.id)}" value="${r.agentShare}"></div>
+   <button class="delete" type="button" data-cohort-delete="${esc(r.id)}" aria-label="${tr(`${esc(demoText(r.name))} entfernen`,`Remove ${esc(demoText(r.name))}`)}" ${state.cohorts.length===1?'disabled':''}>×</button>
+   <div class="cohort-wedge">${esc(demoText(r.name))} · ${fmtPct(share)} ${tr(`der Konten`,`of accounts`)} · Output vs. Seats <b>${inPoints(signedPct(wedge))}</b>${r.seatTrend<0&&r.workTrend>0?' · DIVERGENT':''}</div></div>`
  }).join('');
- $('cohortMetrics').innerHTML=`<div class="cohort-kpi"><span>Seat-Trend Portfolio</span><strong>${signedPct(q.seatTrend)}</strong><small>Gewichtet nach Basis-Seats</small></div><div class="cohort-kpi"><span>Projektvolumen</span><strong>${signedPct(q.workTrend)}</strong><small>Gewichtet nach Basis-Volumen</small></div><div class="cohort-kpi alert"><span>Konten in divergenten Kohorten</span><strong>${fmtPct(q.divergenceShare)}</strong><small>${Math.round(q.divergingAccounts)} von ${Math.round(q.accounts)} Konten</small></div><div class="cohort-kpi"><span>Streuung Seat-Trends</span><strong>${fmtPct(q.seatDispersion).replace(' %',' PP')}</strong><small>Spannweite zwischen Kohorten</small></div>`
+ $('cohortMetrics').innerHTML=`<div class="cohort-kpi"><span>${tr(`Seat-Trend Portfolio`,`Portfolio seat trend`)}</span><strong>${signedPct(q.seatTrend)}</strong><small>${tr(`Gewichtet nach Basis-Seats`,`Weighted by baseline seats`)}</small></div><div class="cohort-kpi"><span>${tr(`Projektvolumen`,`Project volume`)}</span><strong>${signedPct(q.workTrend)}</strong><small>${tr(`Gewichtet nach Basis-Volumen`,`Weighted by baseline volume`)}</small></div><div class="cohort-kpi alert"><span>${tr(`Konten in divergenten Kohorten`,`Accounts in divergent cohorts`)}</span><strong>${fmtPct(q.divergenceShare)}</strong><small>${tr(`${Math.round(q.divergingAccounts)} von ${Math.round(q.accounts)} Konten`,`${Math.round(q.divergingAccounts)} of ${Math.round(q.accounts)} accounts`)}</small></div><div class="cohort-kpi"><span>${tr(`Streuung Seat-Trends`,`Seat trend spread`)}</span><strong>${inPoints(fmtPct(q.seatDispersion))}</strong><small>${tr(`Spannweite zwischen Kohorten`,`Range between cohorts`)}</small></div>`
 }
 function renderRules(){
  const q=cohortSummary(),portfolioDivergence=q.seatTrend<0&&q.workTrend>0,agent=q.agentShare>=30;
  const cohortWarning=q.watch.length>0,verifiedShare=q.severe.length>0;
- const strongest=q.worst?`${q.worst.name}: Seats ${signedPct(q.worst.seatTrend)}, Volumen ${signedPct(q.worst.workTrend)} (${fmtPct(q.worst.accounts/q.accounts*100)} der Konten)`:'Keine Kohorte mit Seat-Rückgang ≤ −15 % bei wachsendem Volumen.';
+ const strongest=q.worst?tr(`${q.worst.name}: Seats ${signedPct(q.worst.seatTrend)}, Volumen ${signedPct(q.worst.workTrend)} (${fmtPct(q.worst.accounts/q.accounts*100)} der Konten)`,`${demoText(q.worst.name)}: seats ${signedPct(q.worst.seatTrend)}, volume ${signedPct(q.worst.workTrend)} (${fmtPct(q.worst.accounts/q.accounts*100)} of accounts)`):tr('Keine Kohorte mit Seat-Rückgang ≤ −15 % bei wachsendem Volumen.','No cohort with a seat decline of −15% or worse while volume grows');
  const rules=[
-  {hit:portfolioDivergence,title:'Portfolio-Divergenz',desc:`Gewichtete Seats ${signedPct(q.seatTrend)}, Projektvolumen ${signedPct(q.workTrend)}. Regel: Seats < 0 und Volumen > 0.`},
-  {hit:cohortWarning,title:'Cohort Tail Risk',desc:`${strongest}. ${verifiedShare?'Mindestens eine auffällige Kohorte umfasst ≥ 3 % der Konten.':'Auch kleine Kohorten bleiben sichtbar. 3 % ist eine illustrative Materialitätsschwelle, keine statistische Signifikanz.'}`},
-  {hit:agent,title:'Agentische Interface-Verschiebung',desc:`Gewichteter KI-Workflow-Anteil ${fmtPct(q.agentShare)}. Demo-Schwelle: ≥ 30 %.`}
+  {hit:portfolioDivergence,title:tr('Portfolio-Divergenz','Portfolio divergence'),desc:tr(`Gewichtete Seats ${signedPct(q.seatTrend)}, Projektvolumen ${signedPct(q.workTrend)}. Regel: Seats < 0 und Volumen > 0.`,`Weighted seats ${signedPct(q.seatTrend)}, project volume ${signedPct(q.workTrend)}. Rule: seats < 0 and volume > 0.`)},
+  {hit:cohortWarning,title:'Cohort Tail Risk',desc:`${strongest}. ${verifiedShare?tr('Mindestens eine auffällige Kohorte umfasst ≥ 3 % der Konten.','At least one conspicuous cohort covers ≥ 3% of accounts.'):tr('Auch kleine Kohorten bleiben sichtbar. 3 % ist eine illustrative Materialitätsschwelle, keine statistische Signifikanz.','Small cohorts stay visible too. 3% is an illustrative materiality threshold, not statistical significance.')}`},
+  {hit:agent,title:tr('Agentische Interface-Verschiebung','Agentic interface shift'),desc:tr(`Gewichteter KI-Workflow-Anteil ${fmtPct(q.agentShare)}. Demo-Schwelle: ≥ 30 %.`,`Weighted AI workflow share ${fmtPct(q.agentShare)}. Demo threshold: ≥ 30%.`)}
  ];
- $('indicatorRules').innerHTML=rules.map(r=>`<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div style="display:flex;align-items:center;gap:9px"><span class="chip ${r.hit?'counter':'support'}">${r.hit?'TRIGGER':'KEIN TRIGGER'}</span><strong style="font-size:13px">${esc(r.title)}</strong></div><p style="margin:9px 0 0;color:var(--muted);font-size:12px">${esc(r.desc)}</p></div>`).join('')+`<p class="smallprint">${q.seatTrend>=0&&cohortWarning?'<strong>Blindspot erkannt:</strong> Der Portfolio-Trend ist nicht negativ, mindestens eine auffällige Kohorte bricht dennoch ein. ':''}Daten manuell bzw. synthetisch. Kohorten müssen vergleichbar sein; Selektion, Branchenmix und Überlebendenbias können die Muster verzerren. Eine Frühwarnregel ist keine Ursachenanalyse.</p>`
+ $('indicatorRules').innerHTML=rules.map(r=>`<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div style="display:flex;align-items:center;gap:9px"><span class="chip ${r.hit?'counter':'support'}">${r.hit?'TRIGGER':tr('KEIN TRIGGER','NO TRIGGER')}</span><strong style="font-size:13px">${esc(r.title)}</strong></div><p style="margin:9px 0 0;color:var(--muted);font-size:12px">${esc(r.desc)}</p></div>`).join('')+`<p class="smallprint">${q.seatTrend>=0&&cohortWarning?tr('<strong>Blindspot erkannt:</strong> Der Portfolio-Trend ist nicht negativ, mindestens eine auffällige Kohorte bricht dennoch ein. ','<strong>Blind spot detected:</strong> the portfolio trend is not negative, yet at least one conspicuous cohort is collapsing. '):''}${tr(`Daten manuell bzw. synthetisch. Kohorten müssen vergleichbar sein; Selektion, Branchenmix und Überlebendenbias können die Muster verzerren. Eine Frühwarnregel ist keine Ursachenanalyse.`,`Data is manual or synthetic. Cohorts must be comparable; selection, industry mix and survivorship bias can distort the patterns. An early-warning rule is not a root-cause analysis.`)}</p>`
 }
-function renderSignals(){const user=state.signals.filter(s=>s.kind==='user');$('realSignalCount').textContent=user.length;$('demoSignalCount').textContent=state.signals.filter(s=>s.kind==='demo').length;$('sourceTotal').textContent=user.length+' MANUELL';const opts=Object.keys(H).map(k=>`<option value="${k}">${H[k].code} · ${esc(H[k].name)}</option>`).join('');if(!$('signalHyp').options.length)$('signalHyp').innerHTML=opts;
+function renderSignals(){const user=state.signals.filter(s=>s.kind==='user');$('realSignalCount').textContent=user.length;$('demoSignalCount').textContent=state.signals.filter(s=>s.kind==='demo').length;$('sourceTotal').textContent=user.length+tr(' MANUELL',' MANUAL');const opts=Object.keys(H).map(k=>`<option value="${k}">${H[k].code} · ${esc(H[k].name)}</option>`).join('');if(!$('signalHyp').options.length)$('signalHyp').innerHTML=opts;
  const rows=state.signals.filter(s=>signalFilter==='all'||(signalFilter==='real'&&s.kind==='user')||(signalFilter==='demo'&&s.kind==='demo')||(signalFilter==='against'&&s.stance==='against'));
- $('signalList').innerHTML=rows.length?rows.map(s=>`<div class="signal-row"><div><div class="signal-meta"><span class="chip ${s.kind==='demo'?'demo':'status'}">${s.kind==='demo'?'SYNTHETISCH':'NUTZERANGABE'}</span><span class="chip ${s.stance==='for'?'support':'counter'}">${s.stance==='for'?'STÜTZT':'WIDERSPRICHT'}</span><span class="chip">${H[s.hyp].code}</span><span class="mini">${esc(s.date||'ohne Datum')} · GÜTE ${s.strength}/5</span></div><h3>${esc(s.title)}</h3><p>${esc(s.detail)}</p><p style="margin-top:7px">Quelle: ${s.url?`<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(s.source)}</a>`:esc(s.source)}</p></div><button type="button" class="delete" data-delete-signal="${esc(s.id)}" aria-label="Signal löschen">Löschen</button></div>`).join(''):'<div class="empty">Für diesen Filter sind noch keine Signale vorhanden.</div>';document.querySelectorAll('#signalFilters button').forEach(b=>b.classList.toggle('active',b.dataset.filter===signalFilter))}
-function renderHypotheses(){const order=ranked();$('hypoList').innerHTML=order.map(k=>{const h=H[k],s=state.hypotheses[k];return `<button type="button" class="hypo-select ${k===selectedHyp?'active':''}" data-select-hyp="${k}"><span class="n">${h.code} / ${esc(STATUS[s.status])}</span><strong>${esc(h.name)}</strong><small>${esc(h.strap)}</small><span class="score">PRIORITÄT ${priority(k)}/125</span></button>`}).join('');
+ $('signalList').innerHTML=rows.length?rows.map(s=>`<div class="signal-row"><div><div class="signal-meta"><span class="chip ${s.kind==='demo'?'demo':'status'}">${s.kind==='demo'?tr('SYNTHETISCH','SYNTHETIC'):tr('NUTZERANGABE','USER STATEMENT')}</span><span class="chip ${s.stance==='for'?'support':'counter'}">${s.stance==='for'?tr('STÜTZT','SUPPORTS'):tr('WIDERSPRICHT','CONTRADICTS')}</span><span class="chip">${H[s.hyp].code}</span><span class="mini">${esc(s.date||tr('ohne Datum','no date'))} · ${tr(`GÜTE`,`QUALITY`)} ${s.strength}/5</span></div><h3>${esc(demoText(s.title))}</h3><p>${esc(demoText(s.detail))}</p><p style="margin-top:7px">${tr(`Quelle`,`Source`)}: ${s.url?`<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(s.source)}</a>`:esc(demoText(s.source))}</p></div><button type="button" class="delete" data-delete-signal="${esc(s.id)}" aria-label="${tr(`Signal löschen`,`Delete signal`)}">${tr(`Löschen`,`Delete`)}</button></div>`).join(''):tr('<div class="empty">Für diesen Filter sind noch keine Signale vorhanden.</div>','<div class="empty">No signals for this filter yet.</div>');document.querySelectorAll('#signalFilters button').forEach(b=>b.classList.toggle('active',b.dataset.filter===signalFilter))}
+function renderHypotheses(){const order=ranked();$('hypoList').innerHTML=order.map(k=>{const h=H[k],s=state.hypotheses[k];return `<button type="button" class="hypo-select ${k===selectedHyp?'active':''}" data-select-hyp="${k}"><span class="n">${h.code} / ${esc(STATUS[s.status])}</span><strong>${esc(h.name)}</strong><small>${esc(h.strap)}</small><span class="score">${tr(`PRIORITÄT ${priority(k)}/125`,`PRIORITY ${priority(k)}/125`)}</span></button>`}).join('');
  const k=selectedHyp,h=H[k],s=state.hypotheses[k],sum=signalSummary(k);const pts=h.path.map((x,i)=>`<div class="chain-node"><div class="index">${String(i+1).padStart(2,'0')}</div><div><strong>${esc(x)}</strong></div></div>`).join('');
- $('hypoDetail').innerHTML=`<div class="panel-top"><span class="mono">${h.code} / RISK INVESTIGATION</span><span class="chip status">${esc(STATUS[s.status])}</span></div><h2 class="detail-title">${esc(h.name)}</h2><div class="statement">${esc(h.statement)}</div><div class="two-brief"><div class="briefbox"><h4>FRÜHINDIKATOREN</h4><p>${esc(h.indicators)}</p></div><div class="briefbox counter"><h4>WAS WÜRDE DIE THESE WIDERLEGEN?</h4><p>${esc(h.counter)}</p></div></div><h3 style="margin:24px 0 12px">Mechanismus</h3><div class="chain">${pts}</div><h3 style="margin:26px 0 6px">Bewertung durch Menschen</h3><p class="quiet" style="margin:0">Priorität = Plausibilität (1–5) × Auswirkung (1–5) × Dringlichkeit (2–5 nach Zeithorizont). Nicht statistisch kalibriert.</p><div class="factor"><div class="field"><label for="hLikelihood">Plausibilität (1–5)</label><select id="hLikelihood">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===s.likelihood?'selected':''}>${n} / 5</option>`).join('')}</select><small>Subjektive Einschätzung</small></div><div class="field"><label for="hImpact">Auswirkung (1–5)</label><select id="hImpact">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===s.impact?'selected':''}>${n} / 5</option>`).join('')}</select><small>Relatives Schadenspotenzial</small></div><div class="field"><label for="hHorizon">Zeithorizont (Monate)</label><input type="number" id="hHorizon" min="1" max="60" value="${s.horizon}"><small>Dringlichkeit wird daraus abgeleitet</small></div></div><div class="form-grid two"><div class="field"><label for="hStatus">Review-Status</label><select id="hStatus">${Object.entries(STATUS).map(([v,l])=>`<option value="${v}" ${v===s.status?'selected':''}>${l}</option>`).join('')}</select></div><div class="field"><label for="hNote">Entscheidungsnotiz</label><textarea id="hNote" maxlength="600" placeholder="Warum wurde die Einschätzung verändert?">${esc(s.note)}</textarea></div></div><h3 style="margin:27px 0 6px">Signal- und Gegenbeleglage</h3><div class="evidence-bar"><i class="pos" style="width:${sum.pos+sum.neg?(sum.pos/(sum.pos+sum.neg)*100):0}%"></i><i class="neg" style="width:${sum.pos+sum.neg?(sum.neg/(sum.pos+sum.neg)*100):0}%"></i></div><p class="smallprint">${sum.all} manuell erfasste Signale · stützend ${sum.for} (${sum.pos} Qualitäts-Punkte) · widersprechend ${sum.against} (${sum.neg} Punkte). Kein Bayes-Modell und keine Eintrittswahrscheinlichkeit. Synthetische Signale sind ausgeschlossen.</p><div class="notice"><strong>Nächster sinnvoller Test:</strong> ${esc(h.test)}</div><div class="form-actions"><button class="btn primary" id="saveHyp" type="button">Bewertung speichern</button><button class="btn" data-jump="signals" type="button">Beleg hinzufügen →</button><button class="btn" data-jump="experiments" type="button">Experimente ansehen →</button></div>`}
-function renderExperiments(){if(!$('expHyp').options.length)$('expHyp').innerHTML=Object.keys(H).map(k=>`<option value="${k}">${H[k].code} · ${esc(H[k].name)}</option>`).join('');const counts={offen:0,aktiv:0,fertig:0};state.experiments.forEach(e=>counts[e.status]++);$('experimentSummary').innerHTML=`<div class="metrics" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0"><div class="metric"><div class="metric-label">OFFEN</div><div class="num">${counts.offen}</div></div><div class="metric"><div class="metric-label">AKTIV</div><div class="num">${counts.aktiv}</div></div><div class="metric"><div class="metric-label">ERLEDIGT</div><div class="num">${counts.fertig}</div></div></div>`;
- $('experimentList').innerHTML=state.experiments.length?state.experiments.map((e,i)=>`<article class="experiment"><span class="exp-number">${String(i+1).padStart(2,'0')}</span><div><h3>${esc(e.name)}</h3><p><strong>Falsifizierbare Prüffrage:</strong> ${esc(e.criterion)}</p><div class="meta">${H[e.hyp].code} · ${esc(e.owner)}</div><div class="field" style="margin-top:14px"><label for="res-${i}">Befund / Lernprotokoll (wird beim Speichern übernommen)</label><textarea id="res-${i}" data-result="${esc(e.id)}" maxlength="1000" placeholder="Datengrundlage, Resultat, Folgeentscheidung ...">${esc(e.result)}</textarea></div></div><div class="exp-side"><span class="tiny-label">STATUS</span><select class="status-select" data-exp-status="${esc(e.id)}"><option value="offen" ${e.status==='offen'?'selected':''}>Offen</option><option value="aktiv" ${e.status==='aktiv'?'selected':''}>In Arbeit</option><option value="fertig" ${e.status==='fertig'?'selected':''}>Abgeschlossen</option></select><button class="btn sm primary" type="button" data-exp-save="${esc(e.id)}">Befund speichern</button><button class="btn sm warn" type="button" data-exp-delete="${esc(e.id)}">Entfernen</button></div></article>`).join(''):'<div class="empty">Noch keine Experimente angelegt.</div>'}
-function makeMemo(){const c=state.company,m=model(),ss=state.signals.filter(s=>s.kind==='user'),ex=state.experiments,rank=ranked();const date=new Date().toLocaleDateString('de-DE');const first=rank.slice(0,3);const signed=signedPct(m.pct);return {date,c,m,ss,ex,rank,first,signed}}
+ $('hypoDetail').innerHTML=`<div class="panel-top"><span class="mono">${h.code} / RISK INVESTIGATION</span><span class="chip status">${esc(STATUS[s.status])}</span></div><h2 class="detail-title">${esc(h.name)}</h2><div class="statement">${esc(h.statement)}</div><div class="two-brief"><div class="briefbox"><h4>${tr(`FRÜHINDIKATOREN`,`EARLY INDICATORS`)}</h4><p>${esc(h.indicators)}</p></div><div class="briefbox counter"><h4>${tr(`WAS WÜRDE DIE THESE WIDERLEGEN?`,`WHAT WOULD DISPROVE THE THESIS?`)}</h4><p>${esc(h.counter)}</p></div></div><h3 style="margin:24px 0 12px">${tr(`Mechanismus`,`Mechanism`)}</h3><div class="chain">${pts}</div><h3 style="margin:26px 0 6px">${tr(`Bewertung durch Menschen`,`Human assessment`)}</h3><p class="quiet" style="margin:0">${tr(`Priorität = Plausibilität (1–5) × Auswirkung (1–5) × Dringlichkeit (2–5 nach Zeithorizont). Nicht statistisch kalibriert.`,`Priority = plausibility (1–5) × impact (1–5) × urgency (2–5 by time horizon). Not statistically calibrated.`)}</p><div class="factor"><div class="field"><label for="hLikelihood">${tr(`Plausibilität (1–5)`,`Plausibility (1–5)`)}</label><select id="hLikelihood">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===s.likelihood?'selected':''}>${n} / 5</option>`).join('')}</select><small>${tr(`Subjektive Einschätzung`,`Subjective assessment`)}</small></div><div class="field"><label for="hImpact">${tr(`Auswirkung (1–5)`,`Impact (1–5)`)}</label><select id="hImpact">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===s.impact?'selected':''}>${n} / 5</option>`).join('')}</select><small>${tr(`Relatives Schadenspotenzial`,`Relative damage potential`)}</small></div><div class="field"><label for="hHorizon">${tr(`Zeithorizont (Monate)`,`Time horizon (months)`)}</label><input type="number" id="hHorizon" min="1" max="60" value="${s.horizon}"><small>${tr(`Dringlichkeit wird daraus abgeleitet`,`Urgency is derived from this`)}</small></div></div><div class="form-grid two"><div class="field"><label for="hStatus">${tr(`Review-Status`,`Review status`)}</label><select id="hStatus">${Object.entries(STATUS).map(([v,l])=>`<option value="${v}" ${v===s.status?'selected':''}>${l}</option>`).join('')}</select></div><div class="field"><label for="hNote">${tr(`Entscheidungsnotiz`,`Decision note`)}</label><textarea id="hNote" maxlength="600" placeholder="${tr(`Warum wurde die Einschätzung verändert?`,`Why was the assessment changed?`)}">${esc(s.note)}</textarea></div></div><h3 style="margin:27px 0 6px">${tr(`Signal- und Gegenbeleglage`,`Signals and counter-evidence`)}</h3><div class="evidence-bar"><i class="pos" style="width:${sum.pos+sum.neg?(sum.pos/(sum.pos+sum.neg)*100):0}%"></i><i class="neg" style="width:${sum.pos+sum.neg?(sum.neg/(sum.pos+sum.neg)*100):0}%"></i></div><p class="smallprint">${tr(`${sum.all} manuell erfasste Signale · stützend ${sum.for} (${sum.pos} Qualitäts-Punkte) · widersprechend ${sum.against} (${sum.neg} Punkte). Kein Bayes-Modell und keine Eintrittswahrscheinlichkeit. Synthetische Signale sind ausgeschlossen.`,`${sum.all} manually entered signals · supporting ${sum.for} (${sum.pos} quality points) · contradicting ${sum.against} (${sum.neg} points). Not a Bayesian model and not a probability of occurrence. Synthetic signals are excluded.`)}</p><div class="notice"><strong>${tr(`Nächster sinnvoller Test:`,`Next useful test:`)}</strong> ${esc(h.test)}</div><div class="form-actions"><button class="btn primary" id="saveHyp" type="button">${tr(`Bewertung speichern`,`Save assessment`)}</button><button class="btn" data-jump="signals" type="button">${tr(`Beleg hinzufügen →`,`Add evidence →`)}</button><button class="btn" data-jump="experiments" type="button">${tr(`Experimente ansehen →`,`See experiments →`)}</button></div>`}
+function renderExperiments(){if(!$('expHyp').options.length)$('expHyp').innerHTML=Object.keys(H).map(k=>`<option value="${k}">${H[k].code} · ${esc(H[k].name)}</option>`).join('');const counts={offen:0,aktiv:0,fertig:0};state.experiments.forEach(e=>counts[e.status]++);$('experimentSummary').innerHTML=`<div class="metrics" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0"><div class="metric"><div class="metric-label">${tr(`OFFEN`,`OPEN`)}</div><div class="num">${counts.offen}</div></div><div class="metric"><div class="metric-label">${tr(`AKTIV`,`ACTIVE`)}</div><div class="num">${counts.aktiv}</div></div><div class="metric"><div class="metric-label">${tr(`ERLEDIGT`,`DONE`)}</div><div class="num">${counts.fertig}</div></div></div>`;
+ $('experimentList').innerHTML=state.experiments.length?state.experiments.map((e,i)=>`<article class="experiment"><span class="exp-number">${String(i+1).padStart(2,'0')}</span><div><h3>${esc(demoText(e.name))}</h3><p><strong>${tr(`Falsifizierbare Prüffrage:`,`Falsifiable test question:`)}</strong> ${esc(demoText(e.criterion))}</p><div class="meta">${H[e.hyp].code} · ${esc(e.owner)}</div><div class="field" style="margin-top:14px"><label for="res-${i}">${tr(`Befund / Lernprotokoll (wird beim Speichern übernommen)`,`Finding / learning log (applied when you save)`)}</label><textarea id="res-${i}" data-result="${esc(e.id)}" maxlength="1000" placeholder="${tr(`Datengrundlage, Resultat, Folgeentscheidung ...`,`Data basis, result, follow-up decision ...`)}">${esc(e.result)}</textarea></div></div><div class="exp-side"><span class="tiny-label">STATUS</span><select class="status-select" data-exp-status="${esc(e.id)}"><option value="offen" ${e.status==='offen'?'selected':''}>${tr(`Offen`,`Open`)}</option><option value="aktiv" ${e.status==='aktiv'?'selected':''}>${tr(`In Arbeit`,`In progress`)}</option><option value="fertig" ${e.status==='fertig'?'selected':''}>${tr(`Abgeschlossen`,`Completed`)}</option></select><button class="btn sm primary" type="button" data-exp-save="${esc(e.id)}">${tr(`Befund speichern`,`Save finding`)}</button><button class="btn sm warn" type="button" data-exp-delete="${esc(e.id)}">${tr(`Entfernen`,`Remove`)}</button></div></article>`).join(''):tr('<div class="empty">Noch keine Experimente angelegt.</div>','<div class="empty">No experiments created yet.</div>')}
+function makeMemo(){const c=state.company,m=model(),ss=state.signals.filter(s=>s.kind==='user'),ex=state.experiments,rank=ranked();const date=new Date().toLocaleDateString(locale(),tr(undefined,{day:'numeric',month:'long',year:'numeric'}));const first=rank.slice(0,3);const signed=signedPct(m.pct);return {date,c,m,ss,ex,rank,first,signed}}
 function memoMarkdown(){
  const x=makeMemo(),m=x.m,c=x.c,q=cohortSummary();const exp=x.ex.filter(e=>e.status!=='fertig').slice(0,4);
- const s=[`# PARALLAX | Strategic Decision Brief`,`Stand: ${x.date} | Illustratives B2B-SaaS-Portfolio`,``,`## Strategische Frage`,`Was passiert, wenn Kunden mehr Leistung mit weniger bezahlten Seats erreichen und Automationsumsatz geringere Margen trägt?`,``,`## Ausgangslage (Annahmen, keine Unternehmensdaten)`,`Konten: ${c.accounts}; Seats/Konto: ${c.seats}; Seat-Preis: ${fmtEUR(c.price)}/Monat; betroffene Konten: ${fmtPct(c.affected)}; Basis-Seat-Rückgang: ${fmtPct(c.reduction)}; Kundenleistung: ${signedPct(c.outputGrowth)}; Automationsadoption bei Betroffenen: ${fmtPct(c.adoption)}; gekoppelt: ${c.coupled?'ja':'nein'}; zusätzlicher Seat-Abbau: ${fmtPct(c.inducedReduction)}; Add-on je adoptierendem Konto: ${fmtEUR(c.addon)}/Monat; Bruttomargen: Seats ${fmtPct(c.seatMargin)}, Automation ${fmtPct(c.autoMargin)}.`,``,`## Umsatz und Contribution Economics`,`Basis-ARR: ${fmtEUR(m.base)}; Seat-ARR-Verlust: ${fmtEUR(m.loss)} (davon durch Adoption ${fmtEUR(m.extraLoss)}); Automation-ARR: ${fmtEUR(m.addon)}; Netto-ARR: ${fmtEUR(m.after)} (${signedPct(m.pct)}).`,`Bruttogewinn vorher: ${fmtEUR(m.grossBase)}; danach: ${fmtEUR(m.grossAfter)}; Differenz: ${signedEUR(m.grossDelta)} (${signedPct(m.grossPct)}); gemischte neue Bruttomarge: ${fmtPct(m.blendedMargin)}.`,`ARR-Break-even je adoptierendem Konto/Monat: ${m.breakEven===null?'nicht definiert':fmtEUR(m.breakEven)}; Bruttogewinn-Break-even: ${m.profitBreakEven===null?'nicht definiert':fmtEUR(m.profitBreakEven)}.`,``,`## Value Capture Gap`,`Kundenleistung ${signedPct(c.outputGrowth)} minus Anbieter-ARR ${signedPct(m.pct)} = ${signedPct(m.valueGap).replace(' %',' Prozentpunkte')} Abstand. Rechnerische Divergenz, keine Messung eines Kausalzusammenhangs.`,``,`## Kohortenfrühwarnung (separater Datensatz)`,`Kohorten: ${state.cohorts.length}; Konten: ${q.accounts}. Gewichteter Seat-Trend: ${signedPct(q.seatTrend)}; Output-Trend: ${signedPct(q.workTrend)}; KI-Workflow-Anteil: ${fmtPct(q.agentShare)}; Konten in divergenten Kohorten: ${fmtPct(q.divergenceShare)}; Seat-Streuung: ${fmtPct(q.seatDispersion).replace(' %',' PP')}.`,...state.cohorts.map(r=>`- ${r.name}: ${r.accounts} Konten, Basis ${r.seats} Seats und ${r.workBase} Volumeneinheiten je Konto, Seats ${signedPct(r.seatTrend)}, Output ${signedPct(r.workTrend)}, KI-Anteil ${fmtPct(r.agentShare)}.`),``,`## Priorisierte Hypothesen`,...x.first.map(k=>`- ${H[k].code} ${H[k].name}, Priorität ${priority(k)}/125, Status ${STATUS[state.hypotheses[k].status]}. Gegenbeweis: ${H[k].counter}`),``,`## Beleglage`,`Manuell erfasste Quellenhinweise: ${x.ss.length}, nicht unabhängig verifiziert. Synthetische Beispiele: ${state.signals.filter(s=>s.kind==='demo').length}, ausgeschlossen.`,...x.ss.slice(0,12).map(v=>`- [${v.stance==='for'?'stützt':'widerspricht'} ${H[v.hyp].code}] ${v.title}; Quelle: ${v.source}; ${v.url||'kein Link'}; Datum: ${v.date||'n/a'}; selbst bewertete Güte: ${v.strength}/5.`),``,`## Nächste Experimente`,...exp.map(e=>`- ${e.name} (${H[e.hyp].code}; ${e.owner}; ${e.status}). Prüffrage: ${e.criterion}`),``,`## Entscheidung`,`Noch kein Pricing-Relaunch aus dieser Simulation ableiten. Zunächst Kohorten, Sitzplatz-/Output-Metrik, Bruttomarge, Automation-COGS und Kunden-Zahlungsbereitschaft prüfen.`,``,`## Grenzen`,`Offline-Szenario; keine Live-Daten, keine verifizierten Marktzahlen, keine statistische Prognose. Margen konstant, Rückgangs- und Adoptionsannahmen vereinfacht; kein Churn, keine Expansion, keine Fixkostenallokation. Kohortenkontext ist unabhängig von Scenario Lab. Heuristische Priorität ist keine Eintrittswahrscheinlichkeit.`];return s.join('\n')
+ const s=[`# PARALLAX | Strategic Decision Brief`,tr(`Stand: ${x.date} | Illustratives B2B-SaaS-Portfolio`,`As of: ${x.date} | Illustrative B2B SaaS portfolio`),``,tr(`## Strategische Frage`,`## Strategic question`),tr(`Was passiert, wenn Kunden mehr Leistung mit weniger bezahlten Seats erreichen und Automationsumsatz geringere Margen trägt?`,`What happens when customers achieve more output with fewer paid seats and automation revenue carries lower margins?`),``,tr(`## Ausgangslage (Annahmen, keine Unternehmensdaten)`,`## Starting point (assumptions, not company data)`),tr(`Konten: ${c.accounts}; Seats/Konto: ${c.seats}; Seat-Preis: ${fmtEUR(c.price)}/Monat; betroffene Konten: ${fmtPct(c.affected)}; Basis-Seat-Rückgang: ${fmtPct(c.reduction)}; Kundenleistung: ${signedPct(c.outputGrowth)}; Automationsadoption bei Betroffenen: ${fmtPct(c.adoption)}; gekoppelt: ${c.coupled?'ja':'nein'}; zusätzlicher Seat-Abbau: ${fmtPct(c.inducedReduction)}; Add-on je adoptierendem Konto: ${fmtEUR(c.addon)}/Monat; Bruttomargen: Seats ${fmtPct(c.seatMargin)}, Automation ${fmtPct(c.autoMargin)}.`,`Accounts: ${c.accounts}; seats/account: ${c.seats}; seat price: ${fmtEUR(c.price)}/month; affected accounts: ${fmtPct(c.affected)}; baseline seat decline: ${fmtPct(c.reduction)}; customer output: ${signedPct(c.outputGrowth)}; automation adoption among affected accounts: ${fmtPct(c.adoption)}; coupled: ${c.coupled?'yes':'no'}; additional seat reduction: ${fmtPct(c.inducedReduction)}; add-on per adopting account: ${fmtEUR(c.addon)}/month; gross margins: seats ${fmtPct(c.seatMargin)}, automation ${fmtPct(c.autoMargin)}.`),``,tr(`## Umsatz und Contribution Economics`,`## Revenue and contribution economics`),tr(`Basis-ARR: ${fmtEUR(m.base)}; Seat-ARR-Verlust: ${fmtEUR(m.loss)} (davon durch Adoption ${fmtEUR(m.extraLoss)}); Automation-ARR: ${fmtEUR(m.addon)}; Netto-ARR: ${fmtEUR(m.after)} (${signedPct(m.pct)}).`,`Baseline ARR: ${fmtEUR(m.base)}; seat ARR loss: ${fmtEUR(m.loss)} (of which from adoption ${fmtEUR(m.extraLoss)}); automation ARR: ${fmtEUR(m.addon)}; net ARR: ${fmtEUR(m.after)} (${signedPct(m.pct)}).`),tr(`Bruttogewinn vorher: ${fmtEUR(m.grossBase)}; danach: ${fmtEUR(m.grossAfter)}; Differenz: ${signedEUR(m.grossDelta)} (${signedPct(m.grossPct)}); gemischte neue Bruttomarge: ${fmtPct(m.blendedMargin)}.`,`Gross profit before: ${fmtEUR(m.grossBase)}; after: ${fmtEUR(m.grossAfter)}; difference: ${signedEUR(m.grossDelta)} (${signedPct(m.grossPct)}); new blended gross margin: ${fmtPct(m.blendedMargin)}.`),tr(`ARR-Break-even je adoptierendem Konto/Monat: ${m.breakEven===null?'nicht definiert':fmtEUR(m.breakEven)}; Bruttogewinn-Break-even: ${m.profitBreakEven===null?'nicht definiert':fmtEUR(m.profitBreakEven)}.`,`ARR break-even per adopting account/month: ${m.breakEven===null?'not defined':fmtEUR(m.breakEven)}; gross profit break-even: ${m.profitBreakEven===null?'not defined':fmtEUR(m.profitBreakEven)}.`),``,`## Value Capture Gap`,tr(`Kundenleistung ${signedPct(c.outputGrowth)} minus Anbieter-ARR ${signedPct(m.pct)} = ${inPoints(signedPct(m.valueGap),' Prozentpunkte',' percentage points')} Abstand. Rechnerische Divergenz, keine Messung eines Kausalzusammenhangs.`,`Customer output ${signedPct(c.outputGrowth)} minus vendor ARR ${signedPct(m.pct)} = a gap of ${inPoints(signedPct(m.valueGap),' Prozentpunkte',' percentage points')}. An arithmetic divergence, not a measurement of a causal relationship.`),``,tr(`## Kohortenfrühwarnung (separater Datensatz)`,`## Cohort early warning (separate dataset)`),tr(`Kohorten: ${state.cohorts.length}; Konten: ${q.accounts}. Gewichteter Seat-Trend: ${signedPct(q.seatTrend)}; Output-Trend: ${signedPct(q.workTrend)}; KI-Workflow-Anteil: ${fmtPct(q.agentShare)}; Konten in divergenten Kohorten: ${fmtPct(q.divergenceShare)}; Seat-Streuung: ${inPoints(fmtPct(q.seatDispersion))}.`,`Cohorts: ${state.cohorts.length}; accounts: ${q.accounts}. Weighted seat trend: ${signedPct(q.seatTrend)}; output trend: ${signedPct(q.workTrend)}; AI workflow share: ${fmtPct(q.agentShare)}; accounts in divergent cohorts: ${fmtPct(q.divergenceShare)}; seat spread: ${inPoints(fmtPct(q.seatDispersion))}.`),...state.cohorts.map(r=>tr(`- ${r.name}: ${r.accounts} Konten, Basis ${r.seats} Seats und ${r.workBase} Volumeneinheiten je Konto, Seats ${signedPct(r.seatTrend)}, Output ${signedPct(r.workTrend)}, KI-Anteil ${fmtPct(r.agentShare)}.`,`- ${demoText(r.name)}: ${r.accounts} accounts, baseline ${r.seats} seats and ${r.workBase} volume units per account, seats ${signedPct(r.seatTrend)}, output ${signedPct(r.workTrend)}, AI share ${fmtPct(r.agentShare)}.`)),``,tr(`## Priorisierte Hypothesen`,`## Prioritised hypotheses`),...x.first.map(k=>tr(`- ${H[k].code} ${H[k].name}, Priorität ${priority(k)}/125, Status ${STATUS[state.hypotheses[k].status]}. Gegenbeweis: ${H[k].counter}`,`- ${H[k].code} ${H[k].name}, priority ${priority(k)}/125, status ${STATUS[state.hypotheses[k].status]}. Counter-evidence: ${H[k].counter}`)),``,tr(`## Beleglage`,`## Evidence`),tr(`Manuell erfasste Quellenhinweise: ${x.ss.length}, nicht unabhängig verifiziert. Synthetische Beispiele: ${state.signals.filter(s=>s.kind==='demo').length}, ausgeschlossen.`,`Manually entered source references: ${x.ss.length}, not independently verified. Synthetic examples: ${state.signals.filter(s=>s.kind==='demo').length}, excluded.`),...x.ss.slice(0,12).map(v=>tr(`- [${v.stance==='for'?'stützt':'widerspricht'} ${H[v.hyp].code}] ${v.title}; Quelle: ${v.source}; ${v.url||'kein Link'}; Datum: ${v.date||'n/a'}; selbst bewertete Güte: ${v.strength}/5.`,`- [${v.stance==='for'?'supports':'contradicts'} ${H[v.hyp].code}] ${v.title}; source: ${v.source}; ${v.url||'no link'}; date: ${v.date||'n/a'}; self-assessed quality: ${v.strength}/5.`)),``,tr(`## Nächste Experimente`,`## Next experiments`),...exp.map(e=>tr(`- ${e.name} (${H[e.hyp].code}; ${e.owner}; ${e.status}). Prüffrage: ${e.criterion}`,`- ${demoText(e.name)} (${H[e.hyp].code}; ${e.owner}; ${e.status==='aktiv'?'active':'open'}). Test question: ${demoText(e.criterion)}`)),``,tr(`## Entscheidung`,`## Decision`),tr(`Noch kein Pricing-Relaunch aus dieser Simulation ableiten. Zunächst Kohorten, Sitzplatz-/Output-Metrik, Bruttomarge, Automation-COGS und Kunden-Zahlungsbereitschaft prüfen.`,`Do not derive a pricing relaunch from this simulation yet. First check cohorts, the seat/output metric, gross margin, automation COGS and customers’ willingness to pay.`),``,tr(`## Grenzen`,`## Limitations`),tr(`Offline-Szenario; keine Live-Daten, keine verifizierten Marktzahlen, keine statistische Prognose. Margen konstant, Rückgangs- und Adoptionsannahmen vereinfacht; kein Churn, keine Expansion, keine Fixkostenallokation. Kohortenkontext ist unabhängig von Scenario Lab. Heuristische Priorität ist keine Eintrittswahrscheinlichkeit.`,`Offline scenario; no live data, no verified market figures, no statistical forecast. Constant margins, simplified decline and adoption assumptions; no churn, no expansion, no fixed-cost allocation. The cohort context is independent of the Scenario Lab. Heuristic priority is not a probability of occurrence.`)];return s.join('\n')
 }
 function renderBrief(){
  const x=makeMemo(),m=x.m,q=cohortSummary(),open=x.ex.filter(e=>e.status!=='fertig').slice(0,4);
- $('memo').innerHTML=`<div class="memo-top"><div><div class="label">BOARD INTELLIGENCE / DECISION BRIEF</div><h2>Das Geschäft hinter dem Produkt.</h2><span class="subtle">Szenario-Bericht · ${esc(x.date)} · ${esc(x.c.name)}</span></div><span class="chip demo" style="align-self:start">HYPOTHETISCH</span></div><div class="mono">KERNFRAGE</div><p style="font-size:18px;color:var(--txt);font-weight:650">Kann ein Anbieter vom Wachstum seiner Kunden profitieren, wenn deren Seats sinken und Automationsumsatz eine andere Kostenstruktur hat?</p>
- <h3>01 / Finanzielle Exposition</h3><p>Basis-ARR: <strong>${fmtEUR(m.base)}</strong>. Seat-Verlust: <strong>${fmtEUR(m.loss)}</strong> (davon gekoppelt: ${fmtEUR(m.extraLoss)}). Bei ${fmtPct(x.c.adoption)} Automation-Adoption und ${fmtEUR(x.c.addon)} pro adoptierendem Konto/Monat entstehen ${fmtEUR(m.addon)} neuer ARR. Netto: <strong>${fmtEUR(m.after)} (${signedPct(m.pct)})</strong>.</p>
- <p>Seat-Bruttomarge: ${fmtPct(x.c.seatMargin)}; Automations-Bruttomarge: ${fmtPct(x.c.autoMargin)}. Bruttogewinn vorher: ${fmtEUR(m.grossBase)}, nachher: ${fmtEUR(m.grossAfter)}, Differenz: <strong>${signedEUR(m.grossDelta)}</strong>. Bruttogewinn-Break-even pro adoptierendem Konto/Monat: ${m.profitBreakEven===null?'nicht berechenbar':fmtEUR(m.profitBreakEven)}.</p>
- <h3>02 / Value Capture Gap</h3><p>Kundenleistung ${signedPct(x.c.outputGrowth)} minus Anbieter-ARR ${signedPct(m.pct)} ergibt eine modellierte Divergenz von <strong>${signedPct(m.valueGap).replace(' %',' Prozentpunkten')}</strong>. Dies ist eine Differenz zweier angenommener Veränderungsraten, kein kausaler Nachweis.</p>
- <h3>03 / Kohorten statt Portfoliodurchschnitt</h3><p>Gewichteter Seat-Trend: ${signedPct(q.seatTrend)}, Projektvolumen: ${signedPct(q.workTrend)}. <strong>${fmtPct(q.divergenceShare)} der Konten</strong> liegen in Kohorten mit fallenden Seats und wachsendem Volumen. Spannweite der Seat-Trends: ${fmtPct(q.seatDispersion).replace(' %',' Prozentpunkte')}. ${q.worst?`Auffälligste Gruppe: ${esc(q.worst.name)} mit ${signedPct(q.worst.seatTrend)} Seats und ${signedPct(q.worst.workTrend)} Output.`:'Aktuell kein schwer einbrechender Vorreiter nach Demo-Regel.'}</p>
- <h3>04 / Priorisierte Gefährdungen</h3><ul>${x.first.map(k=>`<li><strong>${H[k].code} · ${esc(H[k].name)}</strong>: Priorität ${priority(k)}/125, ${esc(STATUS[state.hypotheses[k].status])}. Gegenprobe: ${esc(H[k].counter)}</li>`).join('')}</ul>
- <h3>05 / Quellen und Unsicherheit</h3><p>${x.ss.length} manuell erfasste Quellenhinweise, davon ${x.ss.filter(s=>s.stance==='against').length} Gegenbelege. Nicht unabhängig geprüft. Die ${state.signals.filter(s=>s.kind==='demo').length} synthetischen Signale zählen nicht als Evidenz.</p>
- <h3>06 / Jetzt überprüfen</h3><ul>${open.length?open.map(e=>`<li><strong>${esc(e.name)}</strong> · ${esc(e.owner)}. ${esc(e.criterion)}</li>`).join(''):'<li>Aktuell keine offenen Experimente.</li>'}</ul>
- <h3>07 / Entscheidung, die noch nicht getroffen werden sollte</h3><p>Kein Preismodell-Wechsel allein auf Basis dieses Szenarios. Zunächst Kundenkohorten, Margenkosten, Zahlungsbereitschaft, Sitzplatznutzung und Automationskosten beobachten. Gegenbeweise dokumentieren.</p><div class="notice" style="margin-top:23px"><strong>Modellgrenze:</strong> Konstante Bruttomargen, statische Annahmen, unabhängiger Kohortendatensatz, keine echten Unternehmens- oder Marktdaten. Kein Live-Monitoring und keine Prognose.</div>`
+ $('memo').innerHTML=`<div class="memo-top"><div><div class="label">BOARD INTELLIGENCE / DECISION BRIEF</div><h2>${tr(`Das Geschäft hinter dem Produkt.`,`The business behind the product.`)}</h2><span class="subtle">${tr(`Szenario-Bericht`,`Scenario report`)} · ${esc(x.date)} · ${esc(demoText(x.c.name))}</span></div><span class="chip demo" style="align-self:start">${tr(`HYPOTHETISCH`,`HYPOTHETICAL`)}</span></div><div class="mono">${tr(`KERNFRAGE`,`KEY QUESTION`)}</div><p style="font-size:18px;color:var(--txt);font-weight:650">${tr(`Kann ein Anbieter vom Wachstum seiner Kunden profitieren, wenn deren Seats sinken und Automationsumsatz eine andere Kostenstruktur hat?`,`Can a vendor benefit from its customers’ growth if their seats decline and automation revenue has a different cost structure?`)}</p>
+ <h3>01 / ${tr(`Finanzielle Exposition`,`Financial exposure`)}</h3><p>${tr(`Basis-ARR: <strong>${fmtEUR(m.base)}</strong>. Seat-Verlust: <strong>${fmtEUR(m.loss)}</strong> (davon gekoppelt: ${fmtEUR(m.extraLoss)}). Bei ${fmtPct(x.c.adoption)} Automation-Adoption und ${fmtEUR(x.c.addon)} pro adoptierendem Konto/Monat entstehen ${fmtEUR(m.addon)} neuer ARR. Netto: <strong>${fmtEUR(m.after)} (${signedPct(m.pct)})</strong>.`,`Baseline ARR: <strong>${fmtEUR(m.base)}</strong>. Seat loss: <strong>${fmtEUR(m.loss)}</strong> (of which coupled: ${fmtEUR(m.extraLoss)}). At ${fmtPct(x.c.adoption)} automation adoption and ${fmtEUR(x.c.addon)} per adopting account/month, this creates ${fmtEUR(m.addon)} in new ARR. Net: <strong>${fmtEUR(m.after)} (${signedPct(m.pct)})</strong>.`)}</p>
+ <p>${tr(`Seat-Bruttomarge: ${fmtPct(x.c.seatMargin)}; Automations-Bruttomarge: ${fmtPct(x.c.autoMargin)}. Bruttogewinn vorher: ${fmtEUR(m.grossBase)}, nachher: ${fmtEUR(m.grossAfter)}, Differenz: <strong>${signedEUR(m.grossDelta)}</strong>. Bruttogewinn-Break-even pro adoptierendem Konto/Monat: ${m.profitBreakEven===null?'nicht berechenbar':fmtEUR(m.profitBreakEven)}.`,`Seat gross margin: ${fmtPct(x.c.seatMargin)}; automation gross margin: ${fmtPct(x.c.autoMargin)}. Gross profit before: ${fmtEUR(m.grossBase)}, after: ${fmtEUR(m.grossAfter)}, difference: <strong>${signedEUR(m.grossDelta)}</strong>. Gross profit break-even per adopting account/month: ${m.profitBreakEven===null?'cannot be calculated':fmtEUR(m.profitBreakEven)}.`)}</p>
+ <h3>02 / Value Capture Gap</h3><p>${tr(`Kundenleistung ${signedPct(x.c.outputGrowth)} minus Anbieter-ARR ${signedPct(m.pct)} ergibt eine modellierte Divergenz von <strong>${inPoints(signedPct(m.valueGap),' Prozentpunkten',' percentage points')}</strong>. Dies ist eine Differenz zweier angenommener Veränderungsraten, kein kausaler Nachweis.`,`Customer output ${signedPct(x.c.outputGrowth)} minus vendor ARR ${signedPct(m.pct)} gives a modelled divergence of <strong>${inPoints(signedPct(m.valueGap),' Prozentpunkten',' percentage points')}</strong>. This is a difference between two assumed rates of change, not causal proof.`)}</p>
+ <h3>03 / ${tr(`Kohorten statt Portfoliodurchschnitt`,`Cohorts instead of the portfolio average`)}</h3><p>${tr(`Gewichteter Seat-Trend: ${signedPct(q.seatTrend)}, Projektvolumen: ${signedPct(q.workTrend)}. <strong>${fmtPct(q.divergenceShare)} der Konten</strong> liegen in Kohorten mit fallenden Seats und wachsendem Volumen. Spannweite der Seat-Trends: ${inPoints(fmtPct(q.seatDispersion),' Prozentpunkte',' percentage points')}. ${q.worst?`Auffälligste Gruppe: ${esc(q.worst.name)} mit ${signedPct(q.worst.seatTrend)} Seats und ${signedPct(q.worst.workTrend)} Output.`:'Aktuell kein schwer einbrechender Vorreiter nach Demo-Regel.'}`,`Weighted seat trend: ${signedPct(q.seatTrend)}, project volume: ${signedPct(q.workTrend)}. <strong>${fmtPct(q.divergenceShare)} of accounts</strong> are in cohorts with falling seats and growing volume. Range of seat trends: ${inPoints(fmtPct(q.seatDispersion),' Prozentpunkte',' percentage points')}. ${q.worst?`Most conspicuous group: ${esc(demoText(q.worst.name))} with ${signedPct(q.worst.seatTrend)} seats and ${signedPct(q.worst.workTrend)} output.`:'Currently no severely collapsing pioneer cohort under the demo rule.'}`)}</p>
+ <h3>04 / ${tr(`Priorisierte Gefährdungen`,`Prioritised exposures`)}</h3><ul>${x.first.map(k=>`<li><strong>${H[k].code} · ${esc(H[k].name)}</strong>: ${tr(`Priorität`,`priority`)} ${priority(k)}/125, ${esc(STATUS[state.hypotheses[k].status])}. ${tr(`Gegenprobe`,`Counter-check`)}: ${esc(H[k].counter)}</li>`).join('')}</ul>
+ <h3>05 / ${tr(`Quellen und Unsicherheit`,`Sources and uncertainty`)}</h3><p>${tr(`${x.ss.length} manuell erfasste Quellenhinweise, davon ${x.ss.filter(s=>s.stance==='against').length} Gegenbelege. Nicht unabhängig geprüft. Die ${state.signals.filter(s=>s.kind==='demo').length} synthetischen Signale zählen nicht als Evidenz.`,`${x.ss.length} manually entered source references, ${x.ss.filter(s=>s.stance==='against').length} of them counter-evidence. Not independently checked. The ${state.signals.filter(s=>s.kind==='demo').length} synthetic signals do not count as evidence.`)}</p>
+ <h3>06 / ${tr(`Jetzt überprüfen`,`Check now`)}</h3><ul>${open.length?open.map(e=>`<li><strong>${esc(demoText(e.name))}</strong> · ${esc(e.owner)}. ${esc(demoText(e.criterion))}</li>`).join(''):tr('<li>Aktuell keine offenen Experimente.</li>','<li>No open experiments at the moment.</li>')}</ul>
+ <h3>07 / ${tr(`Entscheidung, die noch nicht getroffen werden sollte`,`Decision that should not be made yet`)}</h3><p>${tr(`Kein Preismodell-Wechsel allein auf Basis dieses Szenarios. Zunächst Kundenkohorten, Margenkosten, Zahlungsbereitschaft, Sitzplatznutzung und Automationskosten beobachten. Gegenbeweise dokumentieren.`,`No pricing model change based on this scenario alone. First observe customer cohorts, margin costs, willingness to pay, seat usage and automation costs. Document counter-evidence.`)}</p><div class="notice" style="margin-top:23px"><strong>${tr(`Modellgrenze:`,`Model limits:`)}</strong> ${tr(`Konstante Bruttomargen, statische Annahmen, unabhängiger Kohortendatensatz, keine echten Unternehmens- oder Marktdaten. Kein Live-Monitoring und keine Prognose.`,`Constant gross margins, static assumptions, independent cohort dataset, no real company or market data. No live monitoring and no forecast.`)}</div>`
 }
-function nav(view){if(!['cockpit','signals','hypotheses','experiments','brief','method'].includes(view))return;currentView=view;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('active',e.id==='view-'+view));document.querySelectorAll('.nav button').forEach(e=>{e.classList.toggle('active',e.dataset.view===view);if(e.dataset.view===view)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});const names={cockpit:'Cockpit',signals:'Signale',hypotheses:'Hypothesen',experiments:'Experimente',brief:'Decision Brief',method:'Methodik'};$('crumb').textContent=names[view];renderView();window.scrollTo({top:0,behavior:'instant'})}
+function setCrumb(){const names={cockpit:'Cockpit',signals:tr('Signale','Signals'),hypotheses:tr('Hypothesen','Hypotheses'),experiments:tr('Experimente','Experiments'),brief:'Decision Brief',method:tr('Methodik','Method')};$('crumb').textContent=names[currentView]}
+function nav(view){if(!['cockpit','signals','hypotheses','experiments','brief','method'].includes(view))return;currentView=view;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('active',e.id==='view-'+view));document.querySelectorAll('.nav button').forEach(e=>{e.classList.toggle('active',e.dataset.view===view);if(e.dataset.view===view)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});setCrumb();renderView();window.scrollTo({top:0,behavior:'instant'})}
 function renderView(){switch(currentView){case 'cockpit':renderCockpit();break;case 'signals':renderSignals();break;case 'hypotheses':renderHypotheses();break;case 'experiments':renderExperiments();break;case 'brief':renderBrief();break}}
 function refresh(){persist();renderView()}
 function dl(filename,content,mime){const blob=new Blob([content],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}
-function install(){document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v){nav(v.dataset.view);return}const jump=e.target.closest('[data-jump]');if(jump){nav(jump.dataset.jump);return}const r=e.target.closest('[data-hyp]');if(r){selectedHyp=r.dataset.hyp;nav('hypotheses');return}const sel=e.target.closest('[data-select-hyp]');if(sel){selectedHyp=sel.dataset.selectHyp;renderHypotheses();return}const f=e.target.closest('[data-filter]');if(f){signalFilter=f.dataset.filter;renderSignals();return}const d=e.target.closest('[data-delete-signal]');if(d){if(confirm('Dieses Signal wirklich löschen?')){state.signals=state.signals.filter(s=>s.id!==d.dataset.deleteSignal);refresh();toast('Signal entfernt.')}return}const exdel=e.target.closest('[data-exp-delete]');if(exdel){if(confirm('Experiment und Lernprotokoll löschen?')){state.experiments=state.experiments.filter(t=>t.id!==exdel.dataset.expDelete);refresh()}return}const exsave=e.target.closest('[data-exp-save]');if(exsave){const id=exsave.dataset.expSave;const item=state.experiments.find(e=>e.id===id);if(item){item.result=trim(document.querySelector('[data-result="'+CSS.escape(id)+'"]').value,1000);item.status=document.querySelector('[data-exp-status="'+CSS.escape(id)+'"]').value;refresh();toast('Experiment aktualisiert.')}return}});
+function install(){document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v){nav(v.dataset.view);return}const jump=e.target.closest('[data-jump]');if(jump){nav(jump.dataset.jump);return}const r=e.target.closest('[data-hyp]');if(r){selectedHyp=r.dataset.hyp;nav('hypotheses');return}const sel=e.target.closest('[data-select-hyp]');if(sel){selectedHyp=sel.dataset.selectHyp;renderHypotheses();return}const f=e.target.closest('[data-filter]');if(f){signalFilter=f.dataset.filter;renderSignals();return}const d=e.target.closest('[data-delete-signal]');if(d){if(confirm(tr('Dieses Signal wirklich löschen?','Really delete this signal?'))){state.signals=state.signals.filter(s=>s.id!==d.dataset.deleteSignal);refresh();toast(tr('Signal entfernt.','Signal removed.'))}return}const exdel=e.target.closest('[data-exp-delete]');if(exdel){if(confirm(tr('Experiment und Lernprotokoll löschen?','Delete experiment and learning log?'))){state.experiments=state.experiments.filter(t=>t.id!==exdel.dataset.expDelete);refresh()}return}const exsave=e.target.closest('[data-exp-save]');if(exsave){const id=exsave.dataset.expSave;const item=state.experiments.find(e=>e.id===id);if(item){item.result=trim(document.querySelector('[data-result="'+CSS.escape(id)+'"]').value,1000);item.status=document.querySelector('[data-exp-status="'+CSS.escape(id)+'"]').value;refresh();toast(tr('Experiment aktualisiert.','Experiment updated.'))}return}});
  ['accounts','seats','price','addon','affected','reduction','outputGrowth','adoption','inducedReduction','seatMargin','autoMargin'].forEach(k=>$(k).addEventListener('input',e=>{const limits={accounts:[1,1e6],seats:[1,1e5],price:[0,1e5],addon:[0,1e5],affected:[0,100],reduction:[0,100],outputGrowth:[-50,200],adoption:[0,100],inducedReduction:[0,100],seatMargin:[0,100],autoMargin:[0,100]};let raw=Number(e.target.value);if(!Number.isFinite(raw))return;state.company[k]=Math.max(limits[k][0],Math.min(limits[k][1],raw));persist();if(e.target.type==='range')renderCockpit();else updateScenarioOnly()}));
  $('coupled').addEventListener('change',e=>{state.company.coupled=e.target.checked;refresh()});
- $('cohortRows').addEventListener('change',e=>{const key=e.target.dataset.cohortInput,id=e.target.dataset.cohortId;if(!key||!id)return;const r=state.cohorts.find(x=>x.id===id);if(!r)return;if(key==='name')r.name=trim(e.target.value,70)||'Unbenannte Kohorte';else{const bounds={accounts:[0,1e6],seats:[1,1e5],workBase:[0.01,1e7],seatTrend:[-100,500],workTrend:[-100,500],agentShare:[0,100]};if(!bounds[key])return;r[key]=validNum(e.target.value,...bounds[key],r[key])}refresh()});
- $('cohortAdd').onclick=()=>{if(state.cohorts.length>=12){toast('Maximal 12 Kohorten pro Snapshot.');return}state.cohorts.push({id:pid(),name:'Neue Kohorte',accounts:10,seats:40,workBase:100,seatTrend:0,workTrend:0,agentShare:0});refresh()};
- $('cohortRestore').onclick=()=>{state.cohorts=seed().cohorts;refresh();toast('Kohortenbeispiel wiederhergestellt.')};
+ $('cohortRows').addEventListener('change',e=>{const key=e.target.dataset.cohortInput,id=e.target.dataset.cohortId;if(!key||!id)return;const r=state.cohorts.find(x=>x.id===id);if(!r)return;if(key==='name')r.name=trim(e.target.value,70)||tr('Unbenannte Kohorte','Unnamed cohort');else{const bounds={accounts:[0,1e6],seats:[1,1e5],workBase:[0.01,1e7],seatTrend:[-100,500],workTrend:[-100,500],agentShare:[0,100]};if(!bounds[key])return;r[key]=validNum(e.target.value,...bounds[key],r[key])}refresh()});
+ $('cohortAdd').onclick=()=>{if(state.cohorts.length>=12){toast(tr('Maximal 12 Kohorten pro Snapshot.','No more than 12 cohorts per snapshot.'));return}state.cohorts.push({id:pid(),name:'Neue Kohorte',accounts:10,seats:40,workBase:100,seatTrend:0,workTrend:0,agentShare:0});refresh()};
+ $('cohortRestore').onclick=()=>{state.cohorts=seed().cohorts;refresh();toast(tr('Kohortenbeispiel wiederhergestellt.','Cohort example restored.'))};
  document.addEventListener('click',e=>{const d=e.target.closest('[data-cohort-delete]');if(!d)return;if(state.cohorts.length<2)return;state.cohorts=state.cohorts.filter(x=>x.id!==d.dataset.cohortDelete);refresh()});
- $('scenarioRestore').onclick=()=>{state.company=seed().company;refresh();toast('Szenario zurückgesetzt.')};
+ $('scenarioRestore').onclick=()=>{state.company=seed().company;refresh();toast(tr('Szenario zurückgesetzt.','Scenario reset.'))};
  $('signalStrength').addEventListener('input',()=>{$('strengthLabel').textContent=$('signalStrength').value+'/5'});
- $('signalForm').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);const title=trim(fd.get('title'),150).trim(),detail=trim(fd.get('detail'),900).trim(),source=trim(fd.get('source'),180).trim();if(!title||!detail||!source)return;state.signals.unshift({id:pid(),title,detail,source,date:trim(fd.get('date'),10),url:usableUrl(fd.get('url')),hyp:fd.get('hyp'),stance:fd.get('stance')==='against'?'against':'for',strength:validNum(fd.get('strength'),1,5,3),kind:'user'});e.target.reset();$('strengthLabel').textContent='3/5';signalFilter='all';refresh();toast('Signal gespeichert. Noch nicht unabhängig verifiziert.')};
- $('experimentForm').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),name=trim(fd.get('name'),160).trim(),owner=trim(fd.get('owner'),80).trim(),criterion=trim(fd.get('criterion'),600).trim();if(!name||!owner||!criterion)return;state.experiments.unshift({id:pid(),name,owner,criterion,hyp:fd.get('hyp'),status:'offen',result:''});e.target.reset();refresh();toast('Experiment hinzugefügt.')};
+ $('signalForm').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);const title=trim(fd.get('title'),150).trim(),detail=trim(fd.get('detail'),900).trim(),source=trim(fd.get('source'),180).trim();if(!title||!detail||!source)return;state.signals.unshift({id:pid(),title,detail,source,date:trim(fd.get('date'),10),url:usableUrl(fd.get('url')),hyp:fd.get('hyp'),stance:fd.get('stance')==='against'?'against':'for',strength:validNum(fd.get('strength'),1,5,3),kind:'user'});e.target.reset();$('strengthLabel').textContent='3/5';signalFilter='all';refresh();toast(tr('Signal gespeichert. Noch nicht unabhängig verifiziert.','Signal saved. Not independently verified yet.'))};
+ $('experimentForm').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),name=trim(fd.get('name'),160).trim(),owner=trim(fd.get('owner'),80).trim(),criterion=trim(fd.get('criterion'),600).trim();if(!name||!owner||!criterion)return;state.experiments.unshift({id:pid(),name,owner,criterion,hyp:fd.get('hyp'),status:'offen',result:''});e.target.reset();refresh();toast(tr('Experiment hinzugefügt.','Experiment added.'))};
  document.addEventListener('click',e=>{if(e.target.id==='saveHyp')saveHyp()});
- $('exportJson').onclick=()=>dl('PARALLAX_snapshot_'+today()+'.json',JSON.stringify(state,null,2),'application/json;charset=utf-8');$('importJson').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>2e6)throw Error('Datei zu groß (max. 2 MB).');state=sanitized(JSON.parse(await f.text()));persist();renderView();toast('Snapshot importiert.')}catch(err){toast('Import fehlgeschlagen: '+err.message)}e.target.value=''};
- $('resetBtn').onclick=()=>{if(confirm('Alle eigenen Signale, Hypothesenbewertungen und Experimente löschen und Demo zurücksetzen?')){state=seed();persist();renderView();toast('Demo zurückgesetzt.')}};
- $('copyBrief').onclick=async()=>{const t=memoMarkdown();try{await navigator.clipboard.writeText(t);toast('Briefing kopiert.')}catch{const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();try{document.execCommand('copy');toast('Briefing kopiert.')}catch{toast('Kopieren nicht verfügbar. Nutze den .md-Export.')}ta.remove()}};
+ $('exportJson').onclick=()=>dl('PARALLAX_snapshot_'+today()+'.json',JSON.stringify(state,null,2),'application/json;charset=utf-8');$('importJson').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>2e6)throw Error(tr('Datei zu groß (max. 2 MB).','File too large (max. 2 MB).'));state=sanitized(JSON.parse(await f.text()));persist();renderView();toast(tr('Snapshot importiert.','Snapshot imported.'))}catch(err){toast(tr('Import fehlgeschlagen: ','Import failed: ')+err.message)}e.target.value=''};
+ $('resetBtn').onclick=()=>{if(confirm(tr('Alle eigenen Signale, Hypothesenbewertungen und Experimente löschen und Demo zurücksetzen?','Delete all your own signals, hypothesis ratings and experiments and reset the demo?'))){state=seed();persist();renderView();toast(tr('Demo zurückgesetzt.','Demo reset.'))}};
+ $('copyBrief').onclick=async()=>{const t=memoMarkdown();try{await navigator.clipboard.writeText(t);toast(tr('Briefing kopiert.','Briefing copied.'))}catch{const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();try{document.execCommand('copy');toast(tr('Briefing kopiert.','Briefing copied.'))}catch{toast(tr('Kopieren nicht verfügbar. Nutze den .md-Export.','Copying is not available. Use the .md export.'))}ta.remove()}};
  $('downloadBrief').onclick=()=>dl('PARALLAX_Decision_Brief_'+today()+'.md',memoMarkdown(),'text/markdown;charset=utf-8');$('printBrief').onclick=()=>window.print();
 }
-function saveHyp(){const s=state.hypotheses[selectedHyp];s.likelihood=validNum($('hLikelihood').value,1,5,s.likelihood);s.impact=validNum($('hImpact').value,1,5,s.impact);s.horizon=validNum($('hHorizon').value,1,60,s.horizon);s.status=$('hStatus').value;s.note=trim($('hNote').value,600);refresh();toast('Hypothese bewertet. Die Priorität wurde neu berechnet.')}
+function saveHyp(){const s=state.hypotheses[selectedHyp];s.likelihood=validNum($('hLikelihood').value,1,5,s.likelihood);s.impact=validNum($('hImpact').value,1,5,s.impact);s.horizon=validNum($('hHorizon').value,1,60,s.horizon);s.status=$('hStatus').value;s.note=trim($('hNote').value,600);refresh();toast(tr('Hypothese bewertet. Die Priorität wurde neu berechnet.','Hypothesis assessed. The priority was recalculated.'))}
 function updateScenarioOnly(){const active=document.activeElement;const id=active?.id,selection=(active&&typeof active.selectionStart==='number')?{start:active.selectionStart,end:active.selectionEnd}:null;renderCockpit();if(id&&$(id)){ $(id).focus({preventScroll:true});if(selection){try{$(id).setSelectionRange(selection.start,selection.end)}catch{}}}}
-install();renderView();
+$('langToggle').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
+applyStatic();install();renderView();
 </script>
 <script>
 /* PARALLAX explainer film, kept in its own scope */
@@ -710,7 +1049,7 @@ function vis(el, k){ el.style.opacity = k; el.style.visibility = k > .001 ? 'vis
 function rise(el, k, d = 24){ vis(el, k); el.style.transform = `translateY(${(1 - k) * d}px)`; }
 const DURATION = 80;
 const COL = {mint: '#80D6C3', coral: '#F58D73', ice: '#BBE5E4', teal: '#2EA98C'};
-const de = n => n.toLocaleString('de-DE');
+const num = n => n.toLocaleString(locale());
 
 /* ---------- 02: two diverging lines ---------- */
 const X0 = 120, X1 = 960, Y0 = 700;
@@ -720,12 +1059,16 @@ const Y_UP = 500, Y_DN = 1000;   // index 125 and 62.5 at 8 px per point
 
 /* ---------- 05: cohorts ---------- */
 const COH = [
-  ['Traditionelle Kunden', '960 Konten · Projekte', 5], ['Traditionelle Kunden', '960 Konten · Seats', 2],
-  ['AI-Vorreiter', '40 Konten · Projekte', 30], ['AI-Vorreiter', '40 Konten · Seats', -40],
+  ['Traditionelle Kunden', '960 Konten · Projekte', 5, 'Traditional customers', '960 accounts · projects'], ['Traditionelle Kunden', '960 Konten · Seats', 2, 'Traditional customers', '960 accounts · seats'],
+  ['AI-Vorreiter', '40 Konten · Projekte', 30, 'AI pioneers', '40 accounts · projects'], ['AI-Vorreiter', '40 Konten · Seats', -40, 'AI pioneers', '40 accounts · seats'],
 ];
 const ZX = 300, PX = 6;    // zero line inside the bar column, px per percentage point
-$('cohorts').innerHTML = COH.map(([n, s, v]) => `<div class="crow"><div>${n}<small>${s}</small></div><div class="cbar" style="--z:${ZX}px"><i></i></div><div class="cval">${v > 0 ? '+' : '−'}${Math.abs(v)} %</div></div>`).join('');
-const cRows = [...document.querySelectorAll('#cohorts .crow')];
+let cRows;
+function buildCohorts(){
+  $('cohorts').innerHTML = COH.map(([n, s, v, nEn, sEn]) => `<div class="crow"><div>${tr(n, nEn)}<small>${tr(s, sEn)}</small></div><div class="cbar" style="--z:${ZX}px"><i></i></div><div class="cval">${v > 0 ? '+' : '−'}${Math.abs(v)}${tr(' %', '%')}</div></div>`).join('');
+  cRows = [...document.querySelectorAll('#cohorts .crow')];
+}
+buildCohorts();
 
 /* ---------- voice-over ---------- */
 const VO = [
@@ -756,12 +1099,43 @@ const VO = [
   [72.6, 75.4, 'Keine Orakelmaschine.', {orakelmaschine: 'coral'}],
   [75.8, 78.6, 'Ein überprüfbares Denksystem.', {berprfbares: 'mint', denksystem: 'mint'}],
 ];
-const VOW = VO.map(([a, b, text, hi, times]) => {
+/* English lines, same order and timing as VO */
+const VO_EN = [
+  ['PARALLAX.', {parallax: 'mint'}],
+  ['Find the blind spots in the business model.', {blind: 'coral', spots: 'coral'}],
+  ['You optimise the product.', {product: 'mint'}],
+  ['The market changes the business model.', {business: 'coral', model: 'coral'}],
+  ['More output with fewer paid users. What then?', {output: 'mint', fewer: 'coral'}],
+  ['PARALLAX traces the chain behind it.', {chain: 'mint'}],
+  ['Agents take over routine work.', {}],
+  ['Customers need fewer seats.', {fewer: 'coral'}],
+  ['Revenue decouples from value.', {decouples: 'coral'}],
+  ['The pricing model loses elasticity.', {loses: 'coral'}],
+  ['A testable causal path. Not a proven event.', {testable: 'mint', not: 'ice'}],
+  ['The Scenario Lab does the maths in the open.', {open: 'mint'}],
+  ['ARR: minus 10.6 percent.', {minus: 'coral', '106': 'coral'}],
+  ['Customers deliver 25 percent more.', {'25': 'mint', more: 'mint'}],
+  ['Value Capture Gap: 36 percentage points.', {gap: 'coral', '36': 'coral'}],
+  ['The average looks healthy.', {healthy: 'mint'}],
+  ['A small pioneer cohort is already collapsing.', {collapsing: 'coral'}],
+  ['Early warning beyond the average.', {early: 'coral', warning: 'coral'}],
+  ['Pro and con stand side by side.', {pro: 'mint', con: 'coral'}],
+  ['A post is a hint, not proof.', {hint: 'ice', proof: 'coral'}],
+  ['Counter-evidence weakens the hypothesis.', {counterevidence: 'coral'}],
+  ['A warning is worthless if nobody tests.', {tests: 'mint'}],
+  ['One owner. One metric. One timeframe.', {owner: 'mint', metric: 'mint', timeframe: 'mint'}],
+  ['The result is the Decision Brief.', {decision: 'mint', brief: 'mint'}],
+  ['Not an oracle.', {oracle: 'coral'}],
+  ['A verifiable thinking system.', {verifiable: 'mint', thinking: 'mint', system: 'mint'}],
+];
+const buildVOW = () => VO.map(([a, b, textDe, hiDe, times], n) => {
+  const [text, hi] = tr([textDe, hiDe], VO_EN[n]);
   const words = text.split(' '); const w = words.map(x => x.length + 2); const tot = w.reduce((s, v) => s + v, 0);
   let acc = 0; return words.map((word, i) => { const t0 = times ? times[i] : a + (b - a) * .92 * acc / tot; acc += w[i]; return {word, t0, hi: hi[word.replace(/[^a-z0-9]/gi, '').toLowerCase()]}; });
 });
-const PARTS = [[0, '01 / 08 · Intro'], [5.8, '02 / 08 · Die Frage'], [17.0, '03 / 08 · Die Kette'], [31.2, '04 / 08 · Der Stresstest'], [44.0, '05 / 08 · Die Frühwarnung'], [53.2, '06 / 08 · Die Belege'], [62.2, '07 / 08 · Der Test'], [72.0, '08 / 08 · Das Prinzip']];
-const STATUS = [[17.6, 'H01 · offen', COL.ice], [31.6, 'H01 · Stresstest', COL.ice], [48.6, 'H01 · Frühwarnung', COL.coral], [53.4, 'H01 · in Prüfung', COL.ice], [66.0, 'H01 · Test läuft', COL.mint]];
+let VOW = buildVOW();
+const PARTS = [[0, '01 / 08 · Intro', '01 / 08 · Intro'], [5.8, '02 / 08 · Die Frage', '02 / 08 · The question'], [17.0, '03 / 08 · Die Kette', '03 / 08 · The chain'], [31.2, '04 / 08 · Der Stresstest', '04 / 08 · The stress test'], [44.0, '05 / 08 · Die Frühwarnung', '05 / 08 · The early warning'], [53.2, '06 / 08 · Die Belege', '06 / 08 · The evidence'], [62.2, '07 / 08 · Der Test', '07 / 08 · The test'], [72.0, '08 / 08 · Das Prinzip', '08 / 08 · The principle']];
+const STATUS = [[17.6, 'H01 · offen', COL.ice, 'H01 · open'], [31.6, 'H01 · Stresstest', COL.ice, 'H01 · stress test'], [48.6, 'H01 · Frühwarnung', COL.coral, 'H01 · early warning'], [53.4, 'H01 · in Prüfung', COL.ice, 'H01 · under review'], [66.0, 'H01 · Test läuft', COL.mint, 'H01 · test running']];
 function setStatus(txt, col){
   const s = $('status'); if ($('statusTxt').textContent !== txt) $('statusTxt').textContent = txt;
   s.style.color = col; s.style.borderColor = col + 'AA'; s.querySelector('i').style.background = col; s.querySelector('i').style.boxShadow = `0 0 12px ${col}`;
@@ -780,7 +1154,7 @@ function draw(t){
 
   /* status + synthetic-data chip */
   const st = STATUS.filter(s => t >= s[0]).pop();
-  rise($('status'), win(t, 17.6, 71.8), 10); if (st) setStatus(st[1], st[2]);
+  rise($('status'), win(t, 17.6, 71.8), 10); if (st) setStatus(tr(st[1], st[3]), st[2]);
   rise($('synth'), win(t, 6.4, 52.8), 10);
 
   /* 02: the question */
@@ -811,9 +1185,9 @@ function draw(t){
   /* 04: scenario lab */
   vis($('s4'), win(t, 31.2, 44.0));
   const aK = io(seg(t, 34.4, 35.8)), arr = Math.round(lerp(9120000, 8151480, aK));
-  $('arr').textContent = '€' + de(arr); $('arr').style.color = aK > .02 ? COL.coral : '#F5EEDE';
-  $('arrSub').textContent = aK > .02 ? 'ARR inkl. Automationsumsatz · −€968.520 / Jahr' : 'ARR heute · Konten × Seats × Preis × 12';
-  $('arrBar').style.width = lerp(100, 89.4, aK) + '%'; $('arrPct').textContent = lerp(100, 89.4, aK).toFixed(1).replace('.', ',').replace(',0', '') + ' %';
+  $('arr').textContent = '€' + num(arr); $('arr').style.color = aK > .02 ? COL.coral : '#F5EEDE';
+  $('arrSub').textContent = aK > .02 ? tr('ARR inkl. Automationsumsatz · −€968.520 / Jahr','ARR incl. automation revenue · −€968,520 / year') : tr('ARR heute · Konten × Seats × Preis × 12','ARR today · accounts × seats × price × 12');
+  $('arrBar').style.width = lerp(100, 89.4, aK) + '%'; $('arrPct').textContent = num(+lerp(100, 89.4, aK).toFixed(1)) + tr(' %', '%');
   const dK = io(seg(t, 34.6, 35.6)), uK = io(seg(t, 37.2, 38.2)), bK = io(seg(t, 40.0, 41.0));
   $('barDn').setAttribute('height', 85 * dK);
   $('barUp').setAttribute('y', 830 - 200 * uK); $('barUp').setAttribute('height', 200 * uK);
@@ -853,7 +1227,7 @@ function draw(t){
   rise($('endChips'), eK, 14); rise($('endUrl'), io(seg(t, 74.0, 74.8)), 14); rise($('endAh'), io(seg(t, 74.6, 75.4)), 14);
 
   /* part label */
-  const part = PARTS.filter(p => t >= p[0]).pop()[1];
+  const now = PARTS.filter(p => t >= p[0]).pop(), part = tr(now[1], now[2]);
   if ($('part').textContent !== part){ $('part').textContent = part; $('chapName').textContent = part; }
 
   /* kinetic voice-over type */
@@ -886,14 +1260,20 @@ let t = 0, playing = false, rate = 1, last = performance.now(), inView = false, 
 if (reduceMotion) t = 4;
 const voOn = () => $('ccBtn').getAttribute('aria-pressed') === 'true';
 const fmt = x => `${Math.floor(x / 60)}:${(x % 60).toFixed(1).padStart(4, '0')}`;
-const chapBtns = PARTS.map(([at, name]) => {
+const chapBtns = PARTS.map(([at]) => {
   const li = document.createElement('li'), b = document.createElement('button');
-  const [num, title] = name.split(' · ');
   b.type = 'button';
-  b.innerHTML = `<span class="n">${num.split(' / ')[0]}</span><span>${title}</span><span class="tm">${fmt(at)}</span>`;
   b.onclick = () => { t = at + .01; playing = true; userPaused = false; dirty = true; };
   li.appendChild(b); $('chapters').appendChild(li); return b;
 });
+function labelChapters(){
+  PARTS.forEach(([at, nameDe, nameEn], i) => {
+    const [no, title] = tr(nameDe, nameEn).split(' · ');
+    chapBtns[i].innerHTML = `<span class="n">${no.split(' / ')[0]}</span><span>${title}</span><span class="tm">${fmt(at)}</span>`;
+  });
+}
+labelChapters();
+document.addEventListener('parallax:lang', () => { buildCohorts(); VOW = buildVOW(); labelChapters(); show(); });
 function show(){
   draw(t);
   $('vo').hidden = !voOn();

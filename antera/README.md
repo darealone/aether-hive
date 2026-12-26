@@ -12,7 +12,7 @@
 
 ## In short (English)
 
-ANTERA is a concept for an agentic AI system that protects marketing and sales decisions at three points: before launch, after each campaign run, and inside live enterprise deals. It checks whether a campaign can work and prove its goal, explains where and why prospects were lost, and detects silent veto roles (works council, finance, IT) that can kill a deal in meetings the seller never attends. The agent works autonomously within strict limits: it may stop, never start. The page is in German.
+ANTERA is a concept for an agentic AI system that protects marketing and sales decisions at three points: before launch, after each campaign run, and inside live enterprise deals. It checks whether a campaign can work and prove its goal, explains where and why prospects were lost, and detects silent veto roles (works council, finance, IT) that can kill a deal in meetings the seller never attends. The agent works autonomously within strict limits: it may stop, never start. The page is available in English and German (EN/DE toggle in the header, or `?lang=en` in the link).
 
 ---
 
